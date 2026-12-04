@@ -1,6 +1,6 @@
 <?php
 /**
- * NiKXor - Mobile Shop Management System
+ * NiKXor - Business & Inventory Management System
  * Screen Lock Handler (replaces traditional logout)
  */
 

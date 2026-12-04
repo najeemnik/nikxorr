@@ -1,17 +1,17 @@
 <?php
 /**
- * NiKXor - Mobile Shop Management System
+ * NiKXor - Business & Accounting Management System
  * Warehouse Stock Management Module
- * URL: http://localhost/nikxor/modules/stock.php
  */
 
-$pageTitle = 'مدیریت گدام و لست اجناس';
+require_once __DIR__ . '/../includes/i18n.php';
+$pageTitle = _t('Warehouse & Inventory', 'مدیریت گدام و لست اجناس', 'د ګودام او توکو مدیریت');
 require_once __DIR__ . '/../includes/header.php';
 
 // Handle Item Deletion
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     if (!csrf_verify($_POST['csrf_token'] ?? '')) {
-        set_flash('خطای اعتبار سنجی امنیتی نشست!', 'danger');
+        set_flash(_t('Session security verification error!', 'خطای اعتبار سنجی امنیتی نشست!', 'د ناستې امنیتي تېروتنه!'), 'danger');
         redirect(BASE_URL . 'modules/stock.php');
     }
 
@@ -52,68 +52,72 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 }
 
                 log_activity($currentUser['id'], 'حذف جنس از گدام', "حذف جنس «{$prodName}» با شناسه {$deleteId}");
-                set_flash("جنس «{$prodName}» با موفقیت از گدام حذف گردید.", 'success');
+                $dispName = display_seeded_text($prodName);
+                set_flash(_t("Item \"{$dispName}\" removed from warehouse.", "جنس «{$prodName}» با موفقیت از گدام حذف گردید.", "توکی «{$dispName}» له ګودام څخه ړنګ شو."), 'success');
             } catch (Exception $e) {
-                set_flash('خطا در حذف جنس: ' . $e->getMessage(), 'danger');
+                set_flash(_t('Error deleting item: ', 'خطا در حذف جنس: ', 'د توکي په ړنګولو کې تېروتنه: ') . $e->getMessage(), 'danger');
             }
         }
         redirect(BASE_URL . 'modules/stock.php');
     }
 
-    // Keep Damaged Item in stock (نگهداری جنس با خط‌خوردگی در گدام)
+    // Keep Damaged Item in stock
     if ($_POST['action'] === 'keep_damaged') {
         $itemId = (int)($_POST['id'] ?? 0);
         if ($itemId > 0) {
             $pStmt = $pdo->prepare("SELECT name FROM stock WHERE id = :id");
             $pStmt->execute([':id' => $itemId]);
-            $prodName = $pStmt->fetchColumn() ?: "شناسه {$itemId}";
-            set_flash("جنس «{$prodName}» طبق تایید شما به صورت خط‌خورده در گدام نگهداری شد.", 'info');
+            $prodName = $pStmt->fetchColumn() ?: "#{$itemId}";
+            $dispName = display_seeded_text($prodName);
+            set_flash(_t("Item \"{$dispName}\" kept in warehouse marked as damaged.", "جنس «{$prodName}» طبق تایید شما به صورت خط‌خورده در گدام نگهداری شد.", "توکی «{$dispName}» د تاواني په نښه په ګودام کې وساتل شو."), 'info');
         }
         redirect(BASE_URL . 'modules/stock.php');
     }
 
-    // Clear Damage Flag (رفع علامت خط‌خوردگی و خسارت)
+    // Clear Damage Flag
     if ($_POST['action'] === 'clear_damage') {
         $itemId = (int)($_POST['id'] ?? 0);
         if ($itemId > 0) {
             $pStmt = $pdo->prepare("SELECT name FROM stock WHERE id = :id");
             $pStmt->execute([':id' => $itemId]);
-            $prodName = $pStmt->fetchColumn() ?: "شناسه {$itemId}";
+            $prodName = $pStmt->fetchColumn() ?: "#{$itemId}";
+            $dispName = display_seeded_text($prodName);
             $pdo->prepare("UPDATE stock SET is_damaged = 0, damage_notes = '' WHERE id = :id")->execute([':id' => $itemId]);
             log_activity($currentUser['id'], 'رفع علامت خسارت جنس', "رفع علامت خط‌خوردگی جنس «{$prodName}» در گدام");
-            set_flash("نشان خسارت از جنس «{$prodName}» برداشته شد و به وضعیت عادی بازگشت.", 'success');
+            set_flash(_t("Damage flag cleared from \"{$dispName}\".", "نشان خسارت از جنس «{$prodName}» برداشته شد و به وضعیت عادی بازگشت.", "د «{$dispName}» د تاوان نښه لرې شوه."), 'success');
         }
         redirect(BASE_URL . 'modules/stock.php');
     }
 
-    // Clear Damaged Quantity (تسویه ضایعات و ابقای موجودی سالم)
+    // Clear Damaged Quantity
     if ($_POST['action'] === 'clear_damaged_qty') {
         $itemId = (int)($_POST['id'] ?? 0);
         if ($itemId > 0) {
             $pStmt = $pdo->prepare("SELECT name, quantity, damaged_qty FROM stock WHERE id = :id");
             $pStmt->execute([':id' => $itemId]);
             $itemData = $pStmt->fetch();
-            $prodName = $itemData['name'] ?? "شناسه {$itemId}";
+            $prodName = $itemData['name'] ?? "#{$itemId}";
+            $dispName = display_seeded_text($prodName);
             $dQty = (int)($itemData['damaged_qty'] ?? 0);
 
             $pdo->prepare("UPDATE stock SET damaged_qty = 0, is_damaged = 0, damage_notes = '' WHERE id = :id")->execute([':id' => $itemId]);
             log_activity($currentUser['id'], 'تسویه ضایعات جنس', "تسویه و پاکسازی ضایعات ({$dQty} عدد) جنس «{$prodName}» در گدام");
-            set_flash("ضایعات جنس «{$prodName}» با موفقیت تسویه شد و موجودی سالم در گدام حفظ گردید.", 'success');
+            set_flash(_t("Damaged quantity for \"{$dispName}\" settled while keeping healthy stock.", "ضایعات جنس «{$prodName}» با موفقیت تسویه شد و موجودی سالم در گدام حفظ گردید.", "د «{$dispName}» تاواني برخه تصفیه شوه او روغه موجودي وساتل شوه."), 'success');
         }
         redirect(BASE_URL . 'modules/stock.php');
     }
 
-    // 2. Bulk Delete Selected Items (سلکت کرده حذف کنم)
+    // 2. Bulk Delete Selected Items
     if ($_POST['action'] === 'bulk_delete') {
         $selectedIds = $_POST['selected_ids'] ?? [];
         if (!is_array($selectedIds) || empty($selectedIds)) {
-            set_flash('هیچ جنسی برای حذف انتخاب نشده است.', 'warning');
+            set_flash(_t('No items selected for deletion.', 'هیچ جنسی برای حذف انتخاب نشده است.', 'د ړنګولو لپاره هیڅ توکی نه دی ټاکل شوی.'), 'warning');
             redirect(BASE_URL . 'modules/stock.php');
         }
 
         $validIds = array_values(array_filter(array_map('intval', $selectedIds), fn($id) => $id > 0));
         if (empty($validIds)) {
-            set_flash('شناسه‌های ارسالی معتبر نمی‌باشند.', 'danger');
+            set_flash(_t('Submitted IDs are invalid.', 'شناسه‌های ارسالی معتبر نمی‌باشند.', 'لېږل شوي پېژندونه باوري نه دي.'), 'danger');
             redirect(BASE_URL . 'modules/stock.php');
         }
 
@@ -127,18 +131,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             }
 
             $pdo->beginTransaction();
-            try {
-                $upd1 = $pdo->prepare("UPDATE sale_items SET stock_id = NULL WHERE stock_id IN ($placeholders)");
-                $upd1->execute($validIds);
-            } catch (Exception $ex1) {}
-            try {
-                $upd2 = $pdo->prepare("UPDATE expenses SET stock_id = NULL WHERE stock_id IN ($placeholders)");
-                $upd2->execute($validIds);
-            } catch (Exception $ex2) {}
-            try {
-                $upd3 = $pdo->prepare("UPDATE losses SET stock_id = NULL WHERE stock_id IN ($placeholders)");
-                $upd3->execute($validIds);
-            } catch (Exception $ex3) {}
+            try { $pdo->prepare("UPDATE sale_items SET stock_id = NULL WHERE stock_id IN ($placeholders)")->execute($validIds); } catch (Exception $ex1) {}
+            try { $pdo->prepare("UPDATE expenses SET stock_id = NULL WHERE stock_id IN ($placeholders)")->execute($validIds); } catch (Exception $ex2) {}
+            try { $pdo->prepare("UPDATE losses SET stock_id = NULL WHERE stock_id IN ($placeholders)")->execute($validIds); } catch (Exception $ex3) {}
 
             $delStmt = $pdo->prepare("DELETE FROM stock WHERE id IN ($placeholders)");
             $delStmt->execute($validIds);
@@ -152,21 +147,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             }
 
             log_activity($currentUser['id'], 'حذف گروهی اجناس', "حذف {$delCount} قلم جنس انتخاب شده از گدام");
-            set_flash("تعداد " . to_persian_num($delCount) . " قلم جنس انتخاب شده با موفقیت از گدام حذف گردید.", 'success');
+            set_flash(_t(
+                "{$delCount} selected item(s) deleted from warehouse.",
+                "تعداد " . to_persian_num($delCount) . " قلم جنس انتخاب شده با موفقیت از گدام حذف گردید.",
+                "{$delCount} ټاکل شوي توکي له ګودام څخه ړنګ شول."
+            ), 'success');
         } catch (Exception $e) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
-            set_flash('خطا در حذف گروهی اجناس: ' . $e->getMessage(), 'danger');
+            set_flash(_t('Bulk delete error: ', 'خطا در حذف گروهی اجناس: ', 'د ډله‌ییز ړنګولو تېروتنه: ') . $e->getMessage(), 'danger');
         }
         redirect(BASE_URL . 'modules/stock.php');
     }
 
-    // 3. Delete All Items (پاکسازی کامل گدام - همه را یکجا حذف کنم)
+    // 3. Delete All Items
     if ($_POST['action'] === 'delete_all') {
         $confirmPhrase = trim($_POST['confirm_phrase'] ?? '');
         if ($confirmPhrase !== 'حذف همه' && $confirmPhrase !== 'DELETE ALL' && $confirmPhrase !== '1') {
-            set_flash('جهت پاکسازی کامل گدام، عبارت تأییدیه «حذف همه» الزامی است.', 'danger');
+            set_flash(_t('Confirmation phrase "DELETE ALL" is required to clear warehouse.', 'جهت پاکسازی کامل گدام، عبارت تأییدیه «حذف همه» الزامی است.', 'د ګودام بشپړ پاکولو لپاره د تایید کلمه اړینه ده.'), 'danger');
             redirect(BASE_URL . 'modules/stock.php');
         }
 
@@ -180,20 +179,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             }
 
             $pdo->beginTransaction();
-            try {
-                $pdo->exec("UPDATE sale_items SET stock_id = NULL");
-            } catch (Exception $ex1) {}
-            try {
-                $pdo->exec("UPDATE expenses SET stock_id = NULL");
-            } catch (Exception $ex2) {}
-            try {
-                $pdo->exec("UPDATE losses SET stock_id = NULL");
-            } catch (Exception $ex3) {}
+            try { $pdo->exec("UPDATE sale_items SET stock_id = NULL"); } catch (Exception $ex1) {}
+            try { $pdo->exec("UPDATE expenses SET stock_id = NULL"); } catch (Exception $ex2) {}
+            try { $pdo->exec("UPDATE losses SET stock_id = NULL"); } catch (Exception $ex3) {}
 
             $pdo->exec("DELETE FROM stock");
-            try {
-                $pdo->exec("DELETE FROM sqlite_sequence WHERE name='stock'");
-            } catch (Exception $seqEx) {}
+            try { $pdo->exec("DELETE FROM sqlite_sequence WHERE name='stock'"); } catch (Exception $seqEx) {}
             $pdo->commit();
 
             if ($driver === 'sqlite') {
@@ -203,12 +194,16 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             }
 
             log_activity($currentUser['id'], 'پاکسازی کامل گدام', "حذف یکجای تمام اجناس موجود در گدام ({$totalDeleted} قلم)");
-            set_flash("تمام اجناس موجود در گدام (" . to_persian_num($totalDeleted) . " قلم جنس) با موفقیت به طور یکجا حذف شدند.", 'success');
+            set_flash(_t(
+                "All warehouse items ({$totalDeleted}) cleared successfully.",
+                "تمام اجناس موجود در گدام (" . to_persian_num($totalDeleted) . " قلم جنس) با موفقیت به طور یکجا حذف شدند.",
+                "په ګودام کې ټول توکي ({$totalDeleted}) په بریالیتوب سره پاک شول."
+            ), 'success');
         } catch (Exception $e) {
             if ($pdo->inTransaction()) {
                 $pdo->rollBack();
             }
-            set_flash('خطا در پاکسازی گدام: ' . $e->getMessage(), 'danger');
+            set_flash(_t('Warehouse clear error: ', 'خطا در پاکسازی گدام: ', 'د ګودام پاکولو تېروتنه: ') . $e->getMessage(), 'danger');
         }
         redirect(BASE_URL . 'modules/stock.php');
     }
@@ -217,8 +212,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
 // Fetch categories for filter
 $cats = $pdo->query("SELECT * FROM categories ORDER BY name ASC")->fetchAll();
 
-// Query filtering
-$search = trim($_GET['q'] ?? '');
+// Query filtering (supports both q and global header search param)
+$search = trim($_GET['q'] ?? ($_GET['search'] ?? ''));
 $categoryFilter = (int)($_GET['category_id'] ?? 0);
 $filterType = $_GET['filter'] ?? '';
 
@@ -291,10 +286,10 @@ foreach ($items as $it) {
                 <i class="fa-solid fa-boxes-stacked ml-1"></i> <?= __('stock_items_list') ?>
             </h3>
             <p style="font-size: 12.5px; color: #64748b;">
-                <?= sprintf(__('stock_total_summary'), '<strong>' . to_persian_num(count($items)) . '</strong>', '<strong style="color: #166534;">' . to_persian_num($totalHealthyQty) . '</strong>', '<strong style="color: #0f172a;">' . format_money($totalHealthyVal) . '</strong>') ?>
+                <?= sprintf(__('stock_total_summary'), '<strong>' . ($currentLang === 'en' ? count($items) : to_persian_num(count($items))) . '</strong>', '<strong style="color: #166534;">' . ($currentLang === 'en' ? $totalHealthyQty : to_persian_num($totalHealthyQty)) . '</strong>', '<strong style="color: #0f172a;">' . format_money($totalHealthyVal) . '</strong>') ?>
                 <?php if ($totalDamagedQty > 0): ?>
                     <span style="color: #b91c1c; margin-right: 6px;">
-                        <?= sprintf(__('damaged_deduction_stat'), '<strong>' . to_persian_num($totalDamagedQty) . '</strong>', '<strong>' . format_money($totalDamagedVal) . '</strong>') ?>
+                        <?= sprintf(__('damaged_deduction_stat'), '<strong>' . ($currentLang === 'en' ? $totalDamagedQty : to_persian_num($totalDamagedQty)) . '</strong>', '<strong>' . format_money($totalDamagedVal) . '</strong>') ?>
                     </span>
                 <?php endif; ?>
             </p>
@@ -339,7 +334,7 @@ foreach ($items as $it) {
                 <option value=""><?= __('all_categories') ?></option>
                 <?php foreach ($cats as $cat): ?>
                     <option value="<?= $cat['id'] ?>" <?= $categoryFilter === (int)$cat['id'] ? 'selected' : '' ?>>
-                        <?= sanitize($cat['name']) ?>
+                        <?= sanitize(display_seeded_text($cat['name'])) ?>
                     </option>
                 <?php endforeach; ?>
             </select>
@@ -429,7 +424,7 @@ foreach ($items as $it) {
             <tbody>
                 <?php if (empty($items)): ?>
                     <tr>
-                        <td colspan="13" style="text-align: center; color: #64748b; padding: 24px;">
+                        <td colspan="14" style="text-align: center; color: #64748b; padding: 24px;">
                             <?= __('no_items_found') ?>
                         </td>
                     </tr>
@@ -444,34 +439,33 @@ foreach ($items as $it) {
                         $lossStockVal  = $unitCost * $damagedQty;
                         $isFullyDamaged = ($healthyQty <= 0 && $damagedQty > 0);
                     ?>
-                        <!-- سطر جنس اصلی (دارای شماره ردیف و دیزاین پاکیزه و مرتب) -->
                         <tr id="stockRow_<?= $item['id'] ?>" style="<?= $isFullyDamaged ? 'background: #fff8f8;' : '' ?>">
                             <td style="text-align: center;">
                                 <input type="checkbox" name="stock_ids[]" value="<?= $item['id'] ?>" class="stock-item-chk" onchange="syncSelectionState()" style="width: 17px; height: 17px; cursor: pointer;">
                             </td>
-                            <td style="text-align: center; font-weight: 700; color: #64748b;"><?= to_persian_num($rowNum++) ?></td>
+                            <td style="text-align: center; font-weight: 700; color: #64748b;"><?= $currentLang === 'en' ? ($rowNum++) : to_persian_num($rowNum++) ?></td>
                             <td>
-                                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;"><?= sanitize($item['name']) ?></div>
+                                <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;"><?= sanitize(display_seeded_text($item['name'])) ?></div>
                                 <?php if (!empty($item['mudaraba_id']) && !empty($item['mudaraba_partner_name'])): ?>
                                     <div style="margin-top: 4px;">
                                         <a href="<?= BASE_URL ?>modules/mudaraba.php?contract_id=<?= (int)$item['mudaraba_id'] ?>" style="text-decoration: none;" title="<?= __('nav_mudaraba') ?>">
                                             <span class="badge" style="background: #ecfdf5; color: #047857; border: 1px solid #6ee7b7; font-size: 11px; padding: 2px 7px; display: inline-flex; align-items: center; gap: 4px; font-weight: 700;">
-                                                <i class="fa-solid fa-handshake-angle"></i> <?= __('mudaraba_partner_tag') ?> <?= sanitize($item['mudaraba_partner_name']) ?>
+                                                <i class="fa-solid fa-handshake-angle"></i> <?= __('mudaraba_partner_tag') ?> <?= sanitize(display_seeded_text($item['mudaraba_partner_name'])) ?>
                                             </span>
                                         </a>
                                     </div>
                                 <?php endif; ?>
                                 <?php if (!empty($item['is_sample'])): ?>
-                                    <span class="badge badge-secondary" style="font-size: 10px; margin-top: 3px;"><?= $currentLang === 'en' ? 'Sample' : 'نمونه' ?></span>
+                                    <span class="badge badge-secondary" style="font-size: 10px; margin-top: 3px;"><?= _t('Sample', 'نمونه', 'بېلګه') ?></span>
                                 <?php endif; ?>
                             </td>
                             <td>
                                 <span class="badge badge-secondary">
-                                    <?= sanitize($item['category_name'] ?? ($currentLang === 'en' ? 'Uncategorized' : ($currentLang === 'ps' ? 'بې کټګورۍ' : 'بدون دسته'))) ?>
+                                    <?= sanitize(!empty($item['category_name']) ? display_seeded_text($item['category_name']) : _t('Uncategorized', 'بدون دسته', 'بې کټګورۍ')) ?>
                                 </span>
                             </td>
                             <td style="font-size: 12px; color: #475569; max-width: 180px;">
-                                <?= sanitize($item['specifications'] ?: '-') ?>
+                                <?= sanitize(!empty($item['specifications']) ? display_seeded_text($item['specifications']) : '-') ?>
                             </td>
                             <td style="white-space: nowrap;">
                                 <?php if ($healthyQty <= 0): ?>
@@ -502,17 +496,17 @@ foreach ($items as $it) {
                             </td>
                             <td style="white-space: nowrap;">
                                 <?php if (is_feature_locked('warehouse_position')): ?>
-                                    <span class="badge-lock-tag" onclick="showLockModal('warehouse_position', 'Warehouse/Shelf Position', <?= json_encode(__('warehouse_position') ?: 'موقعیت در گدام') ?>);" style="cursor: pointer; font-size: 11px;">
+                                    <span class="badge-lock-tag" onclick="showLockModal('warehouse_position', 'Warehouse/Shelf Position', <?= json_encode(__('location')) ?>);" style="cursor: pointer; font-size: 11px;">
                                         <i class="fa-solid fa-lock text-amber-500"></i> <?= __('locked') ?>
                                     </span>
                                 <?php else: ?>
                                     <span style="font-size: 11.5px; background: #f1f5f9; padding: 2px 6px; border-radius: 4px;">
-                                        <?= sanitize(display_stock_location($item['warehouse_location'] ?? 'نامشخص')) ?>
+                                        <?= sanitize(display_stock_location(!empty($item['warehouse_location']) ? $item['warehouse_location'] : 'نامشخص')) ?>
                                     </span>
                                 <?php endif; ?>
                             </td>
                             <td style="font-size: 11.5px; color: #64748b; white-space: nowrap;">
-                                <?= !empty($item['created_at']) ? to_persian_num(date('H:i - Y/m/d', strtotime($item['created_at']))) : '-' ?>
+                                <?= !empty($item['created_at']) ? ($currentLang === 'en' ? date('H:i - Y/m/d', strtotime($item['created_at'])) : to_persian_num(date('H:i - Y/m/d', strtotime($item['created_at'])))) : '-' ?>
                             </td>
                             <td style="white-space: nowrap;">
                                 <a href="<?= BASE_URL ?>modules/losses.php?stock_id=<?= $item['id'] ?>" class="btn btn-sm" style="background: #fef2f2; color: #dc2626; border: 1px solid #fecaca; padding: 4px 8px;" title="<?= __('btn_add_loss') ?>">
@@ -712,7 +706,8 @@ function openBulkDeleteModal() {
         alert(<?= json_encode(__('select_at_least_one_item')) ?>);
         return;
     }
-    document.getElementById('modalBulkCountText').textContent = checked.length;
+    const countEl = document.getElementById('modalBulkCountText');
+    if (countEl) countEl.textContent = checked.length;
     document.getElementById('bulkDeleteModal').style.display = 'flex';
 }
 

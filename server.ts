@@ -5,9 +5,9 @@ import { createProxyMiddleware } from "http-proxy-middleware";
 
 const app = express();
 const PORT = 3000;
-const PHP_PORT = 8080;
+const PHP_PORT = 8088;
 
-function getPhpPath(): string {
+function findPhpBinary(): string | null {
   const candidates = [
     "/usr/bin/php",
     "/usr/local/bin/php",
@@ -20,29 +20,42 @@ function getPhpPath(): string {
     const which = execSync("which php 2>/dev/null", { encoding: "utf8" }).trim();
     if (which && fs.existsSync(which)) return which;
   } catch {}
-
-  try {
-    console.log("PHP binary not found, attempting automatic installation...");
-    execSync(
-      'DEBIAN_FRONTEND=noninteractive apt-get update && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" php-cli php-sqlite3',
-      { stdio: "inherit" }
-    );
-    for (const c of candidates) {
-      if (fs.existsSync(c)) return c;
-    }
-  } catch (e) {
-    console.error("Automatic PHP installation error:", e);
-  }
-
-  return "php";
+  return null;
 }
 
 let phpProcess: ChildProcess | null = null;
 let isShuttingDown = false;
+let isInstallingPhp = false;
 
 function startPhpServer() {
   if (isShuttingDown) return;
-  const phpBin = getPhpPath();
+  const phpBin = findPhpBinary();
+
+  if (!phpBin) {
+    if (isInstallingPhp) return;
+    isInstallingPhp = true;
+    console.log("PHP binary not found, attempting background installation...");
+    const installer = spawn(
+      "sh",
+      [
+        "-c",
+        'DEBIAN_FRONTEND=noninteractive apt-get update -qq && DEBIAN_FRONTEND=noninteractive apt-get install -y --no-install-recommends -o Dpkg::Options::="--force-confdef" -o Dpkg::Options::="--force-confold" php-cli php-sqlite3'
+      ],
+      { stdio: "inherit" }
+    );
+    installer.on("exit", (code) => {
+      isInstallingPhp = false;
+      if (!isShuttingDown) {
+        if (code === 0) {
+          startPhpServer();
+        } else {
+          setTimeout(startPhpServer, 5000);
+        }
+      }
+    });
+    return;
+  }
+
   console.log(`Starting PHP server using: ${phpBin} on 127.0.0.1:${PHP_PORT}...`);
 
   const envPath = `/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:${process.env.PATH || ""}`;
@@ -65,8 +78,6 @@ function startPhpServer() {
     }
   });
 }
-
-startPhpServer();
 
 process.on("exit", () => {
   isShuttingDown = true;
@@ -98,7 +109,7 @@ app.get("/login", (req, res) => {
   res.redirect("/nikxor/modules/login.php");
 });
 
-app.get(["/admin", "/secret"], (req, res) => {
+app.get(["/office3", "/office-3", "/admin", "/secret"], (req, res) => {
   res.redirect("/nikxor/admin/secret_panel_786.php");
 });
 
@@ -120,9 +131,10 @@ app.use(
     xfwd: true,
     ws: false,
     on: {
-      proxyRes: (proxyRes, req, res) => {
+      proxyRes: (proxyRes, req) => {
+        const isHttps = Boolean((req as any).secure || req.headers["x-forwarded-proto"] === "https");
         const setCookies = proxyRes.headers["set-cookie"];
-        if (setCookies) {
+        if (setCookies && isHttps) {
           const cookiesArray = Array.isArray(setCookies) ? setCookies : [setCookies];
           proxyRes.headers["set-cookie"] = cookiesArray.map((cookieStr) => {
             const parts = cookieStr.split(";").map((s) => s.trim()).filter(Boolean);
@@ -164,23 +176,23 @@ app.use(
           res.writeHead(503, { "Content-Type": "text/html; charset=utf-8" });
           res.end(`
             <!DOCTYPE html>
-            <html lang="fa" dir="rtl">
+            <html lang="en" dir="ltr">
             <head>
               <meta charset="UTF-8">
               <meta http-equiv="refresh" content="2">
-              <title>در حال راه‌اندازی سرور NiKXor...</title>
+              <title>Starting NiKXor Server...</title>
               <style>
-                body { font-family: system-ui, sans-serif; background: #0f172a; color: #f8fafc; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
-                .card { background: #1e293b; border: 1px solid #334155; padding: 32px; border-radius: 12px; text-align: center; max-width: 420px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); }
-                .spinner { width: 40px; height: 40px; border: 3px solid rgba(56, 189, 248, 0.2); border-top-color: #38bdf8; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
+                body { font-family: system-ui, sans-serif; background: #EEF1FA; color: #0E2172; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
+                .card { background: #FFFFFF; border: 1px solid #E2E6F3; padding: 32px; border-radius: 20px; text-align: center; max-width: 420px; box-shadow: 0 12px 32px rgba(14,33,114,0.08); }
+                .spinner { width: 40px; height: 40px; border: 3px solid rgba(82, 113, 255, 0.2); border-top-color: #5271FF; border-radius: 50%; animation: spin 0.8s linear infinite; margin: 0 auto 16px; }
                 @keyframes spin { to { transform: rotate(360deg); } }
               </style>
             </head>
             <body>
               <div class="card">
                 <div class="spinner"></div>
-                <h3 style="font-size: 18px; margin: 0 0 10px; color: #38bdf8;">در حال آماده‌سازی سامانه NiKXor...</h3>
-                <p style="font-size: 13.5px; color: #94a3b8; margin: 0; line-height: 1.6;">سرور در حال راه‌اندازی است. صفحه به صورت خودکار تا ۲ ثانیه دیگر باز خواهد شد.</p>
+                <h3 style="font-size: 18px; margin: 0 0 10px; color: #0E2172;">Preparing NiKXor System...</h3>
+                <p style="font-size: 13.5px; color: #7C84A3; margin: 0; line-height: 1.6;">The server is starting up. This page will automatically refresh in 2 seconds.</p>
               </div>
             </body>
             </html>
@@ -193,4 +205,5 @@ app.use(
 
 app.listen(PORT, "0.0.0.0", () => {
   console.log(`NiKXor Server running on http://0.0.0.0:${PORT} (PHP target: ${PHP_PORT})`);
+  startPhpServer();
 });

@@ -1,6 +1,6 @@
 {
-  "name": "NiKXor - فروشگاه ضیا",
-  "description": "سیستم مدیریت و حسابداری دکان مبایل و اکسسیری فروشگاه ضیا - مدیریت گدام، فروش، بل چاپی، قرضه ها و شریک ها",
+  "name": "NiK Smart Count - Store Management | حسابی هوشمند نیک - اداره فروشگاه",
+  "description": "سیستم جامع مدیریت فروشگاه، گدام، فروش، بل چاپی، قرضه ها، شرکاء و حسابداری - NiK Smart Count Store Management",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

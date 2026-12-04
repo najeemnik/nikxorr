@@ -1,6 +1,6 @@
 <?php
 /**
- * NiKXor - Mobile Shop Management System
+ * NiKXor - Business & Inventory Management System
  * Database Configuration & Connection Handler
  * 
  * Supports standard MySQL PDO connection for XAMPP
@@ -290,7 +290,7 @@ function provision_embedded_schema($pdo, $driver) {
         description_fa TEXT,
         description_en TEXT,
         formula_expression TEXT,
-        is_locked TINYINT(1) DEFAULT 1,
+        is_locked TINYINT(1) DEFAULT 0,
         created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
         updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
     ){$opts}");
@@ -318,13 +318,13 @@ function provision_embedded_schema($pdo, $driver) {
 
     // Seed default settings
     $defSettings = [
-        'shop_name'             => 'فروشگاه ضیا',
-        'shop_manager_name'     => 'احمد ضیا',
-        'shop_phone'            => '0791510046',
-        'shop_address'          => 'کابل، افغانستان',
+        'shop_name'             => 'حسابی هوشمند نیک - اداره فروشگاه',
+        'shop_manager_name'     => '',
+        'shop_phone'            => '',
+        'shop_address'          => '',
         'currency'              => 'افغانی',
         'currency_symbol'       => 'AFN',
-        'app_theme'             => 'gold',
+        'app_theme'             => 'peymen',
         'low_stock_threshold'   => '3',
         'screen_lock_enabled'   => '1',
         'screen_lock_pin'       => '1234',
@@ -338,33 +338,33 @@ function provision_embedded_schema($pdo, $driver) {
     // Seed default admin users
     $pwdHash = password_hash('afghanwashere', PASSWORD_DEFAULT);
     $uStmt = $pdo->prepare("{$ins} users (id, username, password, fullname, role, status) VALUES (?, ?, ?, ?, ?, ?)");
-    $uStmt->execute([1, 'nikadmin', $pwdHash, 'احمد ضیا (مدیر کل)', 'admin', 'active']);
-    $uStmt->execute([2, 'admin', password_hash('admin123', PASSWORD_DEFAULT), 'مدیر سیستم', 'admin', 'active']);
+    $uStmt->execute([1, 'nikadmin', $pwdHash, 'مدیر کل سیستم (Office 3)', 'admin', 'active']);
+    $uStmt->execute([2, 'admin', password_hash('admin123', PASSWORD_DEFAULT), 'مدیر سیستم (Admin)', 'admin', 'active']);
 
-    // Seed categories
+    // Seed universal business categories
     $cStmt = $pdo->prepare("{$ins} categories (id, name, description, is_sample) VALUES (?, ?, ?, 1)");
-    $cStmt->execute([1, 'مبایل سامسونگ', 'انواع گوشی های سامسونگ گلکسی سری S و A']);
-    $cStmt->execute([2, 'مبایل آیفون', 'گوشی های اصلی اپل آیفون با ضمانت کارتن']);
-    $cStmt->execute([3, 'اکسسیری', 'چارجر، هندزفری، کیبل و پاوربانک']);
-    $cStmt->execute([4, 'قطعات و پرزه', 'ال سی دی، بتری، گلس کمره و بدنه']);
-    $cStmt->execute([5, 'کاور و گلس', 'انواع پوش، کاور سیلیکونی و محافظ صفحه']);
+    $cStmt->execute([1, 'کالاهای عمومی', 'انواع اجناس و کالاهای اصلی فروشگاهی']);
+    $cStmt->execute([2, 'محصولات ویژه', 'کالاهای منتخب و پرفروش تجاری با ضمانت اصالت']);
+    $cStmt->execute([3, 'لوازم و ملزومات', 'انواع لوازم جانبی، اقلام تکمیلی و مصرفی']);
+    $cStmt->execute([4, 'تجهیزات و قطعات', 'تجهیزات فنی، قطعات و ملزومات تخصصی']);
+    $cStmt->execute([5, 'بسته‌بندی و ملزومات', 'انواع پوشش، بسته‌بندی و لوازم نگهداری']);
 
-    // Seed partner Ashkan
+    // Seed sample partner (financial amounts preserved)
     $pStmt = $pdo->prepare("{$ins} partners (id, name, phone, share_percentage, investment_amount, join_date, status, notes) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
-    $pStmt->execute([1, 'اشکان', '0791510046', 50.00, 500000.00, date('Y-01-01'), 'active', 'شریک اصلی دکان']);
+    $pStmt->execute([1, 'شریک نمونه ۱', '', 50.00, 500000.00, date('Y-01-01'), 'active', 'شریک اصلی تجارت']);
 
-    // Seed 10 sample stock products
+    // Seed universal sample stock products
     $sampleProducts = [
-        [1, 'سامسونگ گلکسی S24 Ultra (نمونه)', 1, '256GB / 12GB RAM - Titanium Black', 4, 68000.00, 500.00, 'ویتنام', 'دبی الکترونیکس', 'ویترین مرکزی', 274000.00, 1, 72000.00],
-        [2, 'آیفون 15 پرو مکس (نمونه)', 2, '256GB - Natural Titanium - ZAA', 3, 74000.00, 600.00, 'امریکا', 'واردات دبی', 'ویترین مرکزی', 223800.00, 1, 79000.00],
-        [3, 'سامسونگ گلکسی A55 5G (نمونه)', 1, '128GB / 8GB RAM - Iceblue', 6, 24500.00, 200.00, 'ویتنام', 'کابل فون', 'الماری ۲', 148200.00, 1, 26000.00],
-        [4, 'آیفون 13 نرمال (نمونه)', 2, '128GB - Starlight White', 5, 42000.00, 400.00, 'جاپان', 'واردات دبی', 'ویترین ۲', 212000.00, 1, 44500.00],
-        [5, 'سامسونگ گلکسی A15 (نمونه)', 1, '128GB / 6GB RAM - Blue', 8, 11500.00, 150.00, 'هند', 'کابل فون', 'الماری ۲', 93200.00, 1, 12500.00],
-        [6, 'چارجر اورجینال سامسونگ 25W (نمونه)', 3, 'سه پین ویتنام با کیبل Type-C', 25, 650.00, 20.00, 'ویتنام', 'چین امپورت', 'الماری اکسسیری', 16750.00, 1, 850.00],
-        [7, 'چارجر 20W اپل آیفون اورجینال (نمونه)', 3, 'پک اصلی با گارانتی تعویض', 20, 950.00, 30.00, 'چین', 'چین امپورت', 'الماری اکسسیری', 19600.00, 1, 1200.00],
-        [8, 'کیبل فست شارژ تایپ سی انکر (نمونه)', 3, 'طول ۱ متر روکش بافته Anker', 30, 320.00, 10.00, 'چین', 'چین امپورت', 'الماری اکسسیری', 9900.00, 1, 450.00],
-        [9, 'پاوربانک ۲۰ هزار میلی آمپر شیائومی (نمونه)', 3, '20000mAh 22.5W Fast Charge', 10, 1400.00, 50.00, 'چین', 'چین امپورت', 'الماری ۱', 14500.00, 1, 1750.00],
-        [10, 'ایرپاد پرو ۲ های‌کپی اپل (نمونه)', 3, 'نویزکنسلینگ فعال با پاپ‌آپ', 12, 1100.00, 50.00, 'چین', 'دبی امپورت', 'ویترین اکسسیری', 13800.00, 1, 1450.00]
+        [1, 'کالای تجاری ممتاز سری A (نمونه)', 1, 'درجه یک - بسته‌بندی استاندارد صادراتی', 4, 68000.00, 500.00, 'امارات', 'تامین‌کننده مرکزی', 'ویترین مرکزی', 274000.00, 1, 72000.00],
+        [2, 'محصول ویژه کد ۱۰۲ (نمونه)', 2, 'مدل جدید با بسته‌بندی و ضمانت شرکتی', 3, 74000.00, 600.00, 'امارات', 'واردات مستقیم', 'ویترین مرکزی', 223800.00, 1, 79000.00],
+        [3, 'کالای استاندارد کد ۲۰۵ (نمونه)', 1, 'کیفیت عالی - بسته استاندارد', 6, 24500.00, 200.00, 'چین', 'شرکت بازرگانی', 'الماری ۲', 148200.00, 1, 26000.00],
+        [4, 'محصول منتخب سری B (نمونه)', 2, 'اصل با گارانتی تعویض تجاری', 5, 42000.00, 400.00, 'ترکیه', 'واردات مستقیم', 'ویترین ۲', 212000.00, 1, 44500.00],
+        [5, 'کالای اقتصادی کد ۳۰۱ (نمونه)', 1, 'پرفروش و اقتصادی - بسته استاندارد', 8, 11500.00, 150.00, 'چین', 'شرکت بازرگانی', 'الماری ۲', 93200.00, 1, 12500.00],
+        [6, 'ملزومات مصرفی بسته اول (نمونه)', 3, 'بسته تجاری استاندارد', 25, 650.00, 20.00, 'چین', 'چین امپورت', 'الماری ۳', 16750.00, 1, 850.00],
+        [7, 'لوازم تکمیلی استاندارد (نمونه)', 3, 'پک اصلی با ضمانت کیفیت', 20, 950.00, 30.00, 'چین', 'چین امپورت', 'الماری ۳', 19600.00, 1, 1200.00],
+        [8, 'اقلام بسته‌بندی درجه یک (نمونه)', 3, 'کیفیت صادراتی مقاوم', 30, 320.00, 10.00, 'چین', 'چین امپورت', 'الماری ۳', 9900.00, 1, 450.00],
+        [9, 'تجهیزات کارگاهی کد ۴۰۱ (نمونه)', 4, 'بسته استاندارد صنعتی و تجاری', 10, 1400.00, 50.00, 'چین', 'چین امپورت', 'الماری ۱', 14500.00, 1, 1750.00],
+        [10, 'کالای پرمصرف سری D (نمونه)', 3, 'کیفیت تضمینی - پرفروش روزانه', 12, 1100.00, 50.00, 'چین', 'دبی امپورت', 'ویترین ۳', 13800.00, 1, 1450.00]
     ];
 
     $stkStmt = $pdo->prepare("{$ins} stock (id, name, category_id, specifications, quantity, purchase_price, expenses, country_of_origin, supplier_name, warehouse_location, capital_amount, partner_id, sale_price, purchase_date, is_sample) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 1)");
@@ -684,20 +684,20 @@ function ensure_schema_migrations($db) {
             } catch (Exception $tableEx) {}
         }
 
-        // 3. Ensure custom_features rows exist
+        // 3. Ensure custom_features rows exist (all unlocked by default)
         $defaultFeaturesList = [
-            ['low_stock_alert', 'هشدار کمبود موجودی', 'Low Stock Alert Notification', 'نمایش بنر و هشدارهای خودکار کسری کالا در سربرگ صفحات', 'Automated top alerts and banners for items with critical low quantity', 1],
-            ['view_low_stock', 'مشاهده تمام اجناس کمبود', 'View All Low Stock Items', 'دسترسی به جدول تحلیلی و گزارش فیلتر شده کالاهای رو به اتمام', 'Detailed list and smart analytics of products nearing zero quantity', 1],
-            ['preview_profit_specs', 'پیش‌نمایش مشخصات و مفاد', 'Live Profit & Specs Preview', 'محاسبه زنده حاشیه مفاد تخمینی و جزئیات تخنیکی کالا در هنگام فروش', 'Real-time estimated margin, markup calculation, and technical specs badge on POS', 1],
-            ['shelf_view', 'نمای قفسه‌ها / الماری', 'Shelf & Cabinet Visualizer', 'نمایش گرید بصری الماری‌ها، ردیف‌ها و قفسه‌های دکان و انبار', 'Visual rack, shelf, and cabinet locator grid layout for products', 1],
-            ['capital_turnover', 'مدیریت گردش سرمایه دکان', 'Capital Flow & Turnover Management', 'ارزیابی سرعت بازگشت سرمایه، نقدینگی و تزریق وجوه نقدی جدید', 'Capital rotation cycles, cash injections, and cash velocity index', 1],
-            ['top_selling_report', 'پرفروش‌ترین اجناس در این دوره', 'Top Selling Products Analytics', 'نمودار و جدول پرفروش‌ترین برندها، مدل‌ها و لوازم جانبی', 'Rankings and statistics of best performing models and accessories', 1],
-            ['cash_debt_period_report', 'وضعیت نقدینگی و قرضه‌ها در این بازه', 'Liquidity & Outstanding Debts in Period', 'گزارش تحلیلی نقدینگی موجود در برابر مطالبات و بدهی‌های معوقه', 'Cash flow health audit comparing collected vs pending debts for selected timeframe', 1],
-            ['warehouse_position', 'موقعیت در گدام / دکان', 'Warehouse & In-Shop Location Tracking', 'تفکیک دقیق ردیف انبار، کشو، الماری و بخش فروشگاهی', 'Detailed warehouse aisle, bay, drawer, and showroom placement tracking', 1],
-            ['expenses_module', 'مدیریت مصارف عمومی دکان', 'General Shop Expenses Module', 'ثبت هزینه‌های عمومی دکان (کرایه، برق، مصارف متفرقه) - ثبت ضرر فعال می‌ماند', 'General overhead expenses tracking (losses logging remains active)', 1],
-            ['customers_module', 'مدیریت مشتریان VIP و پیشرفته', 'Advanced Customers & VIP Club', 'دسته‌بندی عمده و پرچون، امتیاز مشتریان و فیلترهای تکمیلی', 'Wholesale vs retail categorization, VIP tiering, and detailed profile filters', 1],
-            ['ai_advisor', 'هوش مصنوعی حسابدار و تحلیلگر دکان', 'Smart AI Shop Accountant & Advisor', 'مشاوره هوشمند، پیش‌بینی فروش و پاسخ فوری به سوالات حسابداری و سود دکان', 'AI powered financial advisor answering queries, forecast demands, and profit audit', 1],
-            ['backup_module', 'پشتیبان‌گیری ابری و محلی (بک‌آپ)', 'Cloud & Local Database Backup Module', 'تهیه نسخه پشتیبان خودکار و دستی از دیتابیس دکان و بازگردانی اطلاعات', 'Automated & manual database backup export and restoration system', 1]
+            ['low_stock_alert', 'هشدار کمبود موجودی', 'Low Stock Alert Notification', 'نمایش بنر و هشدارهای خودکار کسری کالا در سربرگ صفحات', 'Automated top alerts and banners for items with critical low quantity', 0],
+            ['view_low_stock', 'مشاهده تمام اجناس کمبود', 'View All Low Stock Items', 'دسترسی به جدول تحلیلی و گزارش فیلتر شده کالاهای رو به اتمام', 'Detailed list and smart analytics of products nearing zero quantity', 0],
+            ['preview_profit_specs', 'پیش‌نمایش مشخصات و مفاد', 'Live Profit & Specs Preview', 'محاسبه زنده حاشیه مفاد تخمینی و جزئیات کالا در هنگام فروش', 'Real-time estimated margin, markup calculation, and product specs badge on POS', 0],
+            ['shelf_view', 'نمای قفسه‌ها / الماری', 'Shelf & Cabinet Visualizer', 'نمایش گرید بصری الماری‌ها، ردیف‌ها و قفسه‌های دکان و انبار', 'Visual rack, shelf, and cabinet locator grid layout for products', 0],
+            ['capital_turnover', 'مدیریت گردش سرمایه دکان', 'Capital Flow & Turnover Management', 'ارزیابی سرعت بازگشت سرمایه، نقدینگی و تزریق وجوه نقدی جدید', 'Capital rotation cycles, cash injections, and cash velocity index', 0],
+            ['top_selling_report', 'پرفروش‌ترین اجناس در این دوره', 'Top Selling Products Analytics', 'نمودار و جدول پرفروش‌ترین اجناس، کالاها و دسته‌بندی‌ها', 'Rankings and statistics of best performing products and categories', 0],
+            ['cash_debt_period_report', 'وضعیت نقدینگی و قرضه‌ها در این بازه', 'Liquidity & Outstanding Debts in Period', 'گزارش تحلیلی نقدینگی موجود در برابر مطالبات و بدهی‌های معوقه', 'Cash flow health audit comparing collected vs pending debts for selected timeframe', 0],
+            ['warehouse_position', 'موقعیت در گدام / دکان', 'Warehouse & In-Shop Location Tracking', 'تفکیک دقیق ردیف انبار، کشو، الماری و بخش فروشگاهی', 'Detailed warehouse aisle, bay, drawer, and showroom placement tracking', 0],
+            ['expenses_module', 'مدیریت مصارف عمومی دکان', 'General Business Expenses Module', 'ثبت هزینه‌های عمومی دکان (کرایه، برق، مصارف متفرقه) - ثبت ضرر فعال می‌ماند', 'General overhead expenses tracking (losses logging remains active)', 0],
+            ['customers_module', 'مدیریت مشتریان VIP و پیشرفته', 'Advanced Customers & VIP Club', 'دسته‌بندی عمده و پرچون، امتیاز مشتریان و فیلترهای تکمیلی', 'Wholesale vs retail categorization, VIP tiering, and detailed profile filters', 0],
+            ['ai_advisor', 'هوش مصنوعی حسابدار و تحلیلگر دکان', 'Smart AI Business Accountant & Advisor', 'مشاوره هوشمند، پیش‌بینی فروش و پاسخ فوری به سوالات حسابداری و سود تجارت', 'AI powered financial advisor answering queries, forecast demands, and profit audit', 0],
+            ['backup_module', 'پشتیبان‌گیری ابری و محلی (بک‌آپ)', 'Cloud & Local Database Backup Module', 'تهیه نسخه پشتیبان خودکار و دستی از دیتابیس دکان و بازگردانی اطلاعات', 'Automated & manual database backup export and restoration system', 0]
         ];
 
         $insWord = $isSqlite ? "INSERT OR IGNORE INTO" : "INSERT IGNORE INTO";

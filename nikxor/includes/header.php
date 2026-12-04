@@ -1,7 +1,7 @@
 <?php
 /**
- * NiKXor - Mobile Shop Management System
- * Standard Header Layout
+ * NiK Smart Count - Store Management
+ * Standard Header Layout (Peymen Light Design System)
  */
 
 require_once __DIR__ . '/../config/database.php';
@@ -9,7 +9,6 @@ require_once __DIR__ . '/../config/config.php';
 require_once __DIR__ . '/functions.php';
 require_once __DIR__ . '/auth.php';
 
-// Enforce login for all normal application pages
 auth_require();
 
 $currentUser = auth_user();
@@ -20,7 +19,21 @@ $currentLangInfo = $supportedLangs[$currentLang] ?? $supportedLangs['en'];
 
 $shopName = function_exists('get_shop_title') ? get_shop_title() : get_setting('shop_name', DEFAULT_SHOP_NAME);
 $shopLogo = get_setting('shop_logo', '');
-$activeTheme = $_SESSION['active_theme'] ?? get_setting('active_theme', 'classic');
+$activeTheme = get_setting('active_theme', $_SESSION['active_theme'] ?? 'peymen');
+if (!in_array($activeTheme, ['peymen', 'classic', 'dark_gold', 'emerald', 'glass'])) {
+    $activeTheme = 'peymen';
+}
+$_SESSION['active_theme'] = $activeTheme;
+
+$appFontKey  = get_setting('app_font_family', 'default');
+$appFontSize = get_setting('app_font_size', '13.5px');
+if (!in_array($appFontSize, ['12.5px', '13.5px', '14.5px', '15.5px', '16.5px'])) {
+    $appFontSize = '13.5px';
+}
+$fontStacks = function_exists('get_font_stack_css') ? get_font_stack_css($appFontKey) : [
+    'ltr' => "'Plus Jakarta Sans', 'DM Sans', 'Vazirmatn', sans-serif",
+    'rtl' => "'Vazirmatn', Tahoma, sans-serif",
+];
 
 $pageTitleKeys = [
     'سیستم مدیریت دکان' => 'system_subname',
@@ -50,15 +63,17 @@ $pageTitleKeys = [
     'هوش مصنوعی حسابدار و مشاور مالی دکان' => 'nav_ai_advisor',
     'پشتیبان‌گیری (بک‌آپ)' => 'nav_backup',
     'پشتیبان‌گیری دیتابیس و امنیت اطلاعات' => 'nav_backup',
-    'درباره برنامه و سازنده' => 'nav_about',
-    'درباره سامانه حسابی NiKXor و سازنده' => 'nav_about',
+    'درباره حسابی هوشمند نیک - اداره فروشگاه' => 'about_title',
     'کنترل پنل سوپر ادمین' => 'nav_super_admin',
     'مدیریت دسته بندی های دکان' => 'nav_categories',
     'نمای گدام و موقعیت اجناس' => 'nav_warehouse',
-    'گردش و حساب سرمایه دکان' => 'nav_capital'
+    'گردش و حساب سرمایه دکان' => 'nav_capital',
+    'تنظیمات و قفل خدمات' => 'settings_page_title',
+    'تنظیمات سیستم' => 'settings_page_title'
 ];
 $displayTitle = isset($pageTitle) && isset($pageTitleKeys[$pageTitle]) ? __($pageTitleKeys[$pageTitle]) : (isset($pageTitle) ? __($pageTitle, $pageTitle) : __('system_subname'));
 $currentScript = basename($_SERVER['SCRIPT_NAME']);
+$displayUserName = function_exists('display_user_fullname') ? display_user_fullname($currentUser['fullname']) : $currentUser['fullname'];
 ?>
 <!DOCTYPE html>
 <html lang="<?= sanitize($currentLang) ?>" dir="<?= sanitize($currentDir) ?>">
@@ -68,27 +83,40 @@ $currentScript = basename($_SERVER['SCRIPT_NAME']);
     <title><?= sanitize($displayTitle) ?> - <?= sanitize($shopName) ?></title>
     <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
-    <!-- Vazirmatn Font -->
+    <!-- Fonts: Plus Jakarta Sans, DM Sans, Inter, Poppins, Roboto, Amiri & Vazirmatn -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=DM+Sans:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
     <!-- Core Application CSS -->
-    <link rel="stylesheet" href="<?= BASE_URL ?>assets/css/style.css?v=<?= APP_VERSION ?>">
+    <link rel="stylesheet" href="<?= BASE_URL ?>assets/css/style.css?v=<?= APP_VERSION ?>.3">
+    <style>
+        :root {
+            --app-font-ltr: <?= $fontStacks['ltr'] ?>;
+            --app-font-rtl: <?= $fontStacks['rtl'] ?>;
+            --app-font-size: <?= sanitize($appFontSize) ?>;
+        }
+        html {
+            font-size: <?= sanitize($appFontSize) ?>;
+        }
+    </style>
 </head>
-<body class="theme-<?= sanitize($activeTheme) ?> dir-<?= sanitize($currentDir) ?>">
+<body class="theme-<?= sanitize($activeTheme) ?> font-<?= sanitize($appFontKey) ?> dir-<?= sanitize($currentDir) ?>">
 
 <div class="app-wrapper">
     <!-- Sidebar Navigation -->
     <aside class="app-sidebar">
         <div class="sidebar-brand">
-            <div class="brand-icon golden-aura-glow">
+            <div class="brand-mark">
                 <?php if (!empty($shopLogo) && file_exists(__DIR__ . '/../uploads/' . $shopLogo)): ?>
-                    <img src="<?= BASE_URL ?>uploads/<?= sanitize($shopLogo) ?>" alt="<?= sanitize($shopName) ?>" style="width: 38px; height: 38px; object-fit: contain; border-radius: 6px;">
+                    <img src="<?= BASE_URL ?>uploads/<?= sanitize($shopLogo) ?>" alt="<?= sanitize($shopName) ?>" style="width: 34px; height: 34px; object-fit: cover; border-radius: 10px;">
                 <?php else: ?>
-                    <i class="fa-solid fa-mobile-screen-button" style="color: #fbbf24;"></i>
+                    <span>N</span>
                 <?php endif; ?>
             </div>
             <div class="brand-info">
-                <h1><?= sanitize($shopName) ?></h1>
-                <span><?= __('system_subname') ?></span>
+                <h1><?= __('app_name') ?></h1>
+                <span><?= sanitize($shopName) ?></span>
             </div>
             <button type="button" id="sidebarCloseBtn" class="sidebar-close-btn" aria-label="<?= __('close_menu') ?>" title="<?= __('close_menu') ?>">
                 <i class="fa-solid fa-xmark"></i>
@@ -96,134 +124,141 @@ $currentScript = basename($_SERVER['SCRIPT_NAME']);
         </div>
 
         <nav class="sidebar-nav">
-            <!-- 1. صفحه اصلی / Dashboard -->
             <a href="<?= BASE_URL ?>index.php" class="nav-link <?= ($currentScript === 'index.php') ? 'active' : '' ?>">
-                <i class="fa-solid fa-house" style="color: #38bdf8;"></i>
-                <span><?= __('nav_dashboard') ?></span>
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-border-all"></i>
+                    <span><?= __('nav_dashboard') ?></span>
+                </span>
             </a>
 
-            <!-- 2. فروختن جنس و بل جدید / Sales -->
             <a href="<?= BASE_URL ?>modules/sales.php" class="nav-link <?= ($currentScript === 'sales.php') ? 'active' : '' ?>">
-                <i class="fa-solid fa-cash-register" style="color: #34d399;"></i>
-                <span><?= __('nav_sales') ?></span>
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-cash-register"></i>
+                    <span><?= __('nav_sales') ?></span>
+                </span>
             </a>
 
-            <!-- 2.1 آرشیف بل ها / Invoices -->
             <a href="<?= BASE_URL ?>modules/invoices.php" class="nav-link <?= ($currentScript === 'invoices.php') ? 'active' : '' ?>">
-                <i class="fa-solid fa-receipt" style="color: #60a5fa;"></i>
-                <span><?= __('nav_invoices') ?></span>
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-receipt"></i>
+                    <span><?= __('nav_invoices') ?></span>
+                </span>
             </a>
-            
-            <!-- 3. گدام و اجناس / Stock -->
+
             <a href="<?= BASE_URL ?>modules/stock.php" class="nav-link <?= (in_array($currentScript, ['stock.php', 'stock_add.php', 'stock_edit.php', 'warehouse.php', 'categories.php'])) ? 'active' : '' ?>">
-                <i class="fa-solid fa-boxes-stacked" style="color: #fbbf24;"></i>
-                <span><?= __('nav_stock') ?></span>
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-boxes-stacked"></i>
+                    <span><?= __('nav_stock') ?></span>
+                </span>
             </a>
 
-            <!-- 4. قرضه ها و اقساط / Debts -->
             <a href="<?= BASE_URL ?>modules/debts.php" class="nav-link <?= ($currentScript === 'debts.php') ? 'active' : '' ?>">
-                <i class="fa-solid fa-hand-holding-dollar" style="color: #f87171;"></i>
-                <span><?= __('nav_debts') ?></span>
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-hand-holding-dollar"></i>
+                    <span><?= __('nav_debts') ?></span>
+                </span>
             </a>
 
-            <!-- 5. مشتریان / Customers -->
-            <a href="<?= BASE_URL ?>modules/customers.php" class="nav-link <?= ($currentScript === 'customers.php') ? 'active' : '' ?>" style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="display: flex; align-items: center; gap: 10px;">
-                    <i class="fa-solid fa-users" style="color: #c084fc;"></i>
+            <a href="<?= BASE_URL ?>modules/customers.php" class="nav-link <?= ($currentScript === 'customers.php') ? 'active' : '' ?>">
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-user-group"></i>
                     <span><?= __('nav_customers') ?></span>
                 </span>
                 <?php if (is_feature_locked('customers_module')): ?>
-                    <span class="badge-lock-tag" style="padding: 1px 6px; font-size: 10px;"><i class="fa-solid fa-lock text-amber-500"></i> <?= __('locked') ?></span>
+                    <span class="badge-lock-tag"><i class="fa-solid fa-lock"></i> <?= __('locked') ?></span>
                 <?php endif; ?>
             </a>
 
-            <!-- 6. مصارف دکان / Expenses -->
-            <a href="<?= BASE_URL ?>modules/expenses.php" class="nav-link <?= ($currentScript === 'expenses.php') ? 'active' : '' ?>" style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="display: flex; align-items: center; gap: 10px;">
-                    <i class="fa-solid fa-wallet" style="color: #f472b6;"></i>
+            <a href="<?= BASE_URL ?>modules/expenses.php" class="nav-link <?= ($currentScript === 'expenses.php') ? 'active' : '' ?>">
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-wallet"></i>
                     <span><?= __('nav_expenses') ?></span>
                 </span>
                 <?php if (is_feature_locked('expenses_module')): ?>
-                    <span class="badge-lock-tag" style="padding: 1px 6px; font-size: 10px;"><i class="fa-solid fa-lock text-amber-500"></i> <?= __('locked') ?></span>
+                    <span class="badge-lock-tag"><i class="fa-solid fa-lock"></i> <?= __('locked') ?></span>
                 <?php endif; ?>
             </a>
 
-            <!-- 6.1 ضرر و خسارات اجناس / Losses -->
             <a href="<?= BASE_URL ?>modules/losses.php" class="nav-link <?= ($currentScript === 'losses.php') ? 'active' : '' ?>">
-                <i class="fa-solid fa-triangle-exclamation" style="color: #ef4444;"></i>
-                <span><?= __('nav_losses') ?></span>
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-triangle-exclamation"></i>
+                    <span><?= __('nav_losses') ?></span>
+                </span>
             </a>
 
-            <!-- 7. شریک ها و سرمایه عمومی / Partners -->
             <a href="<?= BASE_URL ?>modules/partners.php" class="nav-link <?= (in_array($currentScript, ['partners.php', 'capital.php'])) ? 'active' : '' ?>">
-                <i class="fa-solid fa-vault" style="color: #2dd4bf;"></i>
-                <span><?= __('nav_partners') ?></span>
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-briefcase"></i>
+                    <span><?= __('nav_partners') ?></span>
+                </span>
             </a>
 
-            <!-- 7.1 حساب اختصاصی مضاربت / Mudaraba -->
             <a href="<?= BASE_URL ?>modules/mudaraba.php" class="nav-link <?= ($currentScript === 'mudaraba.php') ? 'active' : '' ?>">
-                <i class="fa-solid fa-handshake-angle" style="color: #10b981;"></i>
-                <span><?= __('nav_mudaraba') ?></span>
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-handshake"></i>
+                    <span><?= __('nav_mudaraba') ?></span>
+                </span>
             </a>
 
-            <!-- 8. گزارشات مالی / Reports -->
             <a href="<?= BASE_URL ?>modules/reports.php" class="nav-link <?= ($currentScript === 'reports.php') ? 'active' : '' ?>">
-                <i class="fa-solid fa-chart-pie" style="color: #818cf8;"></i>
-                <span><?= __('nav_reports') ?></span>
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    <span><?= __('nav_reports') ?></span>
+                </span>
             </a>
 
-            <!-- 9. هوش مصنوعی حسابدار دکان / AI Advisor -->
-            <a href="<?= BASE_URL ?>modules/ai_advisor.php" class="nav-link <?= ($currentScript === 'ai_advisor.php') ? 'active' : '' ?>" style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="display: flex; align-items: center; gap: 10px;">
-                    <i class="fa-solid fa-wand-magic-sparkles" style="color: #38bdf8;"></i>
+            <a href="<?= BASE_URL ?>modules/ai_advisor.php" class="nav-link <?= ($currentScript === 'ai_advisor.php') ? 'active' : '' ?>">
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-sparkles"></i>
                     <span><?= __('nav_ai_advisor') ?></span>
                 </span>
                 <?php if (is_feature_locked('ai_advisor')): ?>
-                    <span class="badge-lock-tag" style="padding: 1px 6px; font-size: 10px;"><i class="fa-solid fa-lock text-amber-500"></i> <?= __('locked') ?></span>
+                    <span class="badge-lock-tag"><i class="fa-solid fa-lock"></i> <?= __('locked') ?></span>
                 <?php endif; ?>
             </a>
 
-            <!-- 10. پشتیبان‌گیری دیتابیس / Backup -->
-            <a href="<?= BASE_URL ?>modules/backup.php" class="nav-link <?= ($currentScript === 'backup.php') ? 'active' : '' ?>" style="display: flex; justify-content: space-between; align-items: center;">
-                <span style="display: flex; align-items: center; gap: 10px;">
-                    <i class="fa-solid fa-database" style="color: #93c5fd;"></i>
+            <a href="<?= BASE_URL ?>modules/backup.php" class="nav-link <?= ($currentScript === 'backup.php') ? 'active' : '' ?>">
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-database"></i>
                     <span><?= __('nav_backup') ?></span>
                 </span>
                 <?php if (is_feature_locked('backup_module')): ?>
-                    <span class="badge-lock-tag" style="padding: 1px 6px; font-size: 10px;"><i class="fa-solid fa-lock text-amber-500"></i> <?= __('locked') ?></span>
+                    <span class="badge-lock-tag"><i class="fa-solid fa-lock"></i> <?= __('locked') ?></span>
                 <?php endif; ?>
             </a>
 
-            <!-- 11. درباره برنامه و سازنده / About -->
+            <a href="<?= BASE_URL ?>modules/settings.php" class="nav-link <?= ($currentScript === 'settings.php') ? 'active' : '' ?>">
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-gear"></i>
+                    <span><?= __('nav_settings') ?></span>
+                </span>
+            </a>
+
             <a href="<?= BASE_URL ?>modules/about.php" class="nav-link <?= ($currentScript === 'about.php') ? 'active' : '' ?>">
-                <i class="fa-solid fa-circle-info" style="color: #94a3b8;"></i>
-                <span><?= __('nav_about') ?></span>
+                <span class="nav-link-inner">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span><?= __('nav_about') ?></span>
+                </span>
             </a>
 
             <?php if (!empty($_SESSION['super_admin_verified']) || ($currentUser['username'] ?? '') === 'nikadmin'): ?>
-                <a href="<?= BASE_URL ?>admin/secret_panel_786.php" class="nav-link" style="color: #d97706; font-weight: 700; background: rgba(251, 191, 36, 0.12); border-radius: 6px; margin-top: 6px;">
-                    <i class="fa-solid fa-crown" style="color: #d97706;"></i>
-                    <span><?= __('nav_super_admin') ?></span>
+                <a href="<?= BASE_URL ?>admin/secret_panel_786.php" class="nav-link">
+                    <span class="nav-link-inner">
+                        <i class="fa-solid fa-shield-halved" style="color: #5271ff;"></i>
+                        <span><?= __('nav_super_admin') ?></span>
+                    </span>
                 </a>
             <?php endif; ?>
         </nav>
 
-        <div class="sidebar-footer">
-            <div class="user-snippet">
-                <div class="user-info">
-                    <div class="user-avatar">
-                        <i class="fa-solid fa-store"></i>
-                    </div>
-                    <div class="user-details">
-                        <div class="user-name"><?= sanitize(function_exists('display_user_fullname') ? display_user_fullname($currentUser['fullname']) : $currentUser['fullname']) ?></div>
-                        <div class="user-role">
-                            <?= __('shop_environment') ?>
-                        </div>
-                    </div>
-                </div>
-                <button type="button" onclick="lockShopScreen();" class="logout-btn" style="background: #fef3c7; color: #b45309; border: 1px solid #fde68a;" title="<?= __('lock_shop_screen') ?>">
-                    <i class="fa-solid fa-lock"></i>
-                </button>
+        <!-- Bottom Action Gradient Card matching reference -->
+        <div class="sidebar-cta-wrap">
+            <div class="sidebar-cta-card">
+                <div class="sidebar-cta-title"><?= __('quick_pos_cta_title') ?></div>
+                <a href="<?= BASE_URL ?>modules/settings.php" class="sidebar-cta-btn">
+                    <i class="fa-solid fa-sliders"></i>
+                    <span><?= __('quick_pos_cta_btn') ?></span>
+                </a>
             </div>
         </div>
     </aside>
@@ -234,67 +269,62 @@ $currentScript = basename($_SERVER['SCRIPT_NAME']);
     <!-- Main Content Area -->
     <main class="app-main">
         <header class="app-topbar">
-            <div class="page-title" style="display: flex; align-items: center; gap: 10px;">
+            <div class="page-title-block">
                 <button type="button" id="mobileMenuToggle" class="mobile-menu-toggle" aria-label="<?= __('nav_dashboard') ?>" title="<?= __('nav_dashboard') ?>">
                     <i class="fa-solid fa-bars"></i>
                 </button>
-                <?php if (!empty($shopLogo) && file_exists(__DIR__ . '/../uploads/' . $shopLogo)): ?>
-                    <div class="golden-aura-glow" style="width: 32px; height: 32px;">
-                        <img src="<?= BASE_URL ?>uploads/<?= sanitize($shopLogo) ?>" alt="Logo" style="width: 28px; height: 28px; object-fit: contain;">
-                    </div>
-                <?php endif; ?>
-                <h2><?= sanitize($displayTitle) ?></h2>
+                <div>
+                    <div class="page-greeting"><?= sprintf(__('hi_greeting'), sanitize($displayUserName)) ?></div>
+                    <h2 class="page-headline">
+                        <?= ($currentScript === 'index.php') ? sprintf(__('welcome_to'), sanitize($shopName)) : sanitize($displayTitle) ?>
+                    </h2>
+                </div>
             </div>
-            <div class="topbar-actions" style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-                <!-- Language Switcher Dropdown (English, Dari, Pashto) -->
+
+            <div class="topbar-actions">
+                <!-- Language Switcher Dropdown -->
                 <div class="lang-selector-wrapper" style="position: relative; display: inline-block;">
-                    <button type="button" id="langDropdownBtn" onclick="toggleLangDropdown(event)" class="btn btn-sm btn-lang" style="display: inline-flex; align-items: center; gap: 6px; background: #ffffff; color: #1e293b; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 11px; font-weight: 700; font-size: 12.5px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); cursor: pointer;" title="<?= __('select_language') ?>">
-                        <span style="font-size: 14px; line-height: 1;"><?= $currentLangInfo['flag'] ?></span>
-                        <span style="font-size: 12px;"><?= $currentLangInfo['native'] ?></span>
-                        <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: #64748b; margin-top: 1px;"></i>
+                    <button type="button" id="langDropdownBtn" onclick="toggleLangDropdown(event)" class="btn-lang-pill" title="<?= __('select_language') ?>">
+                        <span><?= $currentLangInfo['flag'] ?></span>
+                        <span><?= $currentLangInfo['native'] ?></span>
+                        <i class="fa-solid fa-chevron-down" style="font-size: 10px; color: #7c86a2;"></i>
                     </button>
-                    <div id="langDropdownMenu" class="lang-dropdown-menu" style="display: none; position: absolute; top: calc(100% + 6px); <?= $currentDir === 'rtl' ? 'left: 0;' : 'right: 0;' ?> background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px; box-shadow: 0 10px 25px rgba(0,0,0,0.12); min-width: 175px; z-index: 1100; overflow: hidden; padding: 5px;">
-                        <div style="font-size: 11px; font-weight: 800; color: #94a3b8; padding: 4px 8px 6px; border-bottom: 1px solid #f1f5f9; margin-bottom: 4px;">
+                    <div id="langDropdownMenu" class="lang-dropdown-menu" style="display: none; position: absolute; top: calc(100% + 8px); <?= $currentDir === 'rtl' ? 'left: 0;' : 'right: 0;' ?> background: #ffffff; border: 1px solid #e6eaf6; border-radius: 14px; box-shadow: 0 14px 32px rgba(15, 29, 86, 0.14); min-width: 185px; z-index: 1100; padding: 6px;">
+                        <div style="font-size: 11px; font-weight: 700; color: #9ca5be; padding: 6px 10px; border-bottom: 1px solid #f0f3fa; margin-bottom: 4px;">
                             <i class="fa-solid fa-globe ml-1"></i> <?= __('select_language') ?>
                         </div>
                         <?php foreach ($supportedLangs as $lCode => $lInfo): ?>
-                            <a href="?lang=<?= $lCode ?>" class="lang-dropdown-item" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 6px; text-decoration: none; font-size: 12.5px; font-weight: <?= $lCode === $currentLang ? '800' : '600' ?>; color: <?= $lCode === $currentLang ? '#0284c7' : '#334155' ?>; background: <?= $lCode === $currentLang ? '#eff6ff' : 'transparent' ?>; margin-bottom: 2px;">
+                            <a href="?lang=<?= $lCode ?>" class="lang-dropdown-item" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 10px; text-decoration: none; font-size: 12.5px; font-weight: <?= $lCode === $currentLang ? '800' : '600' ?>; color: <?= $lCode === $currentLang ? '#5271ff' : '#0f163a' ?>; background: <?= $lCode === $currentLang ? '#eef2ff' : 'transparent' ?>; margin-bottom: 2px;">
                                 <span style="display: flex; align-items: center; gap: 8px;">
-                                    <span style="font-size: 15px;"><?= $lInfo['flag'] ?></span>
+                                    <span><?= $lInfo['flag'] ?></span>
                                     <span><?= $lInfo['native'] ?></span>
                                 </span>
                                 <?php if ($lCode === $currentLang): ?>
-                                    <i class="fa-solid fa-check" style="font-size: 11px; color: #0284c7;"></i>
+                                    <i class="fa-solid fa-check" style="font-size: 11px; color: #5271ff;"></i>
                                 <?php endif; ?>
                             </a>
                         <?php endforeach; ?>
                     </div>
                 </div>
 
-                <?php if (!empty($_SESSION['super_admin_verified']) || ($currentUser['username'] ?? '') === 'nikadmin'): ?>
-                    <a href="<?= BASE_URL ?>admin/secret_panel_786.php" class="btn btn-sm btn-super-admin" style="background: linear-gradient(135deg, #d97706, #b45309); color: #ffffff; font-weight: 800; border-radius: 8px; padding: 7px 12px; border: none; box-shadow: 0 2px 8px rgba(217, 119, 6, 0.25); display: inline-flex; align-items: center; gap: 6px;" title="<?= __('nav_super_admin') ?>">
-                        <i class="fa-solid fa-crown" style="font-size: 13px;"></i>
-                        <span class="mobile-hide-text"><?= __('nav_super_admin') ?></span>
-                    </a>
-                <?php endif; ?>
-                <div class="topbar-clock">
-                    <i class="fa-regular fa-clock" style="color: #0284c7; font-size: 13px;"></i>
-                    <span style="font-family: inherit;"><?= to_persian_num(date('Y/m/d')) ?></span>
-                    <span style="color: #cbd5e1;">|</span>
-                    <span style="font-family: inherit; color: #0284c7;"><?= to_persian_num(date('H:i')) ?></span>
-                </div>
-                <a href="<?= BASE_URL ?>modules/sales.php" class="btn btn-sm" style="display: inline-flex; align-items: center; gap: 7px; background: linear-gradient(135deg, #0284c7, #0369a1); color: #ffffff; font-weight: 800; border-radius: 8px; padding: 7px 14px; border: none; box-shadow: 0 2px 8px rgba(2, 132, 199, 0.25);">
-                    <i class="fa-solid fa-cart-shopping" style="font-size: 14px;"></i>
-                    <span class="mobile-hide-text"><?= __('quick_sell') ?></span>
+                <!-- Screen Lock & PIN Settings -->
+                <button type="button" onclick="lockShopScreen();" class="topbar-icon-btn" title="<?= __('lock_shop_screen') ?>">
+                    <i class="fa-regular fa-bell"></i>
+                </button>
+                <button type="button" onclick="openScreenLockSettingsModal();" class="topbar-icon-btn" title="<?= __('set_pin') ?>">
+                    <i class="fa-solid fa-key"></i>
+                </button>
+
+                <!-- User Profile Avatar -->
+                <a href="<?= BASE_URL ?>modules/settings.php" class="topbar-avatar" title="<?= sanitize($displayUserName) ?>">
+                    <i class="fa-solid fa-user"></i>
                 </a>
-                <!-- Screen Lock Button (Shopkeeper Security) -->
-                <button type="button" onclick="lockShopScreen();" class="btn btn-sm" style="background: linear-gradient(135deg, #fffbeb, #fef3c7); color: #92400e; border: 1.5px solid #fde68a; font-weight: 800; border-radius: 8px; padding: 7px 13px; display: inline-flex; align-items: center; gap: 6px; box-shadow: 0 2px 6px rgba(245, 158, 11, 0.15);" title="<?= __('lock_shop_screen') ?>">
-                    <i class="fa-solid fa-shield-halved" style="color: #d97706; font-size: 13px;"></i>
-                    <span class="mobile-hide-text"><?= __('lock_shop_screen') ?></span>
-                </button>
-                <button type="button" onclick="openScreenLockSettingsModal();" class="btn btn-sm" style="background: #ffffff; color: #475569; border: 1px solid #cbd5e1; border-radius: 8px; padding: 7px 10px; display: inline-flex; align-items: center; justify-content: center; box-shadow: 0 1px 3px rgba(0,0,0,0.04);" title="<?= __('set_pin') ?>">
-                    <i class="fa-solid fa-key" style="color: #64748b; font-size: 13px;"></i>
-                </button>
+
+                <!-- Topbar Global Search -->
+                <form action="<?= BASE_URL ?>modules/stock.php" method="GET" class="topbar-search-form">
+                    <i class="fa-solid fa-magnifying-glass topbar-search-icon"></i>
+                    <input type="text" name="search" class="topbar-search-input" placeholder="<?= __('search_placeholder') ?>" value="<?= sanitize($_GET['search'] ?? '') ?>">
+                </form>
             </div>
         </header>
 
@@ -316,10 +346,9 @@ $currentScript = basename($_SERVER['SCRIPT_NAME']);
         </script>
 
         <div class="app-content">
-
-            <?php 
+            <?php
             $flash = get_flash();
-            if ($flash): 
+            if ($flash):
             ?>
                 <div class="alert alert-<?= sanitize($flash['type']) ?>">
                     <i class="fa-solid fa-circle-info"></i>

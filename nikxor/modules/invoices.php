@@ -1,8 +1,7 @@
 <?php
 /**
- * NiKXor - Mobile Shop Management System
- * Sales Bills Archive (آرشیف بل ها)
- * URL: http://localhost/nikxor/modules/invoices.php
+ * NiKXor - Business & Accounting Management System
+ * Sales Bills Archive
  */
 
 require_once __DIR__ . '/../config/database.php';
@@ -13,12 +12,12 @@ require_once __DIR__ . '/../includes/auth.php';
 auth_require();
 $currentUser = auth_user();
 
-$pageTitle = 'آرشیف بل ها';
+$pageTitle = _t('Invoices Archive', 'آرشیف بل ها', 'د بلونو آرشیف');
 
 // Handle Actions (Single Delete, Bulk Delete, Edit Invoice)
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
     if (!csrf_verify($_POST['csrf_token'] ?? '')) {
-        set_flash('خطای امنیتی نشست!', 'danger');
+        set_flash(_t('Session security error!', 'خطای امنیتی نشست!', 'د ناستې امنیتي تېروتنه!'), 'danger');
         redirect(BASE_URL . 'modules/invoices.php');
     }
 
@@ -38,26 +37,26 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                 $pdo->commit();
 
                 log_activity($currentUser['id'], 'حذف بل فروش', "حذف بل {$invNo}");
-                set_flash("بل {$invNo} با موفقیت حذف گردید.", 'success');
+                set_flash(_t("Invoice {$invNo} deleted successfully.", "بل {$invNo} با موفقیت حذف گردید.", "بل {$invNo} په بریالیتوب ړنګ شو."), 'success');
             } catch (Exception $e) {
                 $pdo->rollBack();
-                set_flash('خطا در حذف بل: ' . $e->getMessage(), 'danger');
+                set_flash(_t('Error deleting invoice: ', 'خطا در حذف بل: ', 'د بل په ړنګولو کې تېروتنه: ') . $e->getMessage(), 'danger');
             }
         }
         redirect(BASE_URL . 'modules/invoices.php');
     }
 
-    // 2. Bulk Delete Invoices (سلکت و حذف گروهی بل ها)
+    // 2. Bulk Delete Invoices
     if ($_POST['action'] === 'bulk_delete_invoices') {
         $selectedIds = $_POST['selected_ids'] ?? [];
         if (!is_array($selectedIds) || empty($selectedIds)) {
-            set_flash('هیچ بلی برای حذف انتخاب نشده است.', 'warning');
+            set_flash(_t('No invoice selected for deletion.', 'هیچ بلی برای حذف انتخاب نشده است.', 'د ړنګولو لپاره هیڅ بل نه دی ټاکل شوی.'), 'warning');
             redirect(BASE_URL . 'modules/invoices.php');
         }
 
         $validIds = array_values(array_filter(array_map('intval', $selectedIds), fn($id) => $id > 0));
         if (empty($validIds)) {
-            set_flash('شناسه‌های ارسالی معتبر نمی‌باشند.', 'danger');
+            set_flash(_t('Submitted IDs are invalid.', 'شناسه‌های ارسالی معتبر نمی‌باشند.', 'لېږل شوي پېژندونه باوري نه دي.'), 'danger');
             redirect(BASE_URL . 'modules/invoices.php');
         }
 
@@ -73,10 +72,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
             $pdo->commit();
 
             log_activity($currentUser['id'], 'حذف گروهی بل‌ها', "حذف {$deletedCount} بل فروش انتخاب شده");
-            set_flash("تعداد " . to_persian_num($deletedCount) . " بل با موفقیت حذف گردیدند.", 'success');
+            set_flash(_t(
+                "{$deletedCount} invoice(s) deleted successfully.",
+                "تعداد " . to_persian_num($deletedCount) . " بل با موفقیت حذف گردیدند.",
+                "{$deletedCount} بلونه په بریالیتوب سره ړنګ شول."
+            ), 'success');
         } catch (Exception $e) {
             $pdo->rollBack();
-            set_flash('خطا در حذف گروهی بل‌ها: ' . $e->getMessage(), 'danger');
+            set_flash(_t('Bulk delete error: ', 'خطا در حذف گروهی بل‌ها: ', 'د ډله‌ییز ړنګولو تېروتنه: ') . $e->getMessage(), 'danger');
         }
         redirect(BASE_URL . 'modules/invoices.php');
     }
@@ -91,7 +94,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
         $notes = trim($_POST['notes'] ?? '');
 
         if ($editId <= 0 || empty($custName)) {
-            set_flash('لطفاً نام مشتری را وارد نمایید.', 'danger');
+            set_flash(_t('Please enter the customer name.', 'لطفاً نام مشتری را وارد نمایید.', 'مهرباني وکړئ د پېرودونکي نوم ولیکئ.'), 'danger');
         } else {
             try {
                 $cur = $pdo->query("SELECT * FROM sales WHERE id = " . (int)$editId)->fetch();
@@ -137,10 +140,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action'])) {
                     }
 
                     log_activity($currentUser['id'], 'ویرایش بل فروش', "ویرایش بل {$cur['invoice_no']}");
-                    set_flash("بل {$cur['invoice_no']} با موفقیت ویرایش گردید.", 'success');
+                    set_flash(_t("Invoice {$cur['invoice_no']} updated successfully.", "بل {$cur['invoice_no']} با موفقیت ویرایش گردید.", "بل {$cur['invoice_no']} په بریالیتوب سم شو."), 'success');
                 }
             } catch (Exception $e) {
-                set_flash('خطا در ویرایش بل: ' . $e->getMessage(), 'danger');
+                set_flash(_t('Error updating invoice: ', 'خطا در ویرایش بل: ', 'د بل په سمولو کې تېروتنه: ') . $e->getMessage(), 'danger');
             }
         }
         redirect(BASE_URL . 'modules/invoices.php');
@@ -221,7 +224,7 @@ if (!empty($invoiceIds)) {
     $itemsStmt = $pdo->prepare("SELECT sale_id, product_name, quantity, total_price FROM sale_items WHERE sale_id IN ($inPlaceholders)");
     $itemsStmt->execute($invoiceIds);
     while ($it = $itemsStmt->fetch()) {
-        $itemsBySale[$it['sale_id']][] = $it['product_name'] . ' (' . (int)$it['quantity'] . ' دانه)';
+        $itemsBySale[$it['sale_id']][] = display_seeded_text($it['product_name']) . ' (' . display_qty_unit((int)$it['quantity']) . ')';
     }
 }
 
@@ -233,18 +236,18 @@ require_once __DIR__ . '/../includes/header.php';
         <div>
             <h1 style="font-size: 20px; font-weight: 800; color: #0f172a; margin: 0; display: flex; align-items: center; gap: 8px;">
                 <i class="fa-solid fa-receipt text-primary"></i>
-                <?= __(invoices_title) ?>
+                <?= _t('Sales Invoices Archive', 'آرشیف بل‌های فروش', 'د پلور بلونو آرشیف') ?>
             </h1>
             <p style="color: #64748b; font-size: 13px; margin: 4px 0 0 0;">
-                <?= $currentLang === 'en' ? 'Manage, search, and reprint sales invoices by date, customer, and items.' : ($currentLang === 'ps' ? 'د نېټې، مشخصاتو او د پېرودونکي نوم له مخې د پلورل شوو بلونو لټون او چاپ.' : 'مدیریت، جستجو و چاپ مجدد تمام بل‌های فروش صادر شده مطابق تاریخ، مشخصات و نام خریدار') ?>
+                <?= _t('Manage, search, and reprint sales invoices by date, customer, and items.', 'مدیریت، جستجو و چاپ مجدد تمام بل‌های فروش صادر شده مطابق تاریخ، مشخصات و نام خریدار', 'د نېټې، مشخصاتو او د پېرودونکي نوم له مخې د پلورل شوو بلونو لټون او چاپ.') ?>
             </p>
         </div>
         <div style="display: flex; gap: 8px;">
             <a href="<?= BASE_URL ?>modules/sales.php" class="btn btn-primary" style="padding: 8px 16px;">
-                <i class="fa-solid fa-plus ml-1"></i> <?= __(btn_new_sale) ?>
+                <i class="fa-solid fa-plus ml-1"></i> <?= __('btn_new_sale') ?>
             </a>
             <button onclick="window.print()" class="btn btn-secondary" style="padding: 8px 16px;">
-                <i class="fa-solid fa-print ml-1"></i> <?= __(report_print_btn) ?>
+                <i class="fa-solid fa-print ml-1"></i> <?= __('report_print_btn') ?>
             </button>
         </div>
     </div>
@@ -252,19 +255,19 @@ require_once __DIR__ . '/../includes/header.php';
     <!-- SUMMARY METRICS -->
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 12px; color: #64748b; font-weight: 600; margin-bottom: 4px;"><?= $currentLang === 'en' ? 'Total Invoices' : ($currentLang === 'ps' ? 'ټول بلونه' : 'تعداد کل بل‌ها') ?></div>
-            <div style="font-size: 22px; font-weight: 800; color: #0284c7;"><?= number_format((int)$summary['total_invoices']) ?> <span style="font-size: 12px; font-weight: normal;"><?= $currentLang === 'en' ? 'bills' : ($currentLang === 'ps' ? 'بله' : 'بل') ?></span></div>
+            <div style="font-size: 12px; color: #64748b; font-weight: 600; margin-bottom: 4px;"><?= _t('Total Invoices', 'تعداد کل بل‌ها', 'ټول بلونه') ?></div>
+            <div style="font-size: 22px; font-weight: 800; color: #0284c7;"><?= number_format((int)$summary['total_invoices']) ?> <span style="font-size: 12px; font-weight: normal;"><?= _t('bills', 'بل', 'بله') ?></span></div>
         </div>
         <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 12px; color: #166534; font-weight: 600; margin-bottom: 4px;"><?= __(report_gross_sales) ?></div>
+            <div style="font-size: 12px; color: #166534; font-weight: 600; margin-bottom: 4px;"><?= __('report_gross_sales') ?></div>
             <div style="font-size: 20px; font-weight: 800; color: #15803d;"><?= format_money($summary['grand_total_sales']) ?></div>
         </div>
         <div style="background: #eff6ff; border: 1px solid #bfdbfe; border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 12px; color: #1e40af; font-weight: 600; margin-bottom: 4px;"><?= $currentLang === 'en' ? 'Total Cash Received' : ($currentLang === 'ps' ? 'ټولې ترلاسه شوې نغدې پیسې' : 'مجموع نقدی دریافت شده') ?></div>
+            <div style="font-size: 12px; color: #1e40af; font-weight: 600; margin-bottom: 4px;"><?= _t('Total Cash Received', 'مجموع نقدی دریافت شده', 'ټولې ترلاسه شوې نغدې پیسې') ?></div>
             <div style="font-size: 20px; font-weight: 800; color: #1d4ed8;"><?= format_money($summary['total_paid']) ?></div>
         </div>
         <div style="background: #fff1f2; border: 1px solid #fecdd3; border-radius: 12px; padding: 16px; text-align: center;">
-            <div style="font-size: 12px; color: #9f1239; font-weight: 600; margin-bottom: 4px;"><?= __(total_receivables_stat) ?></div>
+            <div style="font-size: 12px; color: #9f1239; font-weight: 600; margin-bottom: 4px;"><?= __('total_receivables_stat') ?></div>
             <div style="font-size: 20px; font-weight: 800; color: #be123c;"><?= format_money($summary['total_remaining_debt']) ?></div>
         </div>
     </div>
@@ -273,31 +276,31 @@ require_once __DIR__ . '/../includes/header.php';
     <form method="GET" action="" style="background: #f1f5f9; padding: 16px; border-radius: 10px; margin-bottom: 20px;">
         <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; align-items: flex-end;">
             <div class="form-group" style="margin-bottom: 0;">
-                <label class="form-label" style="font-size: 12px; font-weight: 700;"><?= $currentLang === 'en' ? 'Invoice # or Customer Name/Phone:' : ($currentLang === 'ps' ? 'د بل شمېره یا د پیرودونکي نوم/تلیفون:' : 'شماره بل یا نام/شماره مشتری:') ?></label>
-                <input type="text" name="search" class="form-control" placeholder="مثلاً: NZ یا احمد..." value="<?= sanitize($search) ?>">
+                <label class="form-label" style="font-size: 12px; font-weight: 700;"><?= _t('Invoice # or Customer Name/Phone:', 'شماره بل یا نام/شماره مشتری:', 'د بل شمېره یا د پېرودونکي نوم/تلیفون:') ?></label>
+                <input type="text" name="search" class="form-control" placeholder="<?= _t('e.g. INV-101 or Ahmad...', 'مثلاً: INV یا احمد...', 'لکه: INV یا احمد...') ?>" value="<?= sanitize($search) ?>">
             </div>
             <div class="form-group" style="margin-bottom: 0;">
-                <label class="form-label" style="font-size: 12px; font-weight: 700;"><?= __(from_date) ?></label>
+                <label class="form-label" style="font-size: 12px; font-weight: 700;"><?= __('report_start_date') ?></label>
                 <input type="date" name="date_from" class="form-control" value="<?= sanitize($dateFrom) ?>">
             </div>
             <div class="form-group" style="margin-bottom: 0;">
-                <label class="form-label" style="font-size: 12px; font-weight: 700;"><?= __(to_date) ?></label>
+                <label class="form-label" style="font-size: 12px; font-weight: 700;"><?= __('report_end_date') ?></label>
                 <input type="date" name="date_to" class="form-control" value="<?= sanitize($dateTo) ?>">
             </div>
             <div class="form-group" style="margin-bottom: 0;">
-                <label class="form-label" style="font-size: 12px; font-weight: 700;"><?= __(invoice_filter_payment) ?></label>
+                <label class="form-label" style="font-size: 12px; font-weight: 700;"><?= __('invoice_filter_payment') ?></label>
                 <select name="status" class="form-control">
-                    <option value="all" <?= ($status === 'all') ? 'selected' : '' ?>><?= $currentLang === 'en' ? 'All Payment Types' : ($currentLang === 'ps' ? 'ټول حالتونه' : 'همه وضعیت‌ها') ?></option>
-                    <option value="cash" <?= ($status === 'cash') ? 'selected' : '' ?>><?= $currentLang === 'en' ? 'Cash Only' : ($currentLang === 'ps' ? 'یوازې نغد' : 'فقط نقدی') ?></option>
-                    <option value="debt" <?= ($status === 'debt') ? 'selected' : '' ?>><?= $currentLang === 'en' ? 'With Loan / Credit' : ($currentLang === 'ps' ? 'له پور سره' : 'دارای قرضه') ?></option>
-                    <option value="installment" <?= ($status === 'installment') ? 'selected' : '' ?>><?= $currentLang === 'en' ? 'Installments' : ($currentLang === 'ps' ? 'په قسطونو' : 'اقساطی') ?></option>
+                    <option value="all" <?= ($status === 'all') ? 'selected' : '' ?>><?= _t('All Payment Types', 'همه وضعیت‌ها', 'ټول حالتونه') ?></option>
+                    <option value="cash" <?= ($status === 'cash') ? 'selected' : '' ?>><?= _t('Cash Only', 'فقط نقدی', 'یوازې نغد') ?></option>
+                    <option value="debt" <?= ($status === 'debt') ? 'selected' : '' ?>><?= _t('With Loan / Credit', 'دارای قرضه', 'له پور سره') ?></option>
+                    <option value="installment" <?= ($status === 'installment') ? 'selected' : '' ?>><?= _t('Installments', 'اقساطی', 'په قسطونو') ?></option>
                 </select>
             </div>
             <div style="display: flex; gap: 8px;">
                 <button type="submit" class="btn btn-primary" style="flex: 1; padding: 9px;">
-                    <i class="fa-solid fa-filter ml-1"></i> <?= __(filter) ?>
+                    <i class="fa-solid fa-filter ml-1"></i> <?= __('filter') ?>
                 </button>
-                <a href="<?= BASE_URL ?>modules/invoices.php" class="btn btn-secondary" style="padding: 9px;" title="<?= __(reset) ?>">
+                <a href="<?= BASE_URL ?>modules/invoices.php" class="btn btn-secondary" style="padding: 9px;" title="<?= _t('Reset', 'بازنشانی', 'بیا تنظیمول') ?>">
                     <i class="fa-solid fa-rotate-left"></i>
                 </a>
             </div>
@@ -339,18 +342,18 @@ require_once __DIR__ . '/../includes/header.php';
             <thead>
                 <tr>
                     <th style="width: 38px; text-align: center;">
-                        <input type="checkbox" id="selectAllInvoicesHeader" onchange="toggleAllInvoices(this)" title="انتخاب همه">
+                        <input type="checkbox" id="selectAllInvoicesHeader" onchange="toggleAllInvoices(this)" title="<?= _t('Select All', 'انتخاب همه', 'ټول ټاکل') ?>">
                     </th>
                     <th style="width: 45px; text-align: center;">#</th>
-                    <th><?= __(col_inv_no) ?></th>
-                    <th><?= __(col_date) ?></th>
-                    <th><?= __(invoice_customer_col) ?></th>
-                    <th><?= __(col_items) ?></th>
-                    <th style="text-align: center;"><?= __(invoice_total_col) ?></th>
-                    <th style="text-align: center;"><?= __(debt_paid_amount) ?></th>
-                    <th style="text-align: center;"><?= __(debt_remaining_amount) ?></th>
-                    <th style="text-align: center;"><?= __(invoice_filter_payment) ?></th>
-                    <th style="text-align: center; min-width: 220px;"><?= __(col_actions) ?></th>
+                    <th><?= __('invoice_number_col') ?></th>
+                    <th><?= __('invoice_date_col') ?></th>
+                    <th><?= __('invoice_customer_col') ?></th>
+                    <th><?= __('invoice_items_label') ?></th>
+                    <th style="text-align: center;"><?= __('invoice_total_col') ?></th>
+                    <th style="text-align: center;"><?= __('debt_paid_amount') ?></th>
+                    <th style="text-align: center;"><?= __('debt_remaining_amount') ?></th>
+                    <th style="text-align: center;"><?= __('invoice_filter_payment') ?></th>
+                    <th style="text-align: center; min-width: 220px;"><?= __('actions') ?></th>
                 </tr>
             </thead>
             <tbody>
@@ -387,7 +390,7 @@ require_once __DIR__ . '/../includes/header.php';
                             </td>
                             <td>
                                 <div style="font-weight: 700; color: #0f172a; font-size: 13.5px;">
-                                    <?= sanitize($inv['customer_name']) ?>
+                                    <?= sanitize(display_seeded_text($inv['customer_name'])) ?>
                                 </div>
                                 <?php if (!empty($inv['customer_phone'])): ?>
                                     <div style="font-size: 11.5px; color: #475569; direction: ltr; text-align: right;">
@@ -400,7 +403,7 @@ require_once __DIR__ . '/../includes/header.php';
                                     <?= sanitize($itemsText) ?>
                                 </div>
                                 <span class="badge badge-secondary" style="font-size: 10px; margin-top: 4px;">
-                                    <?= (int)$inv['total_items_count'] ?> قلم جنس
+                                    <?= display_item_count((int)$inv['total_items_count']) ?>
                                 </span>
                             </td>
                             <td style="text-align: center; font-weight: 800; color: #0f172a; font-size: 13.5px;">
@@ -410,10 +413,10 @@ require_once __DIR__ . '/../includes/header.php';
                                 <?= format_money($inv['paid_amount'], false) ?>
                             </td>
                             <td style="text-align: center; font-weight: 700; color: <?= $hasDebt ? '#e11d48' : '#64748b' ?>; font-size: 13px;">
-                                <?= $hasDebt ? format_money($inv['remaining_amount'], false) : '۰' ?>
+                                <?= $hasDebt ? format_money($inv['remaining_amount'], false) : ($currentLang === 'en' ? '0' : '۰') ?>
                             </td>
                             <td style="text-align: center;">
-                                <?php if ($inv['payment_type'] === 'اقساط' || $inv['payment_type'] === 'installment'): ?>
+                                <?php if ($inv['payment_type'] === 'اقساط' || $inv['payment_type'] === 'installment' || $inv['payment_type'] === 'قسط وار'): ?>
                                     <span class="badge" style="background: #fef3c7; color: #b45309;"><?= display_payment_type('قسط وار') ?></span>
                                 <?php elseif ($hasDebt): ?>
                                     <span class="badge badge-danger"><?= display_payment_type('قرض') ?></span>
@@ -423,10 +426,10 @@ require_once __DIR__ . '/../includes/header.php';
                             </td>
                             <td style="text-align: center;">
                                 <div style="display: flex; gap: 4px; justify-content: center; align-items: center; flex-wrap: wrap;">
-                                    <a href="<?= BASE_URL ?>print/invoice.php?id=<?= $inv['id'] ?>" target="_blank" class="btn btn-sm btn-primary" title="پرینت و ذخیره PDF" style="padding: 4px 8px;">
+                                    <a href="<?= BASE_URL ?>print/invoice.php?id=<?= $inv['id'] ?>" target="_blank" class="btn btn-sm btn-primary" title="<?= _t('Print & Save PDF', 'پرینت و ذخیره PDF', 'چاپ او PDF خوندي کول') ?>" style="padding: 4px 8px;">
                                         <i class="fa-solid fa-file-pdf"></i>
                                     </a>
-                                    <a href="<?= BASE_URL ?>print/invoice.php?id=<?= $inv['id'] ?>&export=doc" class="btn btn-sm btn-secondary" title="دانلود نسخه Word (.doc)" style="padding: 4px 8px;">
+                                    <a href="<?= BASE_URL ?>print/invoice.php?id=<?= $inv['id'] ?>&export=doc" class="btn btn-sm btn-secondary" title="<?= _t('Download Word (.doc)', 'دانلود نسخه Word (.doc)', 'د Word بڼه ډاونلوډ (.doc)') ?>" style="padding: 4px 8px;">
                                         <i class="fa-solid fa-file-word"></i>
                                     </a>
                                     <button type="button" class="btn btn-sm btn-secondary" style="padding: 4px 8px;"
@@ -440,14 +443,14 @@ require_once __DIR__ . '/../includes/header.php';
                                                 'payment_type' => $inv['payment_type'],
                                                 'notes' => $inv['notes'] ?? ''
                                             ], JSON_HEX_TAG | JSON_HEX_APOS | JSON_HEX_QUOT | JSON_HEX_AMP) ?>);'
-                                            title="ویرایش مشخصات بل">
+                                            title="<?= _t('Edit Invoice', 'ویرایش مشخصات بل', 'د بل مشخصات سمول') ?>">
                                         <i class="fa-solid fa-pen-to-square"></i>
                                     </button>
-                                    <form method="POST" action="" onsubmit="return confirm('آیا از حذف این بل فروش اطمینان کامل دارید؟ اقلام و حساب قرضه متصل به آن نیز حذف خواهد شد.');" style="display: inline; margin: 0;">
+                                    <form method="POST" action="" onsubmit="return confirm(<?= json_encode(_t('Are you sure you want to delete this invoice? Linked items and debts will also be removed.', 'آیا از حذف این بل فروش اطمینان کامل دارید؟ اقلام و حساب قرضه متصل به آن نیز حذف خواهد شد.', 'ایا تاسو د دې بل په ړنګولو ډاډه یاست؟ تړلي توکي او پورونه به هم ړنګ شي.')) ?>);" style="display: inline; margin: 0;">
                                         <?= csrf_field() ?>
                                         <input type="hidden" name="action" value="delete_invoice">
                                         <input type="hidden" name="invoice_id" value="<?= $inv['id'] ?>">
-                                        <button type="submit" class="btn btn-sm btn-danger" style="padding: 4px 8px;" title="حذف بل">
+                                        <button type="submit" class="btn btn-sm btn-danger" style="padding: 4px 8px;" title="<?= __('delete') ?>">
                                             <i class="fa-solid fa-trash-can"></i>
                                         </button>
                                     </form>
@@ -463,10 +466,10 @@ require_once __DIR__ . '/../includes/header.php';
 
 <!-- Modal: Edit Invoice (ویرایش بل فروش) -->
 <div id="editInvoiceModal" class="feature-modal-backdrop" onclick="if(event.target === this) closeEditInvoiceModal();">
-    <div class="feature-modal-box" style="max-width: 500px; text-align: right;">
+    <div class="feature-modal-box" style="max-width: 500px; text-align: <?= $currentDir === 'rtl' ? 'right' : 'left' ?>; direction: <?= $currentDir ?>;">
         <button type="button" class="feature-modal-close" onclick="closeEditInvoiceModal();">&times;</button>
         <h3 style="font-size: 16px; font-weight: 800; margin-bottom: 16px; color: #0f172a;">
-            <i class="fa-solid fa-pen-to-square ml-1" style="color: #0284c7;"></i> <?= $currentLang === 'en' ? 'Edit Invoice' : ($currentLang === 'ps' ? 'د بل سمول' : 'ویرایش مشخصات بل') ?> <span id="editInvNumber" style="color: #0284c7;"></span>
+            <i class="fa-solid fa-pen-to-square ml-1" style="color: #0284c7;"></i> <?= _t('Edit Invoice', 'ویرایش مشخصات بل', 'د بل سمول') ?> <span id="editInvNumber" style="color: #0284c7;"></span>
         </h3>
 
         <form method="POST" action="">
@@ -475,27 +478,27 @@ require_once __DIR__ . '/../includes/header.php';
             <input type="hidden" name="invoice_id" id="editInvId" value="0">
 
             <div style="background: #f8fafc; padding: 10px 14px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 12px; font-size: 13px;">
-                <?= __(invoice_total_col) ?>: <strong id="editInvTotalText" style="color: #0f172a;">0</strong> <?= get_currency_label() ?>
+                <?= __('invoice_total_col') ?>: <strong id="editInvTotalText" style="color: #0f172a;">0</strong> <?= get_currency_label() ?>
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                 <div class="form-group">
-                    <label class="form-label"><?= __(invoice_customer_col) ?>:</label>
+                    <label class="form-label"><?= __('invoice_customer_col') ?>:</label>
                     <input type="text" name="customer_name" id="editInvCustomerName" class="form-control" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label"><?= __(customer_phone_label) ?>:</label>
+                    <label class="form-label"><?= __('customer_phone_label') ?>:</label>
                     <input type="text" name="customer_phone" id="editInvCustomerPhone" class="form-control numeric-input">
                 </div>
             </div>
 
             <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 12px;">
                 <div class="form-group">
-                    <label class="form-label"><?= __(debt_paid_amount) ?> (<?= get_currency_label() ?>):</label>
+                    <label class="form-label"><?= __('debt_paid_amount') ?> (<?= get_currency_label() ?>):</label>
                     <input type="number" step="any" name="paid_amount" id="editInvPaidAmount" class="form-control numeric-input" required>
                 </div>
                 <div class="form-group">
-                    <label class="form-label"><?= __(invoice_filter_payment) ?>:</label>
+                    <label class="form-label"><?= __('invoice_filter_payment') ?>:</label>
                     <select name="payment_type" id="editInvPaymentType" class="form-control">
                         <option value="نقد"><?= display_payment_type('نقد') ?></option>
                         <option value="قرض"><?= display_payment_type('قرض') ?></option>
@@ -505,16 +508,16 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
 
             <div class="form-group" style="margin-bottom: 16px;">
-                <label class="form-label"><?= $currentLang === 'en' ? 'Invoice Notes:' : ($currentLang === 'ps' ? 'د بل یادښت:' : 'یادداشت بل:') ?></label>
+                <label class="form-label"><?= _t('Invoice Notes:', 'یادداشت بل:', 'د بل یادښت:') ?></label>
                 <input type="text" name="notes" id="editInvNotes" class="form-control">
             </div>
 
             <div style="display: flex; gap: 10px;">
                 <button type="submit" class="btn btn-primary" style="flex: 1; justify-content: center; padding: 10px;">
-                    <i class="fa-solid fa-check ml-1"></i> <?= __(save_settings) ?>
+                    <i class="fa-solid fa-check ml-1"></i> <?= __('save') ?>
                 </button>
                 <button type="button" class="btn btn-secondary" onclick="closeEditInvoiceModal();">
-                    <?= __(cancel) ?>
+                    <?= __('cancel') ?>
                 </button>
             </div>
         </form>
@@ -522,6 +525,10 @@ require_once __DIR__ . '/../includes/header.php';
 </div>
 
 <script>
+const INV_LANG = <?= json_encode($currentLang) ?>;
+const INV_MSG_SELECT_ONE = <?= json_encode(_t('Please select at least one invoice to delete.', 'لطفاً حداقل یک بل را برای حذف انتخاب نمایید.', 'مهرباني وکړئ د ړنګولو لپاره لږ تر لږه یو بل وټاکئ.')) ?>;
+const INV_MSG_BULK_CONFIRM = <?= json_encode(_t('Are you sure you want to delete the selected invoices? Linked items and debts will also be deleted.', 'آیا از حذف گروهی بل‌های انتخاب شده اطمینان کامل دارید؟ اقلام و حسابات قرضه متصل به این بل‌ها نیز حذف خواهند شد.', 'ایا تاسو د ټاکل شوو بلونو په ډله‌ییز ړنګولو ډاډه یاست؟ تړلي توکي او پورونه به هم ړنګ شي.')) ?>;
+
 // Bulk Selection Logic for Invoices
 function toggleAllInvoices(headerMaster) {
     const checkboxes = document.querySelectorAll('.inv-chk');
@@ -545,7 +552,7 @@ function updateInvBulkBar() {
 
     if (count > 0) {
         bar.style.display = 'block';
-        countText.textContent = count.toLocaleString('fa-IR');
+        countText.textContent = INV_LANG === 'en' ? count.toLocaleString('en-US') : count.toLocaleString('fa-IR');
     } else {
         bar.style.display = 'none';
     }
@@ -554,11 +561,11 @@ function updateInvBulkBar() {
 function confirmBulkDeleteInvoices() {
     const checkboxes = document.querySelectorAll('.inv-chk:checked');
     if (checkboxes.length === 0) {
-        alert('لطفاً حداقل یک بل را برای حذف انتخاب نمایید.');
+        alert(INV_MSG_SELECT_ONE);
         return;
     }
 
-    if (!confirm(`آیا از حذف تعداد ${checkboxes.length} بل فروش انتخاب شده به صورت گروهی اطمینان کامل دارید؟ اقلام و حسابات قرضه متصل به این بل‌ها نیز حذف خواهند شد.`)) {
+    if (!confirm(INV_MSG_BULK_CONFIRM)) {
         return;
     }
 

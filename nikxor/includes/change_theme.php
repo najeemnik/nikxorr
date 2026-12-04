@@ -1,6 +1,6 @@
 <?php
 /**
- * NiKXor - Mobile Shop Management System
+ * NiKXor - Business & Inventory Management System
  * Theme Switcher Handler
  */
 
@@ -11,8 +11,8 @@ require_once __DIR__ . '/auth.php';
 
 auth_require();
 
-$allowedThemes = ['classic', 'dark_gold', 'emerald', 'glass'];
-$theme = $_GET['theme'] ?? $_POST['theme'] ?? 'classic';
+$allowedThemes = ['peymen', 'classic', 'dark_gold', 'emerald', 'glass'];
+$theme = $_GET['theme'] ?? $_POST['theme'] ?? 'peymen';
 
 if (in_array($theme, $allowedThemes)) {
     update_setting('active_theme', $theme);

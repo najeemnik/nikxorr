@@ -1,6 +1,6 @@
 <?php
 /**
- * NiKXor - Mobile Shop Management System
+ * NiKXor - Business & Inventory Management System
  * General System Configuration
  */
 
@@ -18,9 +18,9 @@ if (function_exists('mb_internal_encoding')) {
 date_default_timezone_set('Asia/Kabul');
 
 // Application Constants
-defined('APP_NAME') or define('APP_NAME', 'NiKXor');
+defined('APP_NAME') or define('APP_NAME', 'NiK Smart Count');
 defined('APP_VERSION') or define('APP_VERSION', '1.0.0');
-defined('DEFAULT_SHOP_NAME') or define('DEFAULT_SHOP_NAME', 'فروشگاه ضیا');
+defined('DEFAULT_SHOP_NAME') or define('DEFAULT_SHOP_NAME', 'حسابی هوشمند نیک - اداره فروشگاه');
 defined('CURRENCY_NAME') or define('CURRENCY_NAME', 'افغانی');
 
 // Root Paths
@@ -54,7 +54,7 @@ if (!defined('BASE_URL')) {
 }
 
 // Application Secret Key for cryptographic operations (CSRF, tokens)
-defined('APP_SECRET_KEY') or define('APP_SECRET_KEY', 'nikxor_shop_zia_7869922334455667788_secure_salt');
+defined('APP_SECRET_KEY') or define('APP_SECRET_KEY', 'nik_smart_count_7869922334455667788_secure_salt');
 
 // Secure and Universal Session Initialization (Compatible with Desktop, Mobile, XAMPP, and Web Hosting)
 if (session_status() === PHP_SESSION_NONE) {

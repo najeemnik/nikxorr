@@ -1,6 +1,5 @@
 -- ===================================================
--- NiKXor - Mobile Shop Management System
--- Shop Name: فروشگاه ضیا
+-- NiK Smart Count - Store Management (حسابی هوشمند نیک - اداره فروشگاه)
 -- Target Database: MySQL (XAMPP / phpMyAdmin)
 -- Database Name: nikxor_db
 -- ===================================================
@@ -24,7 +23,7 @@ CREATE TABLE `users` (
 
 -- Default Admin Users (nikadmin: afghanwashere / admin: admin123)
 INSERT INTO `users` (`id`, `username`, `password`, `fullname`, `role`, `status`, `created_at`) VALUES
-(1, 'nikadmin', '$2y$10$w09aVeqxXN1JtE.1nI92iOlzW66W9Pq32c02mK3m1hHjF4hXG105e', 'احمد ضیا (مدیر کل)', 'admin', 'active', NOW()),
+(1, 'nikadmin', '$2y$10$w09aVeqxXN1JtE.1nI92iOlzW66W9Pq32c02mK3m1hHjF4hXG105e', 'مدیر کل سیستم (Office 3)', 'admin', 'active', NOW()),
 (2, 'admin', '$2y$10$w2444z0A9dVnFHPlaDuVeeyMedoWGomkhcSmRXZj.JuLd2JtIX67O', 'مدیر سیستم (Admin)', 'admin', 'active', NOW());
 
 -- 2. Categories Table (with index on name column)
@@ -39,11 +38,11 @@ CREATE TABLE `categories` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `categories` (`id`, `name`, `description`, `is_sample`) VALUES
-(1, 'مبایل سامسونگ', 'انواع گوشی های سامسونگ گلکسی سری S و A', 1),
-(2, 'مبایل آیفون', 'گوشی های اصلی اپل آیفون با ضمانت کارتن', 1),
-(3, 'اکسسیری', 'چارجر، هندزفری، کیبل و پاوربانک', 1),
-(4, 'قطعات و پرزه', 'ال سی دی، بتری، گلس کمره و بدنه', 1),
-(5, 'کاور و گلس', 'انواع پوش، کاور سیلیکونی و محافظ صفحه', 1);
+(1, 'کالاهای عمومی', 'محصولات و اجناس اصلی فروشگاه', 1),
+(2, 'محصولات ویژه', 'اقلام پرفروش و ممتاز', 1),
+(3, 'لوازم و ملزومات', 'ملزومات جانبی و اقلام مصرفی', 1),
+(4, 'تجهیزات و قطعات', 'ابزارآلات، قطعات و تجهیزات تجاری', 1),
+(5, 'بسته‌بندی و ملزومات', 'کارتن، پوشش و لوازم بسته‌بندی', 1);
 
 -- 3. Partners Table
 DROP TABLE IF EXISTS `partners`;
@@ -60,7 +59,7 @@ CREATE TABLE `partners` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `partners` (`id`, `name`, `phone`, `share_percentage`, `investment_amount`, `join_date`, `status`, `notes`) VALUES
-(1, 'اشکان', '0791510046', 50.00, 500000.00, '2026-01-01', 'active', 'شریک اصلی دکان');
+(1, 'شریک نمونه ۱', '', 50.00, 500000.00, '2026-01-01', 'active', 'شریک اصلی تجارت');
 
 -- 4. Stock Table
 DROP TABLE IF EXISTS `stock`;
@@ -93,28 +92,13 @@ CREATE TABLE `stock` (
   FOREIGN KEY (`partner_id`) REFERENCES `partners`(`id`) ON DELETE SET NULL
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
--- Sample 20 products
+-- Sample universal products
 INSERT INTO `stock` (`name`, `category_id`, `specifications`, `quantity`, `purchase_price`, `expenses`, `country_of_origin`, `supplier_name`, `warehouse_location`, `capital_amount`, `partner_id`, `purchase_date`, `is_sample`) VALUES
-('سامسونگ گلکسی S24 Ultra (نمونه)', 1, '256GB / 12GB RAM - Titanium Black - Dual SIM', 4, 68000.00, 500.00, 'ویتنام', 'دبی الکترونیکس', 'ویترین مرکزی', 274000.00, 1, CURDATE(), 1),
-('آیفون 15 پرو مکس (نمونه)', 2, '256GB - Natural Titanium - ZAA با کارتن اصلی', 3, 74000.00, 600.00, 'امریکا', 'واردات دبی', 'ویترین مرکزی', 223800.00, 1, CURDATE(), 1),
-('سامسونگ گلکسی A55 5G (نمونه)', 1, '128GB / 8GB RAM - Awesome Iceblue', 6, 24500.00, 200.00, 'ویتنام', 'کابل فون', 'الماری ۲ طبقه ۱', 148200.00, 1, CURDATE(), 1),
-('آیفون 13 نرمال (نمونه)', 2, '128GB - Starlight White - سلامت بتری 100%', 5, 42000.00, 400.00, 'جاپان', 'واردات دبی', 'ویترین ۲', 212000.00, 1, CURDATE(), 1),
-('سامسونگ گلکسی A15 (نمونه)', 1, '128GB / 6GB RAM - Blue Black', 8, 11500.00, 150.00, 'هند', 'کابل فون', 'الماری ۲ طبقه ۲', 93200.00, 1, CURDATE(), 1),
-('آیفون 14 پرو (نمونه)', 2, '256GB - Deep Purple - سیمکارت خور فیزیکی', 2, 61000.00, 500.00, 'امریکا', 'واردات دبی', 'ویترین مرکزی', 123000.00, 1, CURDATE(), 1),
-('چارجر اورجینال سامسونگ 25W (نمونه)', 3, 'سه پین اورجینال ویتنام با کیبل Type-C', 25, 650.00, 20.00, 'ویتنام', 'چین امپورت', 'الماری اکسسیری', 16750.00, 1, CURDATE(), 1),
-('چارجر 20W اپل آیفون اورجینال (نمونه)', 3, 'پک اصلی با گارانتی تعویض', 20, 950.00, 30.00, 'چین', 'چین امپورت', 'الماری اکسسیری', 19600.00, 1, CURDATE(), 1),
-('کیبل فست شارژ تایپ سی انکر (نمونه)', 3, 'طول ۱ متر روکش بافته ضد قطعی Anker', 30, 320.00, 10.00, 'چین', 'چین امپورت', 'الماری اکسسیری', 9900.00, 1, CURDATE(), 1),
-('پاوربانک ۲۰ هزار میلی آمپر شیائومی (نمونه)', 3, '20000mAh 22.5W Fast Charge دو خروجی', 10, 1400.00, 50.00, 'چین', 'چین امپورت', 'الماری ۱ طبقه ۳', 14500.00, 1, CURDATE(), 1),
-('ایربادز بی‌سیم سامسونگ Galaxy Buds 2 (نمونه)', 3, 'نویز کنسلینگ فعال ANC - رنگ زیتونی', 4, 4500.00, 100.00, 'ویتنام', 'دبی الکترونیکس', 'ویترین صوتی', 18400.00, 1, CURDATE(), 1),
-('هندزفری سیمی اورجینال آیفون Lightning (نمونه)', 3, 'پک شرکتی اصلی با کیفیت صدای بیس دار', 18, 480.00, 15.00, 'چین', 'چین امپورت', 'الماری اکسسیری', 8910.00, 1, CURDATE(), 1),
-('ال سی دی اورجینال آیفون 11 (نمونه)', 4, 'روکاری اورجینال تست شده با تاچ سالم', 3, 3800.00, 100.00, 'چین', 'پرزه جات کابل', 'بخش پرزه جات', 11700.00, 1, CURDATE(), 1),
-('ال سی دی سامسونگ A32 اورجینال سرویس پک (نمونه)', 4, 'Super AMOLED با فریم اصلی ویتنام', 3, 4200.00, 100.00, 'ویتنام', 'پرزه جات کابل', 'بخش پرزه جات', 12900.00, 1, CURDATE(), 1),
-('بتری اصلی آیفون 12 پرو مکس (نمونه)', 4, 'تقویتی با آی‌سی اورجینال ۱۰۰ درصد', 7, 1650.00, 50.00, 'چین', 'پرزه جات کابل', 'بخش پرزه جات', 11900.00, 1, CURDATE(), 1),
-('گلس پرایوسی آیفون 15 پرو (نمونه)', 5, 'ضد جاسوسی 9D تمام صفحه فول چسب', 40, 90.00, 5.00, 'چین', 'چین امپورت', 'کشو گلس ۱', 3800.00, 1, CURDATE(), 1),
-('گلس سوپر دی سامسونگ A54 (نمونه)', 5, 'Super D شفاف ضد خط و خش', 50, 60.00, 5.00, 'چین', 'چین امپورت', 'کشو گلس ۲', 3250.00, 1, CURDATE(), 1),
-('کاور سیلیکونی اصل آیفون 13 (نمونه)', 5, 'مخمل داخل اورجینال در ۵ رنگ متنوع', 22, 180.00, 10.00, 'چین', 'چین امپورت', 'استند کاور', 4180.00, 1, CURDATE(), 1),
-('کاور مگ سیف شفاف سامسونگ S23 Ultra (نمونه)', 5, 'ضد زردی با حلقه مگنتی قوی', 15, 240.00, 10.00, 'چین', 'چین امپورت', 'استند کاور', 3750.00, 1, CURDATE(), 1),
-('سوزن سیمکارت و تبدیل خشاب (نمونه)', 3, 'بسته ۱۰۰ عددی استیل مقاوم', 10, 50.00, 2.00, 'چین', 'چین امپورت', 'کشو میز', 520.00, 1, CURDATE(), 1);
+('محصول تجاری درجه یک (نمونه)', 2, 'کیفیت ممتاز - سری جدید - بسته‌بندی اصلی', 10, 15000.00, 200.00, 'چین', 'تأمین‌کننده مرکزی', 'قفسه A1', 152000.00, 1, CURDATE(), 1),
+('بسته کالای عمده استاندارد (نمونه)', 1, 'کارتن ۱۲ عددی استاندارد', 18, 4500.00, 100.00, 'دوبی', 'شرکت واردات تجارت', 'قفسه B2', 82800.00, 1, CURDATE(), 1),
+('مجموعه لوازم کاربردی (نمونه)', 3, 'پک کامل مصرفی با ضمانت کیفیت', 25, 850.00, 25.00, 'چین', 'بازرگانی آسیا', 'قفسه C1', 21875.00, 1, CURDATE(), 1),
+('ابزار و قطعه صنعتی مدل Pro (نمونه)', 4, 'مقاوم - دارای برگه اصالت و گارانتی', 6, 6800.00, 150.00, 'ترکیه', 'تجهیزات کابل', 'انبار ۱', 41700.00, 1, CURDATE(), 1),
+('بسته محافظ و بسته‌بندی ایمن (نمونه)', 5, 'بسته ۵۰ عددی استاندارد', 30, 300.00, 15.00, 'ایران', 'تولیدی نور', 'قفسه D1', 9450.00, 1, CURDATE(), 1);
 
 -- 5. Customers Table
 DROP TABLE IF EXISTS `customers`;
@@ -227,7 +211,7 @@ CREATE TABLE `capital` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `capital` (`amount`, `transaction_type`, `source_description`, `transaction_date`) VALUES
-(1000000.00, 'سرمایه', 'سرمایه اولیه فروشگاه ضیا', '2026-01-01');
+(1000000.00, 'سرمایه', 'سرمایه اولیه فروشگاه', '2026-01-01');
 
 -- 12. Expenses Table
 DROP TABLE IF EXISTS `expenses`;
@@ -255,18 +239,20 @@ CREATE TABLE `settings` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `settings` (`setting_key`, `setting_value`) VALUES
-('shop_name', 'فروشگاه ضیا'),
-('shop_phone_central', '0791510046 — اشکان'),
-('shop_phone_secondary', '0747230143 — احمد ضیا'),
-('shop_phone_whatsapp', '008619584867173'),
-('shop_address_central', 'کابل مقابل پل خشتی موبایل سنتر منزل چهارم دوکان A323'),
-('shop_address_secondary', 'موبایل سنتر منزل سوم دوکان A248'),
+('shop_name', 'حسابی هوشمند نیک - اداره فروشگاه'),
+('shop_slogan', 'مدیریت هوشمند فروش، گدام و حسابداری جامع فروشگاه'),
+('shop_phone_central', ''),
+('shop_phone_secondary', ''),
+('shop_phone_whatsapp', ''),
+('shop_address_central', ''),
+('shop_address_secondary', ''),
 ('currency_title', 'افغانی'),
 ('currency', 'افغانی'),
 ('currency_symbol', 'AFN'),
-('invoice_footer_note', 'با تشکر از خریداری شما. اجناس بدون تکت و کارتن مسترد نمی گردد.'),
+('invoice_footer_note', 'با تشکر از خریداری شما. اجناس فروخته‌شده مطابق شرایط بل قابل بررسی است.'),
 ('auto_print_invoice', '0'),
 ('low_stock_threshold', '3'),
+('active_theme', 'peymen'),
 ('screen_lock_enabled', '1'),
 ('screen_lock_pin', '1234'),
 ('super_admin_pin', '2277512');
@@ -314,23 +300,23 @@ CREATE TABLE `custom_features` (
   `description_fa` TEXT,
   `description_en` TEXT,
   `formula_expression` TEXT,
-  `is_locked` TINYINT(1) DEFAULT 1,
+  `is_locked` TINYINT(1) DEFAULT 0,
   `created_at` DATETIME DEFAULT CURRENT_TIMESTAMP,
   `updated_at` DATETIME DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 
 INSERT INTO `custom_features` (`feature_key`, `title_fa`, `title_en`, `description_fa`, `description_en`, `is_locked`) VALUES
-('low_stock_alert', 'هشدار کمبود موجودی', 'Low Stock Alert Notification', 'نمایش بنر و هشدارهای خودکار کسری کالا در سربرگ صفحات', 'Automated top alerts and banners for items with critical low quantity', 1),
-('view_low_stock', 'مشاهده تمام اجناس کمبود', 'View All Low Stock Items', 'دسترسی به جدول تحلیلی و گزارش فیلتر شده کالاهای رو به اتمام', 'Detailed list and smart analytics of products nearing zero quantity', 1),
-('preview_profit_specs', 'پیش‌نمایش مشخصات و مفاد', 'Live Profit & Specs Preview', 'محاسبه زنده حاشیه مفاد تخمینی و جزئیات تخنیکی کالا در هنگام فروش', 'Real-time estimated margin, markup calculation, and technical specs badge on POS', 1),
-('shelf_view', 'نمای قفسه‌ها / الماری', 'Shelf & Cabinet Visualizer', 'نمایش گرید بصری الماری‌ها، ردیف‌ها و قفسه‌های دکان و انبار', 'Visual rack, shelf, and cabinet locator grid layout for products', 1),
-('capital_turnover', 'مدیریت گردش سرمایه دکان', 'Capital Flow & Turnover Management', 'ارزیابی سرعت بازگشت سرمایه، نقدینگی و تزریق وجوه نقدی جدید', 'Capital rotation cycles, cash injections, and cash velocity index', 1),
-('top_selling_report', 'پرفروش‌ترین اجناس در این دوره', 'Top Selling Products Analytics', 'نمودار و جدول پرفروش‌ترین برندها، مدل‌ها و لوازم جانبی', 'Rankings and statistics of best performing models and accessories', 1),
-('cash_debt_period_report', 'وضعیت نقدینگی و قرضه‌ها در این بازه', 'Liquidity & Outstanding Debts in Period', 'گزارش تحلیلی نقدینگی موجود در برابر مطالبات و بدهی‌های معوقه', 'Cash flow health audit comparing collected vs pending debts for selected timeframe', 1),
-('warehouse_position', 'موقعیت در گدام / دکان', 'Warehouse & In-Shop Location Tracking', 'تفکیک دقیق ردیف انبار، کشو، الماری و بخش فروشگاهی', 'Detailed warehouse aisle, bay, drawer, and showroom placement tracking', 1),
-('expenses_module', 'مدیریت مصارف عمومی دکان', 'General Shop Expenses Module', 'ثبت هزینه‌های عمومی دکان (کرایه، برق، مصارف متفرقه) - ثبت ضرر فعال می‌ماند', 'General overhead expenses tracking (losses logging remains active)', 1),
-('customers_module', 'مدیریت مشتریان VIP و پیشرفته', 'Advanced Customers & VIP Club', 'دسته‌بندی عمده و پرچون، امتیاز مشتریان و فیلترهای تکمیلی', 'Wholesale vs retail categorization, VIP tiering, and detailed profile filters', 1),
-('ai_advisor', 'هوش مصنوعی حسابدار و تحلیلگر دکان', 'Smart AI Shop Accountant & Advisor', 'مشاوره هوشمند، پیش‌بینی فروش و پاسخ فوری به سوالات حسابداری و سود دکان', 'AI powered financial advisor answering queries, forecast demands, and profit audit', 1),
-('backup_module', 'پشتیبان‌گیری ابری و محلی (بک‌آپ)', 'Cloud & Local Database Backup Module', 'تهیه نسخه پشتیبان خودکار و دستی از دیتابیس دکان و بازگردانی اطلاعات', 'Automated & manual database backup export and restoration system', 1);
+('low_stock_alert', 'هشدار کمبود موجودی', 'Low Stock Alert Notification', 'نمایش بنر و هشدارهای خودکار کسری کالا در سربرگ صفحات', 'Automated top alerts and banners for items with critical low quantity', 0),
+('view_low_stock', 'مشاهده تمام اجناس کمبود', 'View All Low Stock Items', 'دسترسی به جدول تحلیلی و گزارش فیلتر شده کالاهای رو به اتمام', 'Detailed list and smart analytics of products nearing zero quantity', 0),
+('preview_profit_specs', 'پیش‌نمایش مشخصات و مفاد', 'Live Profit & Specs Preview', 'محاسبه زنده حاشیه مفاد تخمینی و جزئیات کالا در هنگام فروش', 'Real-time estimated margin, markup calculation, and specs badge on POS', 0),
+('shelf_view', 'نمای قفسه‌ها / الماری', 'Shelf & Cabinet Visualizer', 'نمایش گرید بصری الماری‌ها، ردیف‌ها و قفسه‌های دکان و انبار', 'Visual rack, shelf, and cabinet locator grid layout for products', 0),
+('capital_turnover', 'مدیریت گردش سرمایه دکان', 'Capital Flow & Turnover Management', 'ارزیابی سرعت بازگشت سرمایه، نقدینگی و تزریق وجوه نقدی جدید', 'Capital rotation cycles, cash injections, and cash velocity index', 0),
+('top_selling_report', 'پرفروش‌ترین اجناس در این دوره', 'Top Selling Products Analytics', 'نمودار و جدول پرفروش‌ترین اجناس، کالاها و دسته‌بندی‌ها', 'Rankings and statistics of best performing products and categories', 0),
+('cash_debt_period_report', 'وضعیت نقدینگی و قرضه‌ها در این بازه', 'Liquidity & Outstanding Debts in Period', 'گزارش تحلیلی نقدینگی موجود در برابر مطالبات و بدهی‌های معوقه', 'Cash flow health audit comparing collected vs pending debts for selected timeframe', 0),
+('warehouse_position', 'موقعیت در گدام / دکان', 'Warehouse & In-Shop Location Tracking', 'تفکیک دقیق ردیف انبار، کشو، الماری و بخش فروشگاهی', 'Detailed warehouse aisle, bay, drawer, and showroom placement tracking', 0),
+('expenses_module', 'مدیریت مصارف عمومی دکان', 'General Business Expenses Module', 'ثبت هزینه‌های عمومی دکان (کرایه، برق، مصارف متفرقه) - ثبت ضرر فعال می‌ماند', 'General overhead expenses tracking (losses logging remains active)', 0),
+('customers_module', 'مدیریت مشتریان VIP و پیشرفته', 'Advanced Customers & VIP Club', 'دسته‌بندی عمده و پرچون، امتیاز مشتریان و فیلترهای تکمیلی', 'Wholesale vs retail categorization, VIP tiering, and detailed profile filters', 0),
+('ai_advisor', 'هوش مصنوعی حسابدار و تحلیلگر دکان', 'Smart AI Business Accountant & Advisor', 'مشاوره هوشمند، پیش‌بینی فروش و پاسخ فوری به سوالات حسابداری و سود تجارت', 'AI powered financial advisor answering queries, forecast demands, and profit audit', 0),
+('backup_module', 'پشتیبان‌گیری ابری و محلی (بک‌آپ)', 'Cloud & Local Database Backup Module', 'تهیه نسخه پشتیبان خودکار و دستی از دیتابیس و بازگردانی اطلاعات', 'Automated & manual database backup export and restoration system', 0);
 
 SET FOREIGN_KEY_CHECKS = 1;

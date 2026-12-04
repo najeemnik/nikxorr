@@ -1,6 +1,6 @@
 <?php
 /**
- * NiKXor - Mobile Shop Management System
+ * NiKXor - Business & Inventory Management System
  * Screen Lock and Custom PIN Handler
  */
 
@@ -14,6 +14,7 @@ if (session_status() === PHP_SESSION_NONE) {
 }
 
 $action = $_POST['action'] ?? $_GET['action'] ?? '';
+$lang = function_exists('get_current_lang') ? get_current_lang() : 'en';
 
 // 1. AJAX: Lock Screen
 if ($action === 'lock_screen') {
@@ -37,30 +38,29 @@ if ($action === 'verify_unlock') {
 
     $isMatch = false;
 
-    // If screen lock PIN requirement is turned off by shopkeeper, any attempt unlocks
     if ($lockEnabled === '0' || empty($currentLockPin)) {
         $isMatch = true;
     } elseif ($cleanPin === $currentLockPin) {
         $isMatch = true;
     } elseif ($cleanPin === $masterPin || ($masterPin === '2277512' && ($cleanPin === '2277512' || $cleanPin === 'Nik@786#Master'))) {
-        // Universal emergency master key
         $isMatch = true;
     }
 
     header('Content-Type: application/json; charset=utf-8');
     if ($isMatch) {
         $_SESSION['screen_locked'] = false;
-        echo json_encode(['success' => true, 'message' => 'صفحه با موفقیت بازگشایی شد.']);
+        $okMsg = ($lang === 'en') ? 'Screen unlocked successfully.' : (($lang === 'ps') ? 'سکرین په بریالیتوب سره خلاص شو.' : 'صفحه با موفقیت بازگشایی شد.');
+        echo json_encode(['success' => true, 'message' => $okMsg]);
     } else {
-        echo json_encode(['success' => false, 'message' => 'پین‌کد وارد شده نادرست است!']);
+        echo json_encode(['success' => false, 'message' => __('msg_invalid_pin')]);
     }
     exit;
 }
 
-// 3. POST Form: Save Custom Lock PIN Settings (Shopkeeper's Choice)
+// 3. POST Form: Save Custom Lock PIN Settings
 if ($action === 'save_screen_lock_settings') {
     if (!csrf_verify($_POST['csrf_token'] ?? '')) {
-        set_flash('خطای امنیتی نشست!', 'danger');
+        set_flash(__('msg_server_error'), 'danger');
         redirect($_SERVER['HTTP_REFERER'] ?? (BASE_URL . 'index.php'));
     }
 
@@ -78,11 +78,13 @@ if ($action === 'save_screen_lock_settings') {
 
         if (!empty($cleanNewPin)) {
             if (strlen($cleanNewPin) < 3) {
-                set_flash('پین‌کد قفل صفحه باید حداقل ۳ رقم باشد.', 'danger');
+                $shortMsg = ($lang === 'en') ? 'Lock PIN must be at least 3 digits.' : (($lang === 'ps') ? 'پین کوډ باید لږ تر لږه ۳ عدده وي.' : 'پین‌کد قفل صفحه باید حداقل ۳ رقم باشد.');
+                set_flash($shortMsg, 'danger');
                 redirect($_SERVER['HTTP_REFERER'] ?? (BASE_URL . 'index.php'));
             }
             if ($cleanNewPin !== $cleanConfirmPin) {
-                set_flash('تکرار پین‌کد با پین‌کد جدید همخوانی ندارد!', 'danger');
+                $mismatchMsg = ($lang === 'en') ? 'PIN confirmation does not match!' : (($lang === 'ps') ? 'د پین کوډ تکرار سم نه دی!' : 'تکرار پین‌کد با پین‌کد جدید همخوانی ندارد!');
+                set_flash($mismatchMsg, 'danger');
                 redirect($_SERVER['HTTP_REFERER'] ?? (BASE_URL . 'index.php'));
             }
             update_setting('screen_lock_pin', $cleanNewPin);
@@ -90,8 +92,9 @@ if ($action === 'save_screen_lock_settings') {
     }
 
     update_setting('screen_lock_enabled', $lockEnabled);
-    log_activity($_SESSION['user_id'] ?? 1, 'تنظیم پین‌کد قفل صفحه', 'تغییر تنظیمات پین‌کد دلخواه قفل صفحه توسط دکاندار');
-    set_flash('تنظیمات قفل صفحه و پین‌کد دلخواه با موفقیت ذخیره گردید.', 'success');
+    log_activity($_SESSION['user_id'] ?? 1, 'Screen lock settings updated', 'Custom screen lock PIN preferences updated');
+    $savedMsg = ($lang === 'en') ? 'Screen lock & PIN settings saved successfully.' : (($lang === 'ps') ? 'د سکرین قفل او پین تنظیمات په بریالیتوب سره خوندي شول.' : 'تنظیمات قفل صفحه و پین‌کد با موفقیت ذخیره گردید.');
+    set_flash($savedMsg, 'success');
     redirect($_SERVER['HTTP_REFERER'] ?? (BASE_URL . 'index.php'));
 }
 

@@ -1,4 +1,4 @@
-# NiKXor Mobile Shop Security Protection
+# NiKXor Business Security Protection
 Options -Indexes
 
 # 1. Deny access to sensitive files (SQLite DB, SQL dumps, locks, logs)

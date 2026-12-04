@@ -1,9 +1,8 @@
 <?php
 /**
- * NiKXor - Mobile Shop Management System
+ * NiK Smart Count - Store Management
  * Automated Database & System Installer
- * 
- * Target Environment: XAMPP (Apache + MySQL + PHP)
+ *
  * URL: http://localhost/nikxor/install.php
  */
 
@@ -29,10 +28,11 @@ if (!$alreadyInstalled) {
 
 if ($alreadyInstalled && !defined('CLI_INSTALL')) {
     if (!auth_check() || auth_user()['role'] !== 'admin') {
-        die('<div style="font-family: sans-serif; text-align: center; margin-top: 60px; direction: rtl; max-width: 500px; margin-left: auto; margin-right: auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff;">' .
-            '<h2 style="color: #0f172a; margin-bottom: 10px;">سیستم قبلاً با موفقیت نصب و فعال شده است</h2>' .
-            '<p style="color: #64748b; font-size: 14px; line-height: 1.6;">جهت حفظ امنیت دکان و جلوگیری از دستکاری معلومات، صفحه نصب قفل گردیده است.</p>' .
-            '<p style="margin-top: 20px;"><a href="index.php" style="background: #2563eb; color: #ffffff; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: bold;">ورود به محیط دکان</a></p>' .
+        $dir = function_exists('get_current_dir') ? get_current_dir() : 'ltr';
+        die('<div style="font-family: sans-serif; text-align: center; margin-top: 60px; direction: ' . $dir . '; max-width: 500px; margin-left: auto; margin-right: auto; padding: 24px; border: 1px solid #e2e8f0; border-radius: 8px; background: #ffffff;">' .
+            '<h2 style="color: #0f172a; margin-bottom: 10px;">' . _t('System Already Installed', 'سیستم قبلاً با موفقیت نصب و فعال شده است', 'سیسټم مخکې نصب او فعال شوی دی') . '</h2>' .
+            '<p style="color: #64748b; font-size: 14px; line-height: 1.6;">' . _t('For business data protection, the installer page is locked.', 'جهت حفظ امنیت و جلوگیری از دستکاری معلومات، صفحه نصب قفل گردیده است.', 'د معلوماتو د خوندیتوب لپاره د نصب پاڼه بنده ده.') . '</p>' .
+            '<p style="margin-top: 20px;"><a href="index.php" style="background: #2563eb; color: #ffffff; padding: 8px 18px; border-radius: 6px; text-decoration: none; font-size: 14px; font-weight: bold;">' . _t('Open Dashboard', 'ورود به پیشخوان', 'ډشبورډ ته ننوتل') . '</a></p>' .
             '</div>');
     }
 }
@@ -224,7 +224,7 @@ if ($isPost) {
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP
         ){$tableOptions}");
 
-        // 15. Custom Features Table for Super Admin Control Center
+        // 15. Custom Features Table for Service Lock Control (all unlocked by default)
         $pdo->exec("CREATE TABLE IF NOT EXISTS custom_features (
             id {$pkDef},
             feature_key VARCHAR(100) NOT NULL UNIQUE,
@@ -233,25 +233,25 @@ if ($isPost) {
             description_fa TEXT,
             description_en TEXT,
             formula_expression TEXT,
-            is_locked TINYINT(1) DEFAULT 1,
+            is_locked TINYINT(1) DEFAULT 0,
             created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
             updated_at DATETIME DEFAULT CURRENT_TIMESTAMP
         ){$tableOptions}");
 
-        // Seed 0: Default Custom Features with Expenses locked by default
+        // Seed 0: Default Custom Features (All Unlocked By Default = 0)
         $defaultFeaturesList = [
-            ['low_stock_alert', 'هشدار کمبود موجودی', 'Low Stock Alert Notification', 'نمایش بنر و هشدارهای خودکار کسری کالا در سربرگ صفحات', 'Automated top alerts and banners for items with critical low quantity', 1],
-            ['view_low_stock', 'مشاهده تمام اجناس کمبود', 'View All Low Stock Items', 'دسترسی به جدول تحلیلی و گزارش فیلتر شده کالاهای رو به اتمام', 'Detailed list and smart analytics of products nearing zero quantity', 1],
-            ['preview_profit_specs', 'پیش‌نمایش مشخصات و مفاد', 'Live Profit & Specs Preview', 'محاسبه زنده حاشیه مفاد تخمینی و جزئیات تخنیکی کالا در هنگام فروش', 'Real-time estimated margin, markup calculation, and technical specs badge on POS', 1],
-            ['shelf_view', 'نمای قفسه‌ها / الماری', 'Shelf & Cabinet Visualizer', 'نمایش گرید بصری الماری‌ها، ردیف‌ها و قفسه‌های دکان و انبار', 'Visual rack, shelf, and cabinet locator grid layout for products', 1],
-            ['capital_turnover', 'مدیریت گردش سرمایه دکان', 'Capital Flow & Turnover Management', 'ارزیابی سرعت بازگشت سرمایه، نقدینگی و تزریق وجوه نقدی جدید', 'Capital rotation cycles, cash injections, and cash velocity index', 1],
-            ['top_selling_report', 'پرفروش‌ترین اجناس در این دوره', 'Top Selling Products Analytics', 'نمودار و جدول پرفروش‌ترین برندها، مدل‌ها و لوازم جانبی', 'Rankings and statistics of best performing models and accessories', 1],
-            ['cash_debt_period_report', 'وضعیت نقدینگی و قرضه‌ها در این بازه', 'Liquidity & Outstanding Debts in Period', 'گزارش تحلیلی نقدینگی موجود در برابر مطالبات و بدهی‌های معوقه', 'Cash flow health audit comparing collected vs pending debts for selected timeframe', 1],
-            ['warehouse_position', 'موقعیت در گدام / دکان', 'Warehouse & In-Shop Location Tracking', 'تفکیک دقیق ردیف انبار، کشو، الماری و بخش فروشگاهی', 'Detailed warehouse aisle, bay, drawer, and showroom placement tracking', 1],
-            ['expenses_module', 'مدیریت مصارف عمومی دکان', 'General Shop Expenses Module', 'ثبت هزینه‌های عمومی دکان (کرایه، برق، مصارف متفرقه) - ثبت ضرر فعال می‌ماند', 'General overhead expenses tracking (losses logging remains active)', 1],
-            ['customers_module', 'مدیریت مشتریان VIP و پیشرفته', 'Advanced Customers & VIP Club', 'دسته‌بندی عمده و پرچون، امتیاز مشتریان و فیلترهای تکمیلی', 'Wholesale vs retail categorization, VIP tiering, and detailed profile filters', 1],
-            ['ai_advisor', 'هوش مصنوعی حسابدار و تحلیلگر دکان', 'Smart AI Shop Accountant & Advisor', 'مشاوره هوشمند، پیش‌بینی فروش و پاسخ فوری به سوالات حسابداری و سود دکان', 'AI powered financial advisor answering queries, forecast demands, and profit audit', 1],
-            ['backup_module', 'پشتیبان‌گیری ابری و محلی (بک‌آپ)', 'Cloud & Local Database Backup Module', 'تهیه نسخه پشتیبان خودکار و دستی از دیتابیس دکان و بازگردانی اطلاعات', 'Automated & manual database backup export and restoration system', 1]
+            ['low_stock_alert', 'هشدار کمبود موجودی', 'Low Stock Alert Notification', 'نمایش بنر و هشدارهای خودکار کسری کالا در سربرگ صفحات', 'Automated top alerts and banners for items with critical low quantity', 0],
+            ['view_low_stock', 'مشاهده تمام اجناس کمبود', 'View All Low Stock Items', 'دسترسی به جدول تحلیلی و گزارش فیلتر شده کالاهای رو به اتمام', 'Detailed list and smart analytics of products nearing zero quantity', 0],
+            ['preview_profit_specs', 'پیش‌نمایش مشخصات و مفاد', 'Live Profit & Specs Preview', 'محاسبه زنده حاشیه مفاد تخمینی و جزئیات کالا در هنگام فروش', 'Real-time estimated margin, markup calculation, and specs badge on POS', 0],
+            ['shelf_view', 'نمای قفسه‌ها / الماری', 'Shelf & Cabinet Visualizer', 'نمایش گرید بصری الماری‌ها، ردیف‌ها و قفسه‌های دکان و انبار', 'Visual rack, shelf, and cabinet locator grid layout for products', 0],
+            ['capital_turnover', 'مدیریت گردش سرمایه دکان', 'Capital Flow & Turnover Management', 'ارزیابی سرعت بازگشت سرمایه، نقدینگی و تزریق وجوه نقدی جدید', 'Capital rotation cycles, cash injections, and cash velocity index', 0],
+            ['top_selling_report', 'پرفروش‌ترین اجناس در این دوره', 'Top Selling Products Analytics', 'نمودار و جدول پرفروش‌ترین اجناس، کالاها و دسته‌بندی‌ها', 'Rankings and statistics of best performing products and categories', 0],
+            ['cash_debt_period_report', 'وضعیت نقدینگی و قرضه‌ها در این بازه', 'Liquidity & Outstanding Debts in Period', 'گزارش تحلیلی نقدینگی موجود در برابر مطالبات و بدهی‌های معوقه', 'Cash flow health audit comparing collected vs pending debts for selected timeframe', 0],
+            ['warehouse_position', 'موقعیت در گدام / دکان', 'Warehouse & In-Shop Location Tracking', 'تفکیک دقیق ردیف انبار، کشو، الماری و بخش فروشگاهی', 'Detailed warehouse aisle, bay, drawer, and showroom placement tracking', 0],
+            ['expenses_module', 'مدیریت مصارف عمومی دکان', 'General Business Expenses Module', 'ثبت هزینه‌های عمومی دکان (کرایه، برق، مصارف متفرقه) - ثبت ضرر فعال می‌ماند', 'General overhead expenses tracking (losses logging remains active)', 0],
+            ['customers_module', 'مدیریت مشتریان VIP و پیشرفته', 'Advanced Customers & VIP Club', 'دسته‌بندی عمده و پرچون، امتیاز مشتریان و فیلترهای تکمیلی', 'Wholesale vs retail categorization, VIP tiering, and detailed profile filters', 0],
+            ['ai_advisor', 'هوش مصنوعی حسابدار و تحلیلگر دکان', 'Smart AI Business Accountant & Advisor', 'مشاوره هوشمند، پیش‌بینی فروش و پاسخ فوری به سوالات حسابداری و سود تجارت', 'AI powered financial advisor answering queries, forecast demands, and profit audit', 0],
+            ['backup_module', 'پشتیبان‌گیری ابری و محلی (بک‌آپ)', 'Cloud & Local Database Backup Module', 'تهیه نسخه پشتیبان خودکار و دستی از دیتابیس و بازگردانی اطلاعات', 'Automated & manual database backup export and restoration system', 0]
         ];
 
         foreach ($defaultFeaturesList as $fRow) {
@@ -274,7 +274,7 @@ if ($isPost) {
             $stmt->execute([
                 ':u'  => 'nikadmin',
                 ':p'  => $hashedPassword,
-                ':fn' => 'احمد ضیا (مدیر کل)'
+                ':fn' => 'مدیر کل سیستم (Office 3)'
             ]);
         }
 
@@ -290,18 +290,20 @@ if ($isPost) {
             ]);
         }
 
-        // Seed 2: Default Shop Settings
+        // Seed 2: Default Shop Settings (Universal Business)
         $defaultSettings = [
-            'shop_name'             => 'فروشگاه ضیا',
-            'shop_phone_central'    => '0791510046 — اشکان',
-            'shop_phone_secondary'  => '0747230143 — احمد ضیا',
-            'shop_phone_whatsapp'   => '008619584867173',
-            'shop_address_central'  => 'کابل مقابل پل خشتی موبایل سنتر منزل چهارم دوکان A323',
-            'shop_address_secondary'=> 'موبایل سنتر منزل سوم دوکان A248',
+            'shop_name'             => 'حسابی هوشمند نیک - اداره فروشگاه',
+            'shop_slogan'           => 'مدیریت هوشمند فروش، گدام و حسابداری جامع فروشگاه',
+            'shop_phone_central'    => '',
+            'shop_phone_secondary'  => '',
+            'shop_phone_whatsapp'   => '',
+            'shop_address_central'  => '',
+            'shop_address_secondary'=> '',
             'currency_title'        => 'افغانی',
-            'invoice_footer_note'   => 'با تشکر از خریداری شما. اجناس بدون تکت و کارتن مسترد نمی گردد.',
-            'auto_print_invoice'    => '0', // Set to 0 so it doesn't repeatedly trigger print dialogs during testing
+            'invoice_footer_note'   => 'با تشکر از خریداری شما. اجناس فروخته‌شده مطابق شرایط بل قابل بررسی است.',
+            'auto_print_invoice'    => '0',
             'low_stock_threshold'   => '3',
+            'active_theme'          => 'peymen',
             'system_initialized'    => '0',
             'super_admin_pin'       => '2277512',
             'admin_pin'             => '788278'
@@ -311,14 +313,13 @@ if ($isPost) {
             update_setting($sKey, $sVal);
         }
 
-        // Seed 3: Temporary Demo/Test Categories (marked clearly as is_sample = 1)
-        // Shopkeeper has 100% control to edit/delete/add new ones.
+        // Seed 3: Universal Business Sample Categories
         $sampleCategories = [
-            'مبایل سامسونگ' => 'انواع گوشی های سامسونگ گلکسی سری S و A',
-            'مبایل آیفون'   => 'گوشی های اصلی اپل آیفون با ضمانت کارتن',
-            'اکسسیری'       => 'چارجر، هندزفری، کیبل و پاوربانک',
-            'قطعات و پرزه'  => 'ال سی دی، بتری، گلس کمره و بدنه',
-            'کاور و گلس'    => 'انواع پوش، کاور سیلیکونی و محافظ صفحه'
+            'کالاهای عمومی'      => 'محصولات و اجناس اصلی فروشگاه',
+            'محصولات ویژه'       => 'اقلام پرفروش و ممتاز',
+            'لوازم و ملزومات'     => 'ملزومات جانبی و اقلام مصرفی',
+            'تجهیزات و قطعات'     => 'ابزارآلات، قطعات و تجهیزات تجاری',
+            'بسته‌بندی و ملزومات' => 'کارتن، پوشش و لوازم بسته‌بندی'
         ];
 
         $categoryIds = [];
@@ -335,54 +336,37 @@ if ($isPost) {
             }
         }
 
-        // Seed 4: Partner Sample (for demonstration)
+        // Seed 4: Partner Sample
         $partnerId = null;
         $stmt = $pdo->query("SELECT id FROM partners LIMIT 1");
         $partnerRow = $stmt->fetch();
         if ($partnerRow) {
             $partnerId = $partnerRow['id'];
         } else {
-            $stmt = $pdo->prepare("INSERT INTO partners (name, phone, share_percentage, investment_amount, join_date, status, notes) 
-                                   VALUES ('اشکان', '0791510046', 50.00, 500000.00, '2026-01-01', 'active', 'شریک اصلی دکان')");
+            $stmt = $pdo->prepare("INSERT INTO partners (name, phone, share_percentage, investment_amount, join_date, status, notes)
+                                   VALUES ('شریک نمونه ۱', '', 50.00, 500000.00, '2026-01-01', 'active', 'شریک اصلی تجارت')");
             $stmt->execute();
             $partnerId = $pdo->lastInsertId();
 
-            // Initial capital record
-            $pdo->exec("INSERT INTO capital (amount, transaction_type, source_description, transaction_date) 
-                        VALUES (1000000, 'سرمایه', 'سرمایه اولیه فروشگاه ضیا', '2026-01-01')");
+            $pdo->exec("INSERT INTO capital (amount, transaction_type, source_description, transaction_date)
+                        VALUES (1000000, 'سرمایه', 'سرمایه اولیه فروشگاه', '2026-01-01')");
         }
 
-        // Seed 5: Exactly 20 SAMPLE products as requested
-        // Check if stock already has products
+        // Seed 5: Universal Sample Products
         $stmt = $pdo->query("SELECT COUNT(*) AS total FROM stock");
         $stockCount = (int)($stmt->fetch()['total'] ?? 0);
 
         if ($stockCount === 0) {
             $sampleProducts = [
-                ['name' => 'سامسونگ گلکسی S24 Ultra (نمونه)', 'cat' => 'مبایل سامسونگ', 'spec' => '256GB / 12GB RAM - Titanium Black - Dual SIM', 'qty' => 4, 'buy' => 68000, 'exp' => 500, 'loc' => 'ویترین مرکزی', 'supp' => 'دبی الکترونیکس'],
-                ['name' => 'آیفون 15 پرو مکس (نمونه)', 'cat' => 'مبایل آیفون', 'spec' => '256GB - Natural Titanium - ZAA با کارتن اصلی', 'qty' => 3, 'buy' => 74000, 'exp' => 600, 'loc' => 'ویترین مرکزی', 'supp' => 'واردات دبی'],
-                ['name' => 'سامسونگ گلکسی A55 5G (نمونه)', 'cat' => 'مبایل سامسونگ', 'spec' => '128GB / 8GB RAM - Awesome Iceblue', 'qty' => 6, 'buy' => 24500, 'exp' => 200, 'loc' => 'الماری ۲ طبقه ۱', 'supp' => 'کابل فون'],
-                ['name' => 'آیفون 13 نرمال (نمونه)', 'cat' => 'مبایل آیفون', 'spec' => '128GB - Starlight White - سلامت بتری 100%', 'qty' => 5, 'buy' => 42000, 'exp' => 400, 'loc' => 'ویترین ۲', 'supp' => 'واردات دبی'],
-                ['name' => 'سامسونگ گلکسی A15 (نمونه)', 'cat' => 'مبایل سامسونگ', 'spec' => '128GB / 6GB RAM - Blue Black', 'qty' => 8, 'buy' => 11500, 'exp' => 150, 'loc' => 'الماری ۲ طبقه ۲', 'supp' => 'کابل فون'],
-                ['name' => 'آیفون 14 پرو (نمونه)', 'cat' => 'مبایل آیفون', 'spec' => '256GB - Deep Purple - سیمکارت خور فیزیکی', 'qty' => 2, 'buy' => 61000, 'exp' => 500, 'loc' => 'ویترین مرکزی', 'supp' => 'واردات دبی'],
-                ['name' => 'چارجر اورجینال سامسونگ 25W (نمونه)', 'cat' => 'اکسسیری', 'spec' => 'سه پین اورجینال ویتنام با کیبل Type-C', 'qty' => 25, 'buy' => 650, 'exp' => 20, 'loc' => 'الماری اکسسیری', 'supp' => 'چین امپورت'],
-                ['name' => 'چارجر 20W اپل آیفون اورجینال (نمونه)', 'cat' => 'اکسسیری', 'spec' => 'پک اصلی با گارانتی تعویض', 'qty' => 20, 'buy' => 950, 'exp' => 30, 'loc' => 'الماری اکسسیری', 'supp' => 'چین امپورت'],
-                ['name' => 'کیبل فست شارژ تایپ سی انکر (نمونه)', 'cat' => 'اکسسیری', 'spec' => 'طول ۱ متر روکش بافته ضد قطعی Anker', 'qty' => 30, 'buy' => 320, 'exp' => 10, 'loc' => 'الماری اکسسیری', 'supp' => 'چین امپورت'],
-                ['name' => 'پاوربانک ۲۰ هزار میلی آمپر شیائومی (نمونه)', 'cat' => 'اکسسیری', 'spec' => '20000mAh 22.5W Fast Charge دو خروجی', 'qty' => 10, 'buy' => 1400, 'exp' => 50, 'loc' => 'الماری ۱ طبقه ۳', 'supp' => 'چین امپورت'],
-                ['name' => 'ایربادز بی‌سیم سامسونگ Galaxy Buds 2 (نمونه)', 'cat' => 'اکسسیری', 'spec' => 'نویز کنسلینگ فعال ANC - رنگ زیتونی', 'qty' => 4, 'buy' => 4500, 'exp' => 100, 'loc' => 'ویترین صوتی', 'supp' => 'دبی الکترونیکس'],
-                ['name' => 'هندزفری سیمی اورجینال آیفون Lightning (نمونه)', 'cat' => 'اکسسیری', 'spec' => 'پک شرکتی اصلی با کیفیت صدای بیس دار', 'qty' => 18, 'buy' => 480, 'exp' => 15, 'loc' => 'الماری اکسسیری', 'supp' => 'چین امپورت'],
-                ['name' => 'ال سی دی اورجینال آیفون 11 (نمونه)', 'cat' => 'قطعات و پرزه', 'spec' => 'روکاری اورجینال تست شده با تاچ سالم', 'qty' => 3, 'buy' => 3800, 'exp' => 100, 'loc' => 'بخش پرزه جات', 'supp' => 'پرزه جات کابل'],
-                ['name' => 'ال سی دی سامسونگ A32 اورجینال سرویس پک (نمونه)', 'cat' => 'قطعات و پرزه', 'spec' => 'Super AMOLED با فریم اصلی ویتنام', 'qty' => 3, 'buy' => 4200, 'exp' => 100, 'loc' => 'بخش پرزه جات', 'supp' => 'پرزه جات کابل'],
-                ['name' => 'بتری اصلی آیفون 12 پرو مکس (نمونه)', 'cat' => 'قطعات و پرزه', 'spec' => 'تقویتی با آی‌سی اورجینال ۱۰۰ درصد', 'qty' => 7, 'buy' => 1650, 'exp' => 50, 'loc' => 'بخش پرزه جات', 'supp' => 'پرزه جات کابل'],
-                ['name' => 'گلس پرایوسی آیفون 15 پرو (نمونه)', 'cat' => 'کاور و گلس', 'spec' => 'ضد جاسوسی 9D تمام صفحه فول چسب', 'qty' => 40, 'buy' => 90, 'exp' => 5, 'loc' => 'کشو گلس ۱', 'supp' => 'چین امپورت'],
-                ['name' => 'گلس سوپر دی سامسونگ A54 (نمونه)', 'cat' => 'کاور و گلس', 'spec' => 'Super D شفاف ضد خط و خش', 'qty' => 50, 'buy' => 60, 'exp' => 5, 'loc' => 'کشو گلس ۲', 'supp' => 'چین امپورت'],
-                ['name' => 'کاور سیلیکونی اصل آیفون 13 (نمونه)', 'cat' => 'کاور و گلس', 'spec' => 'مخمل داخل اورجینال در ۵ رنگ متنوع', 'qty' => 22, 'buy' => 180, 'exp' => 10, 'loc' => 'استند کاور', 'supp' => 'چین امپورت'],
-                ['name' => 'کاور مگ سیف شفاف سامسونگ S23 Ultra (نمونه)', 'cat' => 'کاور و گلس', 'spec' => 'ضد زردی با حلقه مگنتی قوی', 'qty' => 15, 'buy' => 240, 'exp' => 10, 'loc' => 'استند کاور', 'supp' => 'چین امپورت'],
-                ['name' => 'سوزن سیمکارت و تبدیل خشاب (نمونه)', 'cat' => 'اکسسیری', 'spec' => 'بسته ۱۰۰ عددی استیل مقاوم', 'qty' => 10, 'buy' => 50, 'exp' => 2, 'loc' => 'کشو میز', 'supp' => 'چین امپورت']
+                ['name' => 'محصول تجاری درجه یک (نمونه)', 'cat' => 'محصولات ویژه', 'spec' => 'کیفیت ممتاز - سری جدید - بسته‌بندی اصلی', 'qty' => 10, 'buy' => 15000, 'exp' => 200, 'loc' => 'قفسه A1', 'supp' => 'تأمین‌کننده مرکزی'],
+                ['name' => 'بسته کالای عمده استاندارد (نمونه)', 'cat' => 'کالاهای عمومی', 'spec' => 'کارتن ۱۲ عددی استاندارد', 'qty' => 18, 'buy' => 4500, 'exp' => 100, 'loc' => 'قفسه B2', 'supp' => 'شرکت واردات تجارت'],
+                ['name' => 'مجموعه لوازم کاربردی (نمونه)', 'cat' => 'لوازم و ملزومات', 'spec' => 'پک کامل مصرفی با ضمانت کیفیت', 'qty' => 25, 'buy' => 850, 'exp' => 25, 'loc' => 'قفسه C1', 'supp' => 'بازرگانی آسیا'],
+                ['name' => 'ابزار و قطعه صنعتی مدل Pro (نمونه)', 'cat' => 'تجهیزات و قطعات', 'spec' => 'مقاوم - دارای برگه اصالت و گارانتی', 'qty' => 6, 'buy' => 6800, 'exp' => 150, 'loc' => 'انبار ۱', 'supp' => 'تجهیزات کابل'],
+                ['name' => 'بسته محافظ و بسته‌بندی ایمن (نمونه)', 'cat' => 'بسته‌بندی و ملزومات', 'spec' => 'بسته ۵۰ عددی استاندارد', 'qty' => 30, 'buy' => 300, 'exp' => 15, 'loc' => 'قفسه D1', 'supp' => 'تولیدی نور']
             ];
 
-            $insertStock = $pdo->prepare("INSERT INTO stock 
-                (name, category_id, specifications, quantity, purchase_price, expenses, country_of_origin, supplier_name, warehouse_location, capital_amount, partner_id, purchase_date, is_sample) 
+            $insertStock = $pdo->prepare("INSERT INTO stock
+                (name, category_id, specifications, quantity, purchase_price, expenses, country_of_origin, supplier_name, warehouse_location, capital_amount, partner_id, purchase_date, is_sample)
                 VALUES (:name, :cat_id, :spec, :qty, :buy, :exp, 'چین', :supp, :loc, :cap, :pid, :pdate, 1)");
 
             foreach ($sampleProducts as $sp) {
@@ -405,18 +389,18 @@ if ($isPost) {
         }
 
         $isInstalled = true;
-        $message = "دیتابیس و تنظیمات سیستم NiKXor با موفقیت نصب و پیکربندی شدند!";
+        $message = "دیتابیس و تنظیمات برنامه حسابی هوشمند نیک با موفقیت نصب و پیکربندی شدند!";
     } catch (Exception $e) {
         $error = "خطا در فرآیند نصب: " . $e->getMessage();
     }
 }
 ?>
 <!DOCTYPE html>
-<html lang="fa" dir="rtl">
+<html lang="<?= get_current_lang() ?>" dir="<?= get_current_dir() ?>">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>نصب دیتابیس - NiKXor (فروشگاه ضیا)</title>
+    <title><?= _t('Database Installer', 'نصب دیتابیس', 'د ډیټابیس نصب') ?> - NiK Smart Count</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
     <link rel="stylesheet" href="<?= BASE_URL ?>assets/css/style.css?v=<?= APP_VERSION ?>">
@@ -428,8 +412,8 @@ if ($isPost) {
         <div class="login-logo-box">
             <i class="fa-solid fa-database"></i>
         </div>
-        <h2>نصب خودکار سیستم NiKXor</h2>
-        <p>پیکربندی جداول، حساب مدیریت و تنظیمات اولیه دکان (فروشگاه ضیا)</p>
+        <h2><?= _t('NiK Smart Count Automated Setup', 'نصب خودکار حسابی هوشمند نیک', 'د نیک ځیرک حساب اتومات نصب') ?></h2>
+        <p><?= _t('Configure database tables, admin accounts, and universal business defaults', 'پیکربندی جداول، حساب مدیریت و تنظیمات اولیه تجارت', 'د جدولونو، مدیریت حساب او لومړنیو ترتیباتو تنظیم') ?></p>
     </div>
 
     <?php if ($error): ?>
@@ -443,30 +427,30 @@ if ($isPost) {
         <div class="alert alert-success">
             <i class="fa-solid fa-circle-check"></i>
             <div>
-                <strong><?= sanitize($message) ?></strong>
-                <p style="margin-top: 6px; font-size: 12.5px;">جداول دیتابیس، ۲۰ قلم جنس نمونه جهت آزمایش، دسته بندی ها و حساب پیش فرض ایجاد گردیدند.</p>
+                <strong><?= _t('NiK Smart Count database and defaults installed successfully!', sanitize($message), 'د نیک ځیرک حساب ډیټابیس او ترتیبات په بریالیتوب نصب شول!') ?></strong>
+                <p style="margin-top: 6px; font-size: 12.5px;"><?= _t('All database tables, 5 sample general items, categories, and default settings were created.', 'جداول دیتابیس، ۵ قلم جنس نمونه جهت آزمایش، دسته‌بندی‌ها و حساب پیش‌فرض ایجاد گردیدند.', 'د ډیټابیس جدولونه، ۵ بېلګه توکي، کټګورۍ او اصلي حساب جوړ شول.') ?></p>
             </div>
         </div>
 
         <div style="background-color: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 16px; margin-bottom: 20px;">
             <h4 style="font-size: 13.5px; font-weight: 700; color: #0f172a; margin-bottom: 8px;">
-                <i class="fa-solid fa-key ml-1"></i> مشخصات حساب مدیریت:
+                <i class="fa-solid fa-key ml-1"></i> <?= _t('Default Admin Credentials:', 'مشخصات حساب مدیریت:', 'د مدیریت حساب معلومات:') ?>
             </h4>
-            <p style="font-size: 13px; color: #334155; margin-bottom: 4px;">نام کاربری: <code style="background: #e2e8f0; padding: 2px 6px; border-radius: 4px;">nikadmin</code></p>
-            <p style="font-size: 13px; color: #334155;">رمز عبور: <code style="background: #e2e8f0; padding: 2px 6px; border-radius: 4px;">afghanwashere</code></p>
+            <p style="font-size: 13px; color: #334155; margin-bottom: 4px;"><?= _t('Username:', 'نام کاربری:', 'کارن نوم:') ?> <code style="background: #e2e8f0; padding: 2px 6px; border-radius: 4px;">nikadmin</code></p>
+            <p style="font-size: 13px; color: #334155;"><?= _t('Password:', 'رمز عبور:', 'پټ نوم:') ?> <code style="background: #e2e8f0; padding: 2px 6px; border-radius: 4px;">afghanwashere</code></p>
         </div>
 
-        <a href="<?= BASE_URL ?>modules/login.php" class="btn btn-primary" style="width: 100%;">
-            <i class="fa-solid fa-arrow-right-to-bracket"></i> ورود به سیستم دکان
+        <a href="<?= BASE_URL ?>index.php" class="btn btn-primary" style="width: 100%;">
+            <i class="fa-solid fa-arrow-right-to-bracket"></i> <?= _t('Go to Dashboard', 'ورود به سیستم', 'سیسټم ته ننوتل') ?>
         </a>
     <?php else: ?>
         <p style="color: #475569; font-size: 13px; margin-bottom: 20px; line-height: 1.6;">
-            این اسکریپت دیتابیس <code>nikxor_db</code> را بررسی و تمامی ۱۴ جدول مورد نیاز (شامل گدام، فروش، بل، قرضه ها، اقساط، شرکا و ۲۰ جنس نمونه) را به صورت امن و بدون حذف داده های موجود ایجاد می کند.
+            <?= _t('This installer safely verifies nikxor_db and creates all required business accounting tables without overwriting existing data.', 'این اسکریپت دیتابیس nikxor_db را بررسی و تمامی جداول مورد نیاز را به صورت امن و بدون حذف داده‌های موجود ایجاد می‌کند.', 'دا نصب کوونکی ډیټابیس ګوري او ټول اړین جدولونه پرته د شته معلوماتو له حذف څخه جوړوي.') ?>
         </p>
 
         <form method="POST" action="">
             <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px;">
-                <i class="fa-solid fa-play"></i> شروع نصب و راه اندازی دیتابیس
+                <i class="fa-solid fa-play"></i> <?= _t('Start Database Installation', 'شروع نصب و راه‌اندازی دیتابیس', 'د ډیټابیس نصب پیلول') ?>
             </button>
         </form>
     <?php endif; ?>

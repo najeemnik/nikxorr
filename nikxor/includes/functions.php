@@ -1,6 +1,6 @@
 <?php
 /**
- * NiKXor - Mobile Shop Management System
+ * NiKXor - Business & Accounting Management System
  * Core Utility & Business Logic Functions
  */
 
@@ -573,7 +573,7 @@ function get_lockable_features() {
             'title_en' => 'Low Stock Alert Notification',
             'desc_fa' => 'نمایش بنر و هشدارهای خودکار کسری کالا در سربرگ صفحات',
             'desc_en' => 'Automated top alerts and banners for items with critical low quantity',
-            'default' => 1
+            'default' => 0
         ],
         'view_low_stock' => [
             'key' => 'view_low_stock',
@@ -581,15 +581,15 @@ function get_lockable_features() {
             'title_en' => 'View All Low Stock Items',
             'desc_fa' => 'دسترسی به جدول تحلیلی و گزارش فیلتر شده کالاهای رو به اتمام',
             'desc_en' => 'Detailed list and smart analytics of products nearing zero quantity',
-            'default' => 1
+            'default' => 0
         ],
         'preview_profit_specs' => [
             'key' => 'preview_profit_specs',
             'title_fa' => 'پیش‌نمایش مشخصات و مفاد',
             'title_en' => 'Live Profit & Specs Preview',
-            'desc_fa' => 'محاسبه زنده حاشیه مفاد تخمینی و جزئیات تخنیکی کالا در هنگام فروش',
-            'desc_en' => 'Real-time estimated margin, markup calculation, and technical specs badge on POS',
-            'default' => 1
+            'desc_fa' => 'محاسبه زنده حاشیه مفاد تخمینی و جزئیات کالا در هنگام فروش',
+            'desc_en' => 'Real-time estimated margin, markup calculation, and product specs badge on POS',
+            'default' => 0
         ],
         'shelf_view' => [
             'key' => 'shelf_view',
@@ -597,7 +597,7 @@ function get_lockable_features() {
             'title_en' => 'Shelf & Cabinet Visualizer',
             'desc_fa' => 'نمایش گرید بصری الماری‌ها، ردیف‌ها و قفسه‌های دکان و انبار',
             'desc_en' => 'Visual rack, shelf, and cabinet locator grid layout for products',
-            'default' => 1
+            'default' => 0
         ],
         'capital_turnover' => [
             'key' => 'capital_turnover',
@@ -605,15 +605,15 @@ function get_lockable_features() {
             'title_en' => 'Capital Flow & Turnover Management',
             'desc_fa' => 'ارزیابی سرعت بازگشت سرمایه، نقدینگی و تزریق وجوه نقدی جدید',
             'desc_en' => 'Capital rotation cycles, cash injections, and cash velocity index',
-            'default' => 1
+            'default' => 0
         ],
         'top_selling_report' => [
             'key' => 'top_selling_report',
             'title_fa' => 'پرفروش‌ترین اجناس در این دوره',
             'title_en' => 'Top Selling Products Analytics',
-            'desc_fa' => 'نمودار و جدول پرفروش‌ترین برندها، مدل‌ها و لوازم جانبی',
-            'desc_en' => 'Rankings and statistics of best performing models and accessories',
-            'default' => 1
+            'desc_fa' => 'نمودار و جدول پرفروش‌ترین اجناس، کالاها و دسته‌بندی‌ها',
+            'desc_en' => 'Rankings and statistics of best performing products and categories',
+            'default' => 0
         ],
         'cash_debt_period_report' => [
             'key' => 'cash_debt_period_report',
@@ -621,7 +621,7 @@ function get_lockable_features() {
             'title_en' => 'Liquidity & Outstanding Debts in Period',
             'desc_fa' => 'گزارش تحلیلی نقدینگی موجود در برابر مطالبات و بدهی‌های معوقه',
             'desc_en' => 'Cash flow health audit comparing collected vs pending debts for selected timeframe',
-            'default' => 1
+            'default' => 0
         ],
         'warehouse_position' => [
             'key' => 'warehouse_position',
@@ -629,15 +629,15 @@ function get_lockable_features() {
             'title_en' => 'Warehouse & In-Shop Location Tracking',
             'desc_fa' => 'تفکیک دقیق ردیف انبار، کشو، الماری و بخش فروشگاهی',
             'desc_en' => 'Detailed warehouse aisle, bay, drawer, and showroom placement tracking',
-            'default' => 1
+            'default' => 0
         ],
         'expenses_module' => [
             'key' => 'expenses_module',
             'title_fa' => 'مدیریت مصارف عمومی دکان',
-            'title_en' => 'General Shop Expenses Module',
+            'title_en' => 'General Business Expenses Module',
             'desc_fa' => 'ثبت هزینه‌های عمومی دکان (کرایه، برق، مصارف متفرقه) - ثبت ضرر فعال می‌ماند',
             'desc_en' => 'General overhead expenses tracking (losses logging remains active)',
-            'default' => 1
+            'default' => 0
         ],
         'customers_module' => [
             'key' => 'customers_module',
@@ -645,15 +645,15 @@ function get_lockable_features() {
             'title_en' => 'Advanced Customers & VIP Club',
             'desc_fa' => 'دسته‌بندی عمده و پرچون، امتیاز مشتریان و فیلترهای تکمیلی',
             'desc_en' => 'Wholesale vs retail categorization, VIP tiering, and detailed profile filters',
-            'default' => 1
+            'default' => 0
         ],
         'ai_advisor' => [
             'key' => 'ai_advisor',
             'title_fa' => 'هوش مصنوعی حسابدار و تحلیلگر دکان',
-            'title_en' => 'Smart AI Shop Accountant & Advisor',
-            'desc_fa' => 'مشاوره هوشمند، پیش‌بینی فروش و پاسخ فوری به سوالات حسابداری و سود دکان',
+            'title_en' => 'Smart AI Business Accountant & Advisor',
+            'desc_fa' => 'مشاوره هوشمند، پیش‌بینی فروش و پاسخ فوری به سوالات حسابداری و سود تجارت',
             'desc_en' => 'AI powered financial advisor answering queries, forecast demands, and profit audit',
-            'default' => 1
+            'default' => 0
         ],
         'backup_module' => [
             'key' => 'backup_module',
@@ -661,7 +661,7 @@ function get_lockable_features() {
             'title_en' => 'Cloud & Local Database Backup Module',
             'desc_fa' => 'تهیه نسخه پشتیبان خودکار و دستی از دیتابیس دکان و بازگردانی اطلاعات',
             'desc_en' => 'Automated & manual database backup export and restoration system',
-            'default' => 1
+            'default' => 0
         ],
     ];
 
@@ -708,13 +708,13 @@ function is_feature_locked($featureKey) {
         } catch (Exception $e) {}
     }
     $features = get_lockable_features();
-    $default = isset($features[$featureKey]) ? $features[$featureKey]['default'] : 1;
+    $default = isset($features[$featureKey]) ? $features[$featureKey]['default'] : 0;
     $val = get_setting('feat_lock_' . $featureKey, (string)$default);
     return ((int)$val) === 1;
 }
 
 /**
- * Renders an inline or button lock badge that opens the Ahmad Najeem Nik unlock modal.
+ * Renders an inline or button lock badge that opens the unlock modal.
  *
  * @param string $featureKey
  * @param string $labelFa
@@ -728,9 +728,314 @@ function render_lock_badge($featureKey, $labelFa = '', $extraClass = '') {
     $features = get_lockable_features();
     $titleEn = isset($features[$featureKey]) ? $features[$featureKey]['title_en'] : $featureKey;
     $titleFa = isset($features[$featureKey]) ? $features[$featureKey]['title_fa'] : $labelFa;
+    $lockedText = function_exists('__') ? __('locked') : 'Locked';
+    $lang = function_exists('get_current_lang') ? get_current_lang() : 'en';
+    $displayLabel = ($lang === 'en') ? $lockedText : ($labelFa ?: $lockedText);
 
-    return '<span class="badge-lock-tag ' . $extraClass . '" onclick="event.preventDefault(); event.stopPropagation(); showLockModal(\'' . htmlspecialchars($featureKey, ENT_QUOTES) . '\', \'' . htmlspecialchars($titleEn, ENT_QUOTES) . '\', \'' . htmlspecialchars($titleFa, ENT_QUOTES) . '\'); return false;" title="این گزینه قفل می‌باشد">' .
-           '<i class="fa-solid fa-lock text-amber-500 mr-1"></i> ' .
-           ($labelFa ? htmlspecialchars($labelFa) : 'قفل') .
+    return '<span class="badge-lock-tag ' . $extraClass . '" onclick="event.preventDefault(); event.stopPropagation(); showLockModal(\'' . htmlspecialchars($featureKey, ENT_QUOTES) . '\', \'' . htmlspecialchars($titleEn, ENT_QUOTES) . '\', \'' . htmlspecialchars($titleFa, ENT_QUOTES) . '\'); return false;" title="' . htmlspecialchars($lockedText, ENT_QUOTES) . '">' .
+           '<i class="fa-solid fa-lock"></i> ' .
+           htmlspecialchars($displayLabel) .
            '</span>';
+}
+
+/**
+ * Returns normalized CSS font family stacks for configured app font key.
+ */
+function get_font_stack_css($fontKey = null) {
+    if ($fontKey === null) {
+        $fontKey = get_setting('app_font_family', 'default');
+    }
+    $ltr = "'Plus Jakarta Sans', 'DM Sans', 'Vazirmatn', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif";
+    $rtl = "'Vazirmatn', 'Plus Jakarta Sans', Tahoma, Arial, sans-serif";
+
+    switch ($fontKey) {
+        case 'inter':
+            $ltr = "'Inter', 'Plus Jakarta Sans', 'Vazirmatn', sans-serif";
+            $rtl = "'Vazirmatn', 'Inter', Tahoma, Arial, sans-serif";
+            break;
+        case 'poppins':
+            $ltr = "'Poppins', 'Plus Jakarta Sans', 'Vazirmatn', sans-serif";
+            $rtl = "'Vazirmatn', 'Poppins', Tahoma, Arial, sans-serif";
+            break;
+        case 'roboto':
+            $ltr = "'Roboto', 'DM Sans', 'Vazirmatn', sans-serif";
+            $rtl = "'Vazirmatn', 'Roboto', Tahoma, Arial, sans-serif";
+            break;
+        case 'amiri':
+            $ltr = "'Georgia', 'Times New Roman', 'Amiri', serif";
+            $rtl = "'Amiri', 'Vazirmatn', Tahoma, serif";
+            break;
+        case 'tahoma':
+            $ltr = "'Segoe UI', Tahoma, Geneva, Verdana, sans-serif";
+            $rtl = "Tahoma, 'Vazirmatn', Arial, sans-serif";
+            break;
+        case 'system':
+            $ltr = "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif";
+            $rtl = "system-ui, -apple-system, 'Vazirmatn', Tahoma, sans-serif";
+            break;
+    }
+
+    return ['ltr' => $ltr, 'rtl' => $rtl];
+}
+
+/**
+ * Computes current application subscription / license validity status (managed in Office 3).
+ *
+ * @return array
+ */
+function get_subscription_status() {
+    $enabled   = get_setting('subscription_enabled', '1') === '1';
+    $status    = get_setting('subscription_status', 'active'); // active | suspended
+    $plan      = get_setting('subscription_plan', 'annual');
+    $expiresAt = trim((string)get_setting('subscription_expires_at', ''));
+    $note      = trim((string)get_setting('subscription_note', ''));
+    $ownerName = trim((string)get_setting('subscription_contact_name', 'Ahmad Najeem Nik'));
+    $ownerPhone= trim((string)get_setting('subscription_contact_phone', '+93783788278'));
+
+    $now = time();
+    $expiresTs = ($expiresAt !== '') ? strtotime($expiresAt) : false;
+    $isUnlimited = (!$enabled || $plan === 'lifetime' || $expiresAt === '');
+    $isExpired = false;
+    $isSuspended = ($enabled && $status === 'suspended');
+    $daysLeft = null;
+
+    if ($enabled && !$isSuspended && $expiresTs !== false) {
+        $diff = $expiresTs - $now;
+        if ($diff < 0) {
+            $isExpired = true;
+            $daysLeft = 0;
+        } else {
+            $daysLeft = (int)ceil($diff / 86400);
+        }
+    }
+
+    $isValid = (!$enabled) || (!$isSuspended && !$isExpired);
+
+    return [
+        'enabled'      => $enabled,
+        'status'       => $status,
+        'plan'         => $plan,
+        'expires_at'   => $expiresAt,
+        'expires_ts'   => $expiresTs,
+        'is_unlimited' => $isUnlimited,
+        'is_expired'   => $isExpired,
+        'is_suspended' => $isSuspended,
+        'is_valid'     => $isValid,
+        'days_left'    => $daysLeft,
+        'note'         => $note,
+        'owner_name'   => $ownerName ?: 'Ahmad Najeem Nik',
+        'owner_phone'  => $ownerPhone ?: '+93783788278',
+    ];
+}
+
+/**
+ * Helper boolean check for subscription validity.
+ */
+function is_subscription_valid() {
+    $sub = get_subscription_status();
+    return !empty($sub['is_valid']);
+}
+
+/**
+ * Enforces active subscription across store modules (never blocks Office 3 or logout).
+ */
+function enforce_subscription() {
+    $script = str_replace('\\', '/', $_SERVER['SCRIPT_NAME'] ?? '');
+    if (
+        strpos($script, 'secret_panel_786.php') !== false ||
+        strpos($script, 'office3.php') !== false ||
+        strpos($script, 'logout.php') !== false
+    ) {
+        return;
+    }
+
+    $sub = get_subscription_status();
+    if (!empty($sub['is_valid'])) {
+        return;
+    }
+
+    $lang = function_exists('get_current_lang') ? get_current_lang() : 'en';
+    $dir  = function_exists('get_current_dir') ? get_current_dir() : 'ltr';
+    $supportedLangs = function_exists('get_supported_languages') ? get_supported_languages() : [];
+    $shopName = function_exists('get_shop_title') ? get_shop_title() : 'NiK Smart Count - Store Management';
+    $officeUrl = (defined('BASE_URL') ? BASE_URL : '/nikxor/') . 'admin/secret_panel_786.php';
+
+    $headline = $sub['is_suspended']
+        ? _t('Subscription Suspended', 'اشتراک سیستم متوقف شده است', 'د سیسټم ګډون ځنډول شوی دی')
+        : _t('Subscription Expired', 'مدت اعتبار اشتراک به پایان رسیده است', 'د ګډون اعتبار موده پای ته رسېدلې ده');
+
+    $desc = $sub['is_suspended']
+        ? _t('Access to this system has been temporarily paused by the Office 3 Administrator.', 'دسترسی به سیستم به صورت موقت توسط مدیر دفتر سه (Office 3) متوقف شده است.', 'سیسټم ته لاسرسی د دریم دفتر (Office 3) د مدیر لخوا په لنډمهاله توګه بند شوی دی.')
+        : _t('Your application license validity period has ended. Please renew the subscription from Office 3 to continue.', 'مدت اعتبار اشتراک برنامه شما به اتمام رسیده است. جهت تمدید و فعال‌سازی مجدد از طریق دفتر سه (Office 3) اقدام نمایید.', 'ستاسو د پروګرام د ګډون موده پای ته رسېدلې ده. مهرباني وکړئ له دریم دفتر (Office 3) څخه یې نوي کړئ.');
+
+    if (!headers_sent()) {
+        http_response_code(402);
+        header('Content-Type: text/html; charset=UTF-8');
+    }
+    ?>
+    <!DOCTYPE html>
+    <html lang="<?= sanitize($lang) ?>" dir="<?= sanitize($dir) ?>">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title><?= sanitize($headline) ?> - <?= sanitize($shopName) ?></title>
+        <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
+        <?php if ($dir === 'rtl'): ?>
+        <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css">
+        <?php endif; ?>
+        <style>
+            * { box-sizing: border-box; margin: 0; padding: 0; }
+            body {
+                min-height: 100vh;
+                background: linear-gradient(145deg, #eef1fa 0%, #f5f7fd 100%);
+                font-family: <?= $dir === 'rtl' ? "'Vazirmatn', Tahoma, sans-serif" : "'Plus Jakarta Sans', system-ui, sans-serif" ?>;
+                display: flex;
+                align-items: center;
+                justify-content: center;
+                padding: 20px;
+                color: #0f163a;
+            }
+            .sub-card {
+                background: #ffffff;
+                border-radius: 24px;
+                padding: 36px 32px;
+                max-width: 500px;
+                width: 100%;
+                box-shadow: 0 24px 48px rgba(14, 33, 114, 0.12);
+                border: 1px solid #e6eaf6;
+                text-align: center;
+            }
+            .sub-icon {
+                width: 72px;
+                height: 72px;
+                border-radius: 20px;
+                background: #ffe8e8;
+                color: #dc2626;
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+                font-size: 30px;
+                margin-bottom: 18px;
+            }
+            .sub-title { font-size: 22px; font-weight: 800; color: #0e2172; margin-bottom: 10px; }
+            .sub-desc { font-size: 13.5px; color: #64748b; line-height: 1.7; margin-bottom: 20px; }
+            .sub-meta {
+                background: #f4f6fc;
+                border: 1px solid #e6eaf6;
+                border-radius: 14px;
+                padding: 14px 16px;
+                font-size: 12.5px;
+                margin-bottom: 22px;
+                text-align: <?= $dir === 'rtl' ? 'right' : 'left' ?>;
+                display: grid;
+                gap: 8px;
+            }
+            .sub-meta-row { display: flex; justify-content: space-between; gap: 10px; }
+            .sub-meta-row span { color: #7c86a2; }
+            .sub-meta-row strong { color: #0f163a; }
+            .sub-actions { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+            .btn-office {
+                background: #0e2172;
+                color: #ffffff;
+                padding: 11px 20px;
+                border-radius: 12px;
+                font-weight: 700;
+                font-size: 13px;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .btn-wa {
+                background: #16a34a;
+                color: #ffffff;
+                padding: 11px 18px;
+                border-radius: 12px;
+                font-weight: 700;
+                font-size: 13px;
+                text-decoration: none;
+                display: inline-flex;
+                align-items: center;
+                gap: 8px;
+            }
+            .lang-row {
+                margin-top: 20px;
+                padding-top: 14px;
+                border-top: 1px solid #eef1f8;
+                display: flex;
+                justify-content: center;
+                gap: 8px;
+            }
+            .lang-chip {
+                font-size: 11.5px;
+                font-weight: 700;
+                padding: 5px 10px;
+                border-radius: 8px;
+                text-decoration: none;
+                background: #f4f6fc;
+                color: #0e2172;
+            }
+            .lang-chip.active { background: #5271ff; color: #ffffff; }
+        </style>
+    </head>
+    <body>
+        <div class="sub-card">
+            <div class="sub-icon"><i class="fa-solid fa-calendar-xmark"></i></div>
+            <h1 class="sub-title"><?= sanitize($headline) ?></h1>
+            <p class="sub-desc"><?= sanitize($desc) ?></p>
+
+            <?php if ($sub['note'] !== ''): ?>
+                <div style="background: #fffbeb; border: 1px solid #fde68a; color: #92400e; padding: 10px 14px; border-radius: 10px; font-size: 12.5px; margin-bottom: 16px;">
+                    <?= sanitize($sub['note']) ?>
+                </div>
+            <?php endif; ?>
+
+            <div class="sub-meta">
+                <div class="sub-meta-row">
+                    <span><?= _t('Business:', 'نام تجارت:', 'سوداګري:') ?></span>
+                    <strong><?= sanitize($shopName) ?></strong>
+                </div>
+                <div class="sub-meta-row">
+                    <span><?= _t('Subscription Plan:', 'نوع اشتراک:', 'د ګډون پلان:') ?></span>
+                    <strong><?= sanitize(ucfirst($sub['plan'])) ?></strong>
+                </div>
+                <?php if ($sub['expires_at'] !== ''): ?>
+                <div class="sub-meta-row">
+                    <span><?= _t('Expired On:', 'تاریخ انقضا:', 'د پای نېټه:') ?></span>
+                    <strong style="direction: ltr;"><?= sanitize(substr($sub['expires_at'], 0, 16)) ?></strong>
+                </div>
+                <?php endif; ?>
+                <div class="sub-meta-row">
+                    <span><?= _t('Administrator:', 'مدیر سیستم:', 'د سیسټم مدیر:') ?></span>
+                    <strong><?= sanitize($sub['owner_name']) ?> (<?= sanitize($sub['owner_phone']) ?>)</strong>
+                </div>
+            </div>
+
+            <div class="sub-actions">
+                <a href="<?= sanitize($officeUrl) ?>" class="btn-office">
+                    <i class="fa-solid fa-shield-halved"></i>
+                    <span><?= _t('Renew in Office 3', 'تمدید از دفتر سه (Office 3)', 'په دریم دفتر (Office 3) کې نوي کول') ?></span>
+                </a>
+                <?php $waDigits = preg_replace('/[^0-9]/', '', $sub['owner_phone']); ?>
+                <?php if ($waDigits !== ''): ?>
+                <a href="https://wa.me/<?= sanitize($waDigits) ?>" target="_blank" class="btn-wa">
+                    <i class="fa-brands fa-whatsapp"></i>
+                    <span><?= _t('Contact Support', 'تماس با پشتیبانی', 'له ملاتړ سره اړیکه') ?></span>
+                </a>
+                <?php endif; ?>
+            </div>
+
+            <?php if (!empty($supportedLangs)): ?>
+            <div class="lang-row">
+                <?php foreach ($supportedLangs as $lCode => $lInfo): ?>
+                    <a href="?lang=<?= sanitize($lCode) ?>" class="lang-chip <?= $lCode === $lang ? 'active' : '' ?>"><?= sanitize($lInfo['native']) ?></a>
+                <?php endforeach; ?>
+            </div>
+            <?php endif; ?>
+        </div>
+    </body>
+    </html>
+    <?php
+    exit;
 }

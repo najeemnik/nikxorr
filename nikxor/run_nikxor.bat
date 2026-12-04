@@ -1,8 +1,8 @@
 @echo off
-title NiKXor Shop Management System - Ahmad Najeem Nik
+title NiK Smart Count - Store Management - Ahmad Najeem Nik
 color 0b
 echo ================================================================
-echo     NiKXor - Smart Shop Management System (سیستم دکانداری)
+echo     NiK Smart Count - Store Management (حسابی هوشمند نیک - اداره فروشگاه)
 echo     Developer: Ahmad Najeem Nik (+93783788278)
 echo ================================================================
 echo.
@@ -12,7 +12,7 @@ for /f "tokens=4" %%a in ('route print ^| findstr 0.0.0.0.*0.0.0.0 ^| findstr /v
 )
 
 echo.
-echo [OK] NiKXor is starting...
+echo [OK] NiK Smart Count is starting...
 echo [*] Local Computer: http://localhost:8000
 if defined LOCAL_IP (
     echo [*] Mobile / Other Devices on Wi-Fi: http://%LOCAL_IP%:8000

@@ -1,7 +1,7 @@
 <?php
 /**
- * NiKXor - Mobile Shop Management System
- * Multi-Item Sales POS Module (سیستم صدور بل چند جنسی با سرچ سریع)
+ * NiKXor - Business & Accounting Management System
+ * Multi-Item Sales POS Module
  * URL: http://localhost/nikxor/modules/sales.php
  */
 
@@ -21,8 +21,12 @@ $nextInvNo = generate_invoice_number();
 
 // Handle Multi-Item Sale Submission
 if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['action'] === 'create_sale') {
-    if (!csrf_verify($_POST['csrf_token'] ?? '')) {
-        $error = 'خطای امنیتی نشست، لطفاً مجدداً صفحه را بارگذاری و تلاش نمایید.';
+        if (!csrf_verify($_POST['csrf_token'] ?? '')) {
+        $error = _t(
+            'Security session error. Please reload the page and try again.',
+            'خطای امنیتی نشست، لطفاً مجدداً صفحه را بارگذاری و تلاش نمایید.',
+            'د ناستې امنیتي تېروتنه، مهرباني وکړئ پاڼه بيا بار کړئ او هڅه وکړئ.'
+        );
     } else {
         $invoiceNo     = trim($_POST['invoice_no'] ?? $nextInvNo);
         $customerName  = trim($_POST['customer_name'] ?? '');
@@ -39,9 +43,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
         $items = json_decode($itemsJson, true);
 
         if (!is_array($items) || count($items) === 0) {
-            $error = 'لطفاً حداقل یک قلم جنس را از طریق سرچ سریع به بل اضافه کنید.';
+            $error = _t(
+                'Please add at least one item to the invoice using the quick search.',
+                'لطفاً حداقل یک قلم جنس را از طریق سرچ سریع به بل اضافه کنید.',
+                'مهرباني وکړئ د چټک لټون له لارې لږ تر لږه یو توکی بل ته اضافه کړئ.'
+            );
         } elseif (count($items) > 30) {
-            $error = 'حداکثر تعداد اقلام مجاز در یک بل ۳۰ قلم می‌باشد.';
+            $error = _t(
+                'Maximum 30 line items are allowed per invoice.',
+                'حداکثر تعداد اقلام مجاز در یک بل ۳۰ قلم می‌باشد.',
+                'په یوه بل کې تر ټولو ډېر ۳۰ قلمه توکي اجازه لري.'
+            );
         } else {
             try {
                 $pdo->beginTransaction();
@@ -57,7 +69,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                     $price = (float)clean_number($it['price'] ?? 0, true);
 
                     if ($pId <= 0 || $qty <= 0) {
-                        throw new Exception("اطلاعات ردیف شماره " . ($idx + 1) . " ناقص است.");
+                        throw new Exception(_t(
+                            "Incomplete details on line row #" . ($idx + 1) . ".",
+                            "اطلاعات ردیف شماره " . ($idx + 1) . " ناقص است.",
+                            "د " . ($idx + 1) . " شمېرې کرښې معلومات نیمګړي دي."
+                        ));
                     }
 
                     // Query product
@@ -66,11 +82,20 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                     $prod = $pStmt->fetch();
 
                     if (!$prod) {
-                        throw new Exception("جنس ردیف " . ($idx + 1) . " در دیتابیس یافت نشد.");
+                        throw new Exception(_t(
+                            "Product on row #" . ($idx + 1) . " was not found in the database.",
+                            "جنس ردیف " . ($idx + 1) . " در دیتابیس یافت نشد.",
+                            "د " . ($idx + 1) . " کرښې توکی په ډیټابیس کې ونه موندل شو."
+                        ));
                     }
 
                     if ($prod['quantity'] < $qty) {
-                        throw new Exception("موجودی جنس «{$prod['name']}» ناکافی است! موجودی فعلی: {$prod['quantity']} عدد، درخواستی: {$qty} عدد.");
+                        $dispProdName = display_seeded_text($prod['name']);
+                        throw new Exception(_t(
+                            "Insufficient stock for \"{$dispProdName}\"! Available: {$prod['quantity']}, Requested: {$qty}.",
+                            "موجودی جنس «{$prod['name']}» ناکافی است! موجودی فعلی: {$prod['quantity']} عدد، درخواستی: {$qty} عدد.",
+                            "د «{$dispProdName}» موجودي کافي نه ده! اوسنۍ موجودي: {$prod['quantity']}، غوښتل شوي: {$qty}."
+                        ));
                     }
 
                     $unitPurchase = (float)$prod['purchase_price'];
@@ -210,27 +235,38 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
                 $pdo->commit();
                 log_activity($currentUser['id'], 'فروش چند جنسی', "صدور بل {$invoiceNo} شامل " . count($processedItems) . " قلم به ارزش " . format_money($grandTotal));
 
-                set_flash("بل فروش «{$invoiceNo}» با " . count($processedItems) . " قلم با موفقیت ثبت گردید.", 'success');
+                set_flash(_t(
+                    "Invoice \"{$invoiceNo}\" with " . count($processedItems) . " item(s) recorded successfully.",
+                    "بل فروش «{$invoiceNo}» با " . count($processedItems) . " قلم با موفقیت ثبت گردید.",
+                    "د «{$invoiceNo}» پلور بل د " . count($processedItems) . " توکو سره په بریالیتوب ثبت شو."
+                ), 'success');
                 redirect(BASE_URL . "print/invoice.php?id={$saleId}");
             } catch (Exception $e) {
                 $pdo->rollBack();
-                $error = 'خطا در ثبت فروش: ' . $e->getMessage();
+                $error = _t('Sale error: ', 'خطا در ثبت فروش: ', 'د پلور په ثبت کې تېروتنه: ') . $e->getMessage();
             }
         }
     }
 }
 
 // Fetch all in-stock products for the fast live search engine
-$allStockProducts = $pdo->query("SELECT s.id, s.name, s.barcode, s.specifications, s.quantity, s.sale_price, s.purchase_price, s.expenses, s.mudaraba_id, m.partner_name as mudaraba_partner_name, c.name as category_name 
+$allStockProductsRaw = $pdo->query("SELECT s.id, s.name, s.barcode, s.specifications, s.quantity, s.sale_price, s.purchase_price, s.expenses, s.mudaraba_id, m.partner_name as mudaraba_partner_name, c.name as category_name 
                                   FROM stock s 
                                   LEFT JOIN categories c ON s.category_id = c.id 
                                   LEFT JOIN mudaraba_contracts m ON s.mudaraba_id = m.id 
                                   WHERE s.quantity > 0 
                                   ORDER BY s.name ASC")->fetchAll();
+$allStockProducts = array_map(function($row) {
+    $row['name'] = display_seeded_text($row['name']);
+    $row['specifications'] = display_seeded_text($row['specifications'] ?? '');
+    $row['category_name'] = display_seeded_text($row['category_name'] ?? '');
+    $row['mudaraba_partner_name'] = display_seeded_text($row['mudaraba_partner_name'] ?? '');
+    return $row;
+}, $allStockProductsRaw);
 
 $isProfitSpecsLocked = is_feature_locked('preview_profit_specs');
 
-$pageTitle = 'فروختن جنس (بل چند جنسی جدید)';
+$pageTitle = _t('New Multi-Item Sale (POS)', 'فروختن جنس (بل چند جنسی جدید)', 'د توکو پلور (نوی ګڼ توکیز بل)');
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
@@ -408,11 +444,11 @@ require_once __DIR__ . '/../includes/header.php';
                     <div class="locked-blur-content" style="padding: 12px; display: flex; flex-direction: column; gap: 8px;">
                         <div style="display: flex; justify-content: space-between;">
                             <span><?= __('estimated_trade_profit') ?></span>
-                            <strong>+<?= to_persian_num('2,400') ?> <?= get_currency_label() ?></strong>
+                            <strong>+<?= get_current_lang() === 'en' ? '2,400' : to_persian_num('2,400') ?> <?= get_currency_label() ?></strong>
                         </div>
                         <div style="display: flex; justify-content: space-between;">
                             <span><?= __('gross_profit_margin') ?></span>
-                            <strong><?= to_persian_num('14.5') ?>%</strong>
+                            <strong><?= get_current_lang() === 'en' ? '14.5' : to_persian_num('14.5') ?>%</strong>
                         </div>
                     </div>
                     <div class="locked-overlay-card" style="padding: 16px;">
@@ -420,9 +456,9 @@ require_once __DIR__ . '/../includes/header.php';
                         <p class="en-notice" style="font-size: 11.5px; margin-bottom: 8px;">
                             <?= __('feature_locked_desc') ?>
                         </p>
-                        <a href="https://wa.me/93783788278?text=Hello%20Ahmad%20Najeem%20Nik,%20I%20would%20like%20to%20unlock%20Live%20Profit%20Preview" target="_blank" class="btn-whatsapp-direct" style="padding: 6px 14px; font-size: 12px;">
-                            <i class="fa-brands fa-whatsapp"></i> <?= __('contact_dev_whatsapp') ?>
-                        </a>
+                        <button type="button" onclick="showLockModal('live_profit_badge', 'Live Profit Preview', 'نمایش مفاد لحظه‌ای');" class="btn-whatsapp-direct" style="padding: 6px 14px; font-size: 12px;">
+                            <i class="fa-solid fa-shield-halved"></i> <?= _t('Office 3 Control', 'کنترول دفتر سه', 'دفتر سه کنترول') ?>
+                        </button>
                     </div>
                 </div>
             <?php else: ?>

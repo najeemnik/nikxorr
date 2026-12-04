@@ -1,11 +1,11 @@
 <?php
 /**
- * NiKXor - Mobile Shop Management System
- * Add Product to Stock / گدام
- * URL: http://localhost/nikxor/modules/stock_add.php
+ * NiKXor - Business & Accounting Management System
+ * Add Product to Stock
  */
 
-$pageTitle = 'ثبت جنس جدید در گدام';
+require_once __DIR__ . '/../includes/i18n.php';
+$pageTitle = _t('Register New Item in Warehouse', 'ثبت جنس جدید در گدام', 'په ګودام کې د نوي توکي ثبت');
 require_once __DIR__ . '/../includes/header.php';
 
 $error = '';
@@ -18,7 +18,7 @@ $mudarabaContracts = $pdo->query("SELECT id, partner_name, project_title FROM mu
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     if (!csrf_verify($_POST['csrf_token'] ?? '')) {
-        $error = 'خطای امنیتی نشست، لطفاً فرم را مجدداً ارسال نمایید.';
+        $error = _t('Session security error. Please submit the form again.', 'خطای امنیتی نشست، لطفاً فرم را مجدداً ارسال نمایید.', 'د ناستې امنیتي تېروتنه، مهرباني وکړئ فورم بیا ولېږئ.');
     } else {
         $name              = trim($_POST['name'] ?? '');
         $categoryId        = !empty($_POST['category_id']) ? (int)$_POST['category_id'] : null;
@@ -40,11 +40,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $capitalAmount = ($purchasePrice + $expenses) * $quantity;
 
         if (empty($name)) {
-            $error = 'لطفاً نام جنس را وارد نمایید.';
+            $error = _t('Please enter the item name.', 'لطفاً نام جنس را وارد نمایید.', 'مهرباني وکړئ د توکي نوم ولیکئ.');
         } elseif ($quantity < 0) {
-            $error = 'تعداد موجودی نمی تواند منفی باشد.';
+            $error = _t('Stock quantity cannot be negative.', 'تعداد موجودی نمی تواند منفی باشد.', 'د موجودۍ شمېر منفي کېدای نشي.');
         } elseif ($purchasePrice < 0) {
-            $error = 'نرخ خریداری معتبر نیست.';
+            $error = _t('Purchase price is not valid.', 'نرخ خریداری معتبر نیست.', 'د پېرلو بیه سمه نه ده.');
         } else {
             try {
                 $stmt = $pdo->prepare("INSERT INTO stock 
@@ -78,10 +78,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 }
                 log_activity($currentUser['id'], 'ثبت جنس جدید', "ثبت جنس «{$name}» به تعداد {$quantity} عدد در گدام");
 
-                set_flash("جنس «{$name}» با موفقیت در گدام ثبت گردید.", 'success');
+                set_flash(_t("Item \"{$name}\" added to warehouse successfully.", "جنس «{$name}» با موفقیت در گدام ثبت گردید.", "توکی «{$name}» په بریالیتوب په ګودام کې ثبت شو."), 'success');
                 redirect(BASE_URL . 'modules/stock.php');
             } catch (Exception $e) {
-                $error = 'خطا در ذخیره جنس: ' . $e->getMessage();
+                $error = _t('Error saving item: ', 'خطا در ذخیره جنس: ', 'د توکي په خوندي کولو کې تېروتنه: ') . $e->getMessage();
             }
         }
     }
@@ -127,7 +127,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         <option value="">-- <?= __('all_categories') ?> --</option>
                         <?php foreach ($categories as $cat): ?>
                             <option value="<?= $cat['id'] ?>" <?= (isset($_POST['category_id']) && $_POST['category_id'] == $cat['id']) ? 'selected' : '' ?>>
-                                <?= sanitize($cat['name']) ?>
+                                <?= sanitize(display_seeded_text($cat['name'])) ?>
                             </option>
                         <?php endforeach; ?>
                     </select>
@@ -147,14 +147,14 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </label>
                 <input type="text" id="warehouse_location" name="warehouse_location" class="form-control" 
                        value="<?= sanitize($_POST['warehouse_location'] ?? '') ?>" 
-                       placeholder="A1, B2, Shelf...">
+                       placeholder="<?= _t('A1, B2, Main Shelf...', 'مثلاً: قفسه ۱، بخش اصلی...', 'لکه: المارۍ ۱، اصلي برخه...') ?>">
             </div>
 
             <!-- Specifications -->
             <div class="form-group" style="grid-column: 1 / -1;">
                 <label class="form-label" for="specifications"><?= __('specs_label') ?></label>
                 <textarea id="specifications" name="specifications" class="form-control" rows="2" 
-                          placeholder="256GB / 8GB RAM - Black - 100% Battery"><?= sanitize($_POST['specifications'] ?? '') ?></textarea>
+                          placeholder="<?= _t('Model, size, color, grade, packaging details...', 'مدل، رنگ، اندازه، درجه کیفیت و مشخصات بسته‌بندی...', 'ماډل، رنګ، اندازه، کیفیت او د بسته بندۍ ځانګړنې...') ?>"><?= sanitize($_POST['specifications'] ?? '') ?></textarea>
             </div>
 
             <!-- Quantity -->
@@ -219,25 +219,25 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 </div>
             </div>
 
-            <!-- Barcode / IMEI -->
+            <!-- Barcode / SKU / Serial -->
             <div class="form-group">
                 <label class="form-label" for="barcode"><?= __('barcode_label') ?></label>
                 <input type="text" id="barcode" name="barcode" class="form-control" 
-                       value="<?= sanitize($_POST['barcode'] ?? '') ?>" placeholder="IMEI / Barcode">
+                       value="<?= sanitize($_POST['barcode'] ?? '') ?>" placeholder="<?= _t('SKU / Barcode / Serial Number', 'بارکد / کد کالا / سریال', 'بارکوډ / د توکي کوډ / سریال') ?>">
             </div>
 
             <!-- Country of Origin -->
             <div class="form-group">
                 <label class="form-label" for="country_of_origin"><?= __('country_origin_label') ?></label>
                 <input type="text" id="country_of_origin" name="country_of_origin" class="form-control" 
-                       value="<?= sanitize($_POST['country_of_origin'] ?? '') ?>" placeholder="Dubai, China...">
+                       value="<?= sanitize($_POST['country_of_origin'] ?? '') ?>" placeholder="<?= _t('Dubai, China, Turkey...', 'دوبی، چین، ترکیه...', 'دوبی، چین، ترکیه...') ?>">
             </div>
 
             <!-- Supplier -->
             <div class="form-group">
                 <label class="form-label" for="supplier_name"><?= __('supplier_label') ?></label>
                 <input type="text" id="supplier_name" name="supplier_name" class="form-control" 
-                       value="<?= sanitize($_POST['supplier_name'] ?? '') ?>" placeholder="Supplier / Vendor">
+                       value="<?= sanitize($_POST['supplier_name'] ?? '') ?>" placeholder="<?= _t('Supplier / Vendor Name', 'نام تامین‌کننده / شرکت', 'د برابرونکي / شرکت نوم') ?>">
             </div>
 
             <!-- Mudaraba Contract Link -->
@@ -249,7 +249,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <option value=""><?= __('mudaraba_default_opt') ?></option>
                     <?php foreach ($mudarabaContracts as $mc): ?>
                         <option value="<?= $mc['id'] ?>" <?= (isset($_POST['mudaraba_id']) && $_POST['mudaraba_id'] == $mc['id']) ? 'selected' : '' ?>>
-                            <?= sanitize($mc['partner_name']) ?> (<?= sanitize($mc['project_title']) ?>)
+                            <?= sanitize(display_seeded_text($mc['partner_name'])) ?> (<?= sanitize(display_seeded_text($mc['project_title'])) ?>)
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -262,7 +262,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     <option value="">-- <?= __('card_shop_capital') ?> --</option>
                     <?php foreach ($partners as $part): ?>
                         <option value="<?= $part['id'] ?>" <?= (isset($_POST['partner_id']) && $_POST['partner_id'] == $part['id']) ? 'selected' : '' ?>>
-                            <?= sanitize($part['name']) ?> (<?= to_persian_num($part['share_percentage']) ?>% share)
+                            <?= sanitize(display_seeded_text($part['name'])) ?> (<?= $currentLang === 'en' ? $part['share_percentage'] . '% share' : to_persian_num($part['share_percentage']) . '٪ ' . _t('', 'سهم', 'ونډه') ?>)
                         </option>
                     <?php endforeach; ?>
                 </select>
@@ -287,7 +287,10 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <script>
 var appCurrency = <?= json_encode(get_currency_label()) ?>;
-var isEnLang = <?= json_encode($currentLang === 'en') ?>;
+var MSG_NOT_SET = <?= json_encode(_t('Not set', 'تعیین‌نشده', 'ټاکل شوی نه دی')) ?>;
+var MSG_NO_SALE_PRICE = <?= json_encode(_t('Sale price not entered', 'نرخ فروش وارد نشده', 'د پلور بیه نه ده لیکل شوې')) ?>;
+var MSG_PROFIT_PREFIX = <?= json_encode(_t('Profit: ', 'مفاد: ', 'ګټه: ')) ?>;
+var MSG_LOSS_PREFIX = <?= json_encode(_t('Warning: Unit Loss (', 'هشدار: ضرر در هر دانه (', 'خبرداری: په هره دانه کې تاوان (')) ?>;
 
 function updateLivePricing() {
     var qty = parseFloat(document.getElementById('quantity').value) || 0;
@@ -308,11 +311,11 @@ function updateLivePricing() {
     var badge = document.getElementById('marginBadge');
 
     if (sale <= 0) {
-        pElem.textContent = isEnLang ? 'Not set' : 'تعیین‌نشده';
+        pElem.textContent = MSG_NOT_SET;
         pElem.style.color = '#64748b';
-        tpElem.textContent = isEnLang ? 'Not set' : 'تعیین‌نشده';
+        tpElem.textContent = MSG_NOT_SET;
         tpElem.style.color = '#64748b';
-        badge.textContent = isEnLang ? 'Sale price not entered' : 'نرخ فروش وارد نشده';
+        badge.textContent = MSG_NO_SALE_PRICE;
         badge.style.background = '#f1f5f9';
         badge.style.color = '#475569';
     } else if (unitProfit >= 0) {
@@ -321,7 +324,7 @@ function updateLivePricing() {
         pElem.style.color = '#15803d';
         tpElem.textContent = '+' + totalProf.toLocaleString() + ' ' + appCurrency;
         tpElem.style.color = '#15803d';
-        badge.textContent = (isEnLang ? 'Profit: ' : 'مفاد: ') + pct + '% (+' + unitProfit.toLocaleString() + ' ' + appCurrency + ')';
+        badge.textContent = MSG_PROFIT_PREFIX + pct + '% (+' + unitProfit.toLocaleString() + ' ' + appCurrency + ')';
         badge.style.background = '#dcfce7';
         badge.style.color = '#166534';
     } else {
@@ -329,7 +332,7 @@ function updateLivePricing() {
         pElem.style.color = '#dc2626';
         tpElem.textContent = totalProf.toLocaleString() + ' ' + appCurrency;
         tpElem.style.color = '#dc2626';
-        badge.textContent = (isEnLang ? 'Warning: Unit Loss (' : 'هشدار: ضرر در هر دانه (') + Math.abs(unitProfit).toLocaleString() + ' ' + appCurrency + ')';
+        badge.textContent = MSG_LOSS_PREFIX + Math.abs(unitProfit).toLocaleString() + ' ' + appCurrency + ')';
         badge.style.background = '#fee2e2';
         badge.style.color = '#991b1b';
     }

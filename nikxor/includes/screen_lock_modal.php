@@ -1,13 +1,12 @@
 <?php
 /**
- * NiKXor - Mobile Shop Management System
+ * NiKXor - Business & Inventory Management System
  * Universal Screen Lock & Custom PIN Component
  */
 
 $isScreenLocked = (!empty($_SESSION['screen_locked']) || (isset($_GET['locked']) && $_GET['locked'] === '1'));
 $lockPinEnabled = (get_setting('screen_lock_enabled', '1') === '1');
 $lockShopName   = get_setting('shop_name', DEFAULT_SHOP_NAME);
-$lockShopLogo   = get_setting('shop_logo', '');
 ?>
 
 <!-- 1. FULLSCREEN SCREEN LOCK OVERLAY -->
@@ -26,7 +25,6 @@ $lockShopLogo   = get_setting('shop_logo', '');
         <div id="nikxorLockError" class="nikxor-lock-error" style="display: none;"></div>
 
         <?php if ($lockPinEnabled): ?>
-            <!-- PIN Code Display -->
             <div class="nikxor-pin-display-box" id="nikxorPinDisplayBox" onclick="document.getElementById('nikxorHiddenPinInput').focus();">
                 <div class="pin-dot" id="pindot_1"></div>
                 <div class="pin-dot" id="pindot_2"></div>
@@ -34,10 +32,8 @@ $lockShopLogo   = get_setting('shop_logo', '');
                 <div class="pin-dot" id="pindot_4"></div>
             </div>
 
-            <!-- Hidden input for mobile keyboard / accessibility -->
             <input type="password" id="nikxorHiddenPinInput" inputmode="numeric" maxlength="12" style="position: absolute; opacity: 0; pointer-events: none;" autocomplete="off">
 
-            <!-- Numeric Keypad -->
             <div class="nikxor-keypad">
                 <button type="button" class="kp-btn" onclick="pressLockKey('1')"><?= to_persian_num('1') ?></button>
                 <button type="button" class="kp-btn" onclick="pressLockKey('2')"><?= to_persian_num('2') ?></button>
@@ -57,9 +53,8 @@ $lockShopLogo   = get_setting('shop_logo', '');
                 </button>
             </div>
         <?php else: ?>
-            <!-- Direct Unlock Button When PIN is disabled -->
             <div style="margin-top: 20px; margin-bottom: 20px;">
-                <button type="button" onclick="submitUnlockPin(true)" class="btn btn-primary" style="width: 100%; padding: 14px 20px; font-size: 16px; font-weight: 800; border-radius: 12px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;">
+                <button type="button" onclick="submitUnlockPin(true)" class="btn btn-primary" style="width: 100%; padding: 14px 20px; font-size: 15px; font-weight: 800; border-radius: 14px;">
                     <i class="fa-solid fa-lock-open"></i>
                     <span><?= __('instant_unlock_btn') ?></span>
                 </button>
@@ -74,40 +69,40 @@ $lockShopLogo   = get_setting('shop_logo', '');
     </div>
 </div>
 
-<!-- 2. SCREEN LOCK SETTINGS MODAL (SHOPKEEPER CUSTOM PIN) -->
+<!-- 2. SCREEN LOCK SETTINGS MODAL -->
 <div id="screenLockSettingsModal" class="feature-modal-backdrop" style="display: none; z-index: 1000001;" onclick="if(event.target === this) closeScreenLockSettingsModal();">
-    <div class="feature-modal-box" style="max-width: 480px; width: 100%; text-align: <?= get_current_dir() === 'rtl' ? 'right' : 'left' ?>; direction: <?= get_current_dir() ?>; padding: 24px; border-radius: 16px;">
-        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #e2e8f0; padding-bottom: 12px; margin-bottom: 16px;">
-            <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: #0f172a; display: flex; align-items: center; gap: 8px;">
-                <i class="fa-solid fa-shield-keyhole text-primary"></i> <?= __('lock_settings_title') ?>
+    <div class="feature-modal-box" style="max-width: 480px; width: 100%; text-align: <?= get_current_dir() === 'rtl' ? 'right' : 'left' ?>; direction: <?= get_current_dir() ?>; padding: 24px; border-radius: 22px;">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eef1f8; padding-bottom: 14px; margin-bottom: 16px;">
+            <h3 style="margin: 0; font-size: 16px; font-weight: 800; color: #0f163a; display: flex; align-items: center; gap: 8px;">
+                <i class="fa-solid fa-shield-halved" style="color: #5271ff;"></i> <?= __('lock_settings_title') ?>
             </h3>
-            <button type="button" onclick="closeScreenLockSettingsModal();" style="background: none; border: none; font-size: 20px; color: #64748b; cursor: pointer;">&times;</button>
+            <button type="button" onclick="closeScreenLockSettingsModal();" style="background: none; border: none; font-size: 20px; color: #7c86a2; cursor: pointer;">&times;</button>
         </div>
 
         <form method="POST" action="<?= BASE_URL ?>includes/screen_lock_action.php">
             <?= csrf_field() ?>
             <input type="hidden" name="action" value="save_screen_lock_settings">
 
-            <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 12px 14px; margin-bottom: 16px; font-size: 13px; color: #166534; line-height: 1.6;">
-                <i class="fa-solid fa-circle-check text-green-600 ml-1"></i>
+            <div style="background: #eef2ff; border: 1px solid #dbe2ff; border-radius: 12px; padding: 12px 14px; margin-bottom: 16px; font-size: 12.5px; color: #1e3a8a; line-height: 1.6;">
+                <i class="fa-solid fa-circle-check" style="color: #5271ff;"></i>
                 <?= __('lock_settings_help_text') ?>
             </div>
 
-            <div class="form-group" style="margin-bottom: 16px; display: flex; align-items: center; gap: 10px; background: #f8fafc; padding: 12px 14px; border-radius: 8px; border: 1px solid #e2e8f0;">
+            <div class="form-group" style="margin-bottom: 16px; display: flex; align-items: center; gap: 10px; background: #f8faff; padding: 12px 14px; border-radius: 12px; border: 1px solid #e6eaf6;">
                 <input type="checkbox" id="chk_screen_lock_enabled" name="screen_lock_enabled" value="1" <?= $lockPinEnabled ? 'checked' : '' ?> style="width: 18px; height: 18px; cursor: pointer;">
-                <label for="chk_screen_lock_enabled" style="margin-bottom: 0; font-weight: 700; font-size: 13.5px; color: #1e293b; cursor: pointer;">
+                <label for="chk_screen_lock_enabled" style="margin-bottom: 0; font-weight: 700; font-size: 13px; color: #0f163a; cursor: pointer;">
                     <?= __('lock_settings_enable_label') ?>
                 </label>
             </div>
 
             <div id="pinSettingsInputs" style="display: <?= $lockPinEnabled ? 'block' : 'none' ?>;">
                 <div class="form-group" style="margin-bottom: 12px;">
-                    <label class="form-label" style="font-weight: 700; font-size: 13px;"><?= __('lock_settings_new_pin') ?></label>
+                    <label class="form-label"><?= __('lock_settings_new_pin') ?></label>
                     <input type="password" name="new_pin" id="inp_new_lock_pin" class="form-control" placeholder="<?= __('lock_settings_new_pin_placeholder') ?>" style="direction: ltr; text-align: center; font-size: 18px; letter-spacing: 4px;">
                 </div>
 
                 <div class="form-group" style="margin-bottom: 16px;">
-                    <label class="form-label" style="font-weight: 700; font-size: 13px;"><?= __('lock_settings_repeat_pin') ?></label>
+                    <label class="form-label"><?= __('lock_settings_repeat_pin') ?></label>
                     <input type="password" name="confirm_pin" id="inp_confirm_lock_pin" class="form-control" placeholder="<?= __('lock_settings_repeat_pin_placeholder') ?>" style="direction: ltr; text-align: center; font-size: 18px; letter-spacing: 4px;">
                 </div>
             </div>
@@ -117,7 +112,7 @@ $lockShopLogo   = get_setting('shop_logo', '');
                     <?= __('cancel') ?>
                 </button>
                 <button type="submit" class="btn btn-primary">
-                    <i class="fa-solid fa-check ml-1"></i> <?= __('save_settings') ?>
+                    <i class="fa-solid fa-check"></i> <?= __('save_settings') ?>
                 </button>
             </div>
         </form>
@@ -125,90 +120,71 @@ $lockShopLogo   = get_setting('shop_logo', '');
 </div>
 
 <style>
-/* NiKXor Screen Lock Overlay Styling */
 .nikxor-lock-overlay {
     position: fixed;
     inset: 0;
     z-index: 999999;
-    background: radial-gradient(circle at center, #1e293b, #090d16);
+    background: linear-gradient(145deg, rgba(14, 33, 114, 0.88), rgba(15, 22, 58, 0.94));
     display: flex;
     align-items: center;
     justify-content: center;
     padding: 16px;
     backdrop-filter: blur(16px);
-    -webkit-backdrop-filter: blur(16px);
 }
-
 body.screen-is-locked .app-wrapper {
-    filter: blur(14px) grayscale(40%);
+    filter: blur(14px);
     pointer-events: none !important;
     user-select: none !important;
 }
-
 .nikxor-lock-card {
-    background: rgba(15, 23, 42, 0.95);
-    border: 1px solid rgba(251, 191, 36, 0.4);
-    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 30px rgba(245, 158, 11, 0.15);
-    border-radius: 20px;
+    background: #ffffff;
+    border-radius: 24px;
     padding: 32px 28px;
-    max-width: 400px;
+    max-width: 390px;
     width: 100%;
     text-align: center;
-    color: #f8fafc;
-    animation: lockCardPop 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    color: #0f163a;
+    box-shadow: 0 28px 60px rgba(14, 33, 114, 0.35);
 }
-
-@keyframes lockCardPop {
-    0% { transform: scale(0.92); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
-}
-
 .nikxor-lock-badge {
-    width: 68px;
-    height: 68px;
-    margin: 0 auto 16px;
-    background: rgba(251, 191, 36, 0.15);
-    border: 2px solid #fbbf24;
-    border-radius: 50%;
+    width: 64px;
+    height: 64px;
+    margin: 0 auto 14px;
+    background: #eef2ff;
+    border-radius: 18px;
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 28px;
-    color: #fbbf24;
-    box-shadow: 0 0 20px rgba(251, 191, 36, 0.3);
+    font-size: 26px;
+    color: #5271ff;
 }
-
 .nikxor-lock-title {
     font-size: 19px;
     font-weight: 800;
-    color: #ffffff;
+    color: #0f163a;
     margin: 0 0 6px 0;
 }
-
 .nikxor-lock-desc {
-    font-size: 13px;
-    color: #94a3b8;
+    font-size: 12.5px;
+    color: #7c86a2;
     line-height: 1.6;
-    margin: 0 0 16px 0;
+    margin: 0 0 18px 0;
 }
-
 .nikxor-lock-error {
-    background: rgba(239, 68, 68, 0.2);
-    border: 1px solid #ef4444;
-    color: #fca5a5;
+    background: #ffe8e8;
+    border: 1px solid #fecaca;
+    color: #dc2626;
     padding: 8px 12px;
-    border-radius: 8px;
+    border-radius: 10px;
     font-size: 12.5px;
     margin-bottom: 16px;
     animation: lockShake 0.4s ease-in-out;
 }
-
 @keyframes lockShake {
     0%, 100% { transform: translateX(0); }
     20%, 60% { transform: translateX(-8px); }
     40%, 80% { transform: translateX(8px); }
 }
-
 .nikxor-pin-display-box {
     display: flex;
     justify-content: center;
@@ -216,94 +192,67 @@ body.screen-is-locked .app-wrapper {
     margin-bottom: 20px;
     cursor: pointer;
 }
-
 .pin-dot {
-    width: 18px;
-    height: 18px;
+    width: 16px;
+    height: 16px;
     border-radius: 50%;
-    border: 2px solid #64748b;
+    border: 2px solid #cbd5e1;
     background: transparent;
-    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+    transition: all 0.2s ease;
 }
-
 .pin-dot.filled {
-    border-color: #fbbf24;
-    background: #fbbf24;
-    box-shadow: 0 0 12px rgba(251, 191, 36, 0.7);
-    transform: scale(1.15);
+    border-color: #5271ff;
+    background: #5271ff;
+    box-shadow: 0 0 10px rgba(82, 113, 255, 0.45);
+    transform: scale(1.12);
 }
-
 .nikxor-keypad {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 12px;
+    gap: 10px;
     margin-bottom: 18px;
 }
-
 .kp-btn {
-    background: rgba(30, 41, 59, 0.8);
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    color: #f8fafc;
-    font-size: 20px;
+    background: #f4f6fc;
+    border: 1px solid #e6eaf6;
+    color: #0f163a;
+    font-size: 19px;
     font-weight: 700;
-    padding: 14px 0;
-    border-radius: 12px;
+    padding: 13px 0;
+    border-radius: 14px;
     cursor: pointer;
     transition: all 0.15s ease;
-    user-select: none;
-    -webkit-tap-highlight-color: transparent;
 }
-
 .kp-btn:hover {
-    background: rgba(51, 65, 85, 0.9);
-    border-color: rgba(251, 191, 36, 0.4);
-    transform: translateY(-2px);
+    background: #eef2ff;
+    border-color: #9fb3ff;
 }
-
-.kp-btn:active {
-    transform: scale(0.95);
-    background: #fbbf24;
-    color: #0f172a;
-}
-
 .kp-btn.kp-action {
-    background: rgba(239, 68, 68, 0.15);
-    color: #f87171;
-    border-color: rgba(239, 68, 68, 0.3);
+    background: #ffe8e8;
+    color: #dc2626;
+    border-color: #fecaca;
 }
-
-.kp-btn.kp-action:hover {
-    background: rgba(239, 68, 68, 0.3);
-}
-
 .kp-btn.kp-submit {
-    background: #fbbf24;
-    color: #0f172a;
-    border-color: #f59e0b;
+    background: #5271ff;
+    color: #ffffff;
+    border-color: #5271ff;
 }
-
-.kp-btn.kp-submit:hover {
-    background: #f59e0b;
-}
-
 .nikxor-lock-footer-links {
     margin-top: 14px;
-    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    border-top: 1px solid #eef1f8;
     padding-top: 14px;
 }
-
 .link-btn-settings {
     background: none;
     border: none;
-    color: #94a3b8;
+    color: #7c86a2;
     font-size: 12px;
+    font-weight: 600;
     cursor: pointer;
     text-decoration: underline;
-    transition: color 0.2s;
 }
-
 .link-btn-settings:hover {
-    color: #fbbf24;
+    color: #5271ff;
 }
 </style>
 
@@ -315,11 +264,8 @@ function updatePinDisplay() {
     for (var i = 1; i <= 4; i++) {
         var dot = document.getElementById('pindot_' + i);
         if (dot) {
-            if (currentEnteredPin.length >= i) {
-                dot.classList.add('filled');
-            } else {
-                dot.classList.remove('filled');
-            }
+            if (currentEnteredPin.length >= i) dot.classList.add('filled');
+            else dot.classList.remove('filled');
         }
     }
 }
@@ -329,11 +275,8 @@ function pressLockKey(num) {
         currentEnteredPin += num;
         updatePinDisplay();
         hideLockError();
-        // Auto-submit if 4 digits entered and PIN is 4 digits
         if (currentEnteredPin.length === 4) {
-            setTimeout(function() {
-                submitUnlockPin();
-            }, 100);
+            setTimeout(function() { submitUnlockPin(); }, 100);
         }
     }
 }
@@ -354,22 +297,13 @@ function showLockError(msg) {
         errBox.textContent = msg || MSG_INVALID_PIN;
         errBox.style.display = 'block';
     }
-    var card = document.querySelector('.nikxor-lock-card');
-    if (card) {
-        card.style.animation = 'none';
-        card.offsetHeight; // trigger reflow
-        card.style.animation = 'lockShake 0.4s ease-in-out';
-    }
 }
 
 function hideLockError() {
     var errBox = document.getElementById('nikxorLockError');
-    if (errBox) {
-        errBox.style.display = 'none';
-    }
+    if (errBox) errBox.style.display = 'none';
 }
 
-// Function to Lock Screen
 function lockShopScreen() {
     var overlay = document.getElementById('nikxorScreenLockOverlay');
     if (overlay) {
@@ -379,8 +313,6 @@ function lockShopScreen() {
         currentEnteredPin = "";
         updatePinDisplay();
         hideLockError();
-
-        // Notify server session in background
         fetch('<?= BASE_URL ?>includes/screen_lock_action.php', {
             method: 'POST',
             headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -389,25 +321,14 @@ function lockShopScreen() {
     }
 }
 
-// Function to Submit Unlock
 function submitUnlockPin(bypassPin) {
-    if (bypassPin || !isPinLockEnabled) {
-        performUnlock();
-        return;
-    }
-
-    if (!currentEnteredPin) {
-        showLockError(MSG_ENTER_PIN);
-        return;
-    }
-
+    if (bypassPin || !isPinLockEnabled) { performUnlock(); return; }
+    if (!currentEnteredPin) { showLockError(MSG_ENTER_PIN); return; }
     var submitBtn = document.getElementById('btnSubmitLockPin');
     if (submitBtn) submitBtn.disabled = true;
-
     var params = new URLSearchParams();
     params.append('action', 'verify_unlock');
     params.append('pin', currentEnteredPin);
-
     fetch('<?= BASE_URL ?>includes/screen_lock_action.php', {
         method: 'POST',
         headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
@@ -424,7 +345,7 @@ function submitUnlockPin(bypassPin) {
             updatePinDisplay();
         }
     })
-    .catch(function(err) {
+    .catch(function() {
         if (submitBtn) submitBtn.disabled = false;
         showLockError(MSG_SERVER_ERROR);
     });
@@ -432,16 +353,12 @@ function submitUnlockPin(bypassPin) {
 
 function performUnlock() {
     var overlay = document.getElementById('nikxorScreenLockOverlay');
-    if (overlay) {
-        overlay.style.display = 'none';
-    }
+    if (overlay) overlay.style.display = 'none';
     document.body.classList.remove('screen-is-locked');
     localStorage.setItem('nikxor_screen_locked', '0');
     currentEnteredPin = "";
     updatePinDisplay();
     hideLockError();
-
-    // Clean up query param if present
     if (window.location.search.includes('locked=1')) {
         var cleanUrl = window.location.protocol + "//" + window.location.host + window.location.pathname;
         window.history.replaceState({ path: cleanUrl }, '', cleanUrl);
@@ -458,35 +375,24 @@ function closeScreenLockSettingsModal() {
     if (modal) modal.style.display = 'none';
 }
 
-// Physical keyboard listener for PIN typing
 document.addEventListener('keydown', function(e) {
     var overlay = document.getElementById('nikxorScreenLockOverlay');
     if (overlay && overlay.style.display !== 'none') {
-        if (e.key >= '0' && e.key <= '9') {
-            pressLockKey(e.key);
-        } else if (e.key === 'Backspace') {
-            clearLockPin();
-        } else if (e.key === 'Enter') {
-            submitUnlockPin();
-        }
+        if (e.key >= '0' && e.key <= '9') pressLockKey(e.key);
+        else if (e.key === 'Backspace') clearLockPin();
+        else if (e.key === 'Enter') submitUnlockPin();
     }
 });
 
-// Check local storage on page load
 document.addEventListener('DOMContentLoaded', function() {
     var isLockedInStorage = localStorage.getItem('nikxor_screen_locked');
     var isLockedSession = <?= $isScreenLocked ? 'true' : 'false' ?>;
-    if (isLockedInStorage === '1' || isLockedSession) {
-        lockShopScreen();
-    }
-
+    if (isLockedInStorage === '1' || isLockedSession) lockShopScreen();
     var chkLock = document.getElementById('chk_screen_lock_enabled');
     if (chkLock) {
         chkLock.addEventListener('change', function() {
             var inputsBox = document.getElementById('pinSettingsInputs');
-            if (inputsBox) {
-                inputsBox.style.display = this.checked ? 'block' : 'none';
-            }
+            if (inputsBox) inputsBox.style.display = this.checked ? 'block' : 'none';
         });
     }
 });
