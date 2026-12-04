@@ -30,7 +30,7 @@
         </div>
 
         <div style="margin-top: 14px; padding-top: 10px; border-top: 1px solid #eef2f7; display: flex; align-items: center; justify-content: center; gap: 8px;">
-            <img src="/public/assets/aistudio/NiK_Logo_with_Ahmad_Najeem_Nik_8d2003fd.png"
+            <img src="<?= BASE_URL ?>assets/img/nik-logo.png"
                  alt="NiK"
                  style="height: 28px; width: auto; object-fit: contain; background: transparent; border: none;">
             <span style="font-size: 11px; color: #64748b; font-weight: 600;">

@@ -153,12 +153,6 @@ function get_translation_dictionary() {
             'da' => 'اداره فروشگاه',
             'ps' => 'د پلورنځي مدیریت'
         ],
-        'default_shop_name' => [
-            'en' => 'NiK Smart Count - Store Management',
-            'da' => 'حسابی هوشمند نیک - اداره فروشگاه',
-            'ps' => 'د نیک ځیرک حساب - د پلورنځي مدیریت'
-        ],
-
         // Navigation
         'nav_dashboard' => [
             'en' => 'Dashboard',
@@ -242,16 +236,6 @@ function get_translation_dictionary() {
         ],
 
         // Header & Actions
-        'quick_sell' => [
-            'en' => 'New Sale',
-            'da' => 'فروش جدید',
-            'ps' => 'نوی پلور'
-        ],
-        'quick_sell_long' => [
-            'en' => 'Sell Product (New Invoice)',
-            'da' => 'فروختن جنس (بل جدید)',
-            'ps' => 'د جنس پلورل (نوی بل)'
-        ],
         'lock_shop_screen' => [
             'en' => 'Lock Screen',
             'da' => 'قفل فوری صفحه',
@@ -262,20 +246,10 @@ function get_translation_dictionary() {
             'da' => 'تنظیم پین‌کد قفل',
             'ps' => 'د قفل پین‌کوډ'
         ],
-        'shop_environment' => [
-            'en' => 'Commercial Trade Workspace',
-            'da' => 'محیط عمومی تجارت و فروشگاه',
-            'ps' => 'د سوداګرۍ عمومي چاپېریال'
-        ],
         'close_menu' => [
             'en' => 'Close Menu',
             'da' => 'بستن منو',
             'ps' => 'د مینو تړل'
-        ],
-        'language' => [
-            'en' => 'Language',
-            'da' => 'زبان',
-            'ps' => 'ژبه'
         ],
         'select_language' => [
             'en' => 'Select Language',
@@ -288,21 +262,6 @@ function get_translation_dictionary() {
             'en' => 'Total Warehouse Value',
             'da' => 'ارزش مجموعی گدام',
             'ps' => 'د ګودام ټول ارزښت'
-        ],
-        'card_stock_value_desc' => [
-            'en' => 'Total value of healthy stock in warehouse',
-            'da' => 'مجموع ارزش اجناس سالم در گدام',
-            'ps' => 'په ګودام کې د روغو توکو ټول ارزښت'
-        ],
-        'card_total_items' => [
-            'en' => 'Total Inventory Units',
-            'da' => 'تعداد مجموعی اجناس',
-            'ps' => 'د ټولو اجناسو شمېر'
-        ],
-        'card_total_items_desc' => [
-            'en' => 'Active partners & projects',
-            'da' => 'شریک و پروژه فعال',
-            'ps' => 'فعال شریکان او پروژې'
         ],
         'card_shop_capital' => [
             'en' => 'Total Shop Capital',
@@ -324,50 +283,10 @@ function get_translation_dictionary() {
             'da' => 'مفاد ناخالص فروش:',
             'ps' => 'د پلور ناخالصه ګټه:'
         ],
-        'card_no_sales_today' => [
-            'en' => 'No invoices issued today',
-            'da' => 'بدون صدور بل در امروز',
-            'ps' => 'نن ورځ کوم بل نه دی صادر شوی'
-        ],
-        'card_today_net_profit' => [
-            'en' => "Today's Net Profit",
-            'da' => 'مفاد خالص امروز',
-            'ps' => 'د نن ورځې خالص ګټه'
-        ],
-        'card_today_net_loss' => [
-            'en' => "Today's Net Loss",
-            'da' => 'ضرر خالص امروز',
-            'ps' => 'د نن ورځې خالص زیان'
-        ],
-        'card_deficit_explanation' => [
-            'en' => 'Deficit due to damaged goods or expenses',
-            'da' => 'کسری بابت خسارات جنس یا مصارف',
-            'ps' => 'د توکو د تاوان او لګښتونو کسر'
-        ],
-        'card_breakdown' => [
-            'en' => 'Sales: %s | Expenses: %s | Losses: %s',
-            'da' => 'فروش: %s | مصرف: %s | ضرر: %s',
-            'ps' => 'پلور: %s | لګښت: %s | تاوان: %s'
-        ],
         'card_damages' => [
             'en' => 'Damaged Goods & Losses',
             'da' => 'ضرر و خسارات اجناس',
             'ps' => 'د اجناسو زیان او تاوان'
-        ],
-        'card_damages_desc' => [
-            'en' => "Today's loss (Total: %s)",
-            'da' => 'خسارت امروز (کل: %s)',
-            'ps' => 'د نن تاوان (ټول: %s)'
-        ],
-        'card_expenses' => [
-            'en' => 'Operating Expenses',
-            'da' => 'مصارف جاری دکان',
-            'ps' => 'د هټۍ روان لګښتونه'
-        ],
-        'card_expenses_desc' => [
-            'en' => "Today's expenses (Total: %s)",
-            'da' => 'مصرف امروز (کل: %s)',
-            'ps' => 'د نن لګښت (ټول: %s)'
         ],
         'card_overall_profit' => [
             'en' => 'Overall Shop Net Profit',
@@ -384,129 +303,27 @@ function get_translation_dictionary() {
             'da' => 'قرضه های باقی مانده',
             'ps' => 'پاتې پورونه او طلبونه'
         ],
-        'card_debts_desc' => [
-            'en' => 'Shop receivables from market & customers',
-            'da' => 'طلب های دکان از مشتریان بازار',
-            'ps' => 'له پیرودونکو څخه د هټۍ طلبونه'
-        ],
-
         // Quick Shortcuts & Dashboard Sections
-        'quick_actions_title' => [
-            'en' => 'Quick Access to Common Operations',
-            'da' => 'دسترسی سریع به عملیات های پرکاربرد',
-            'ps' => 'ډېرو کارېدونکو عملیاتو ته چټک لاسرسی'
-        ],
         'btn_new_sale' => [
             'en' => 'Sell New Product (New Invoice)',
             'da' => 'فروختن جنس جدید (صدور بل)',
             'ps' => 'د نوي توکي پلورل (بل صادرول)'
-        ],
-        'btn_invoices_archive' => [
-            'en' => 'Invoices Archive',
-            'da' => 'آرشیف بل ها',
-            'ps' => 'د بلونو آرشیف'
-        ],
-        'btn_mudaraba' => [
-            'en' => 'Mudaraba Account (Foreign Goods)',
-            'da' => 'حساب مضاربت (کالای خارجی)',
-            'ps' => 'د مضاربت حساب (بهرني توکي)'
         ],
         'btn_add_stock' => [
             'en' => 'Register New Item in Stock',
             'da' => 'ثبت جنس جدید در گدام',
             'ps' => 'په ګودام کې د نوي توکي ثبتول'
         ],
-        'btn_stock_list' => [
-            'en' => 'Inventory List & Management',
-            'da' => 'لست و مدیریت اجناس',
-            'ps' => 'د اجناسو لست او مدیریت'
-        ],
-        'btn_debts' => [
-            'en' => 'Debts & Installments Management',
-            'da' => 'مدیریت قرضه ها و اقساط',
-            'ps' => 'د پورونو او قسطونو مدیریت'
-        ],
-        'btn_financial_reports' => [
-            'en' => 'Financial Reports & Accounting',
-            'da' => 'گزارشات مالی و حسابداری',
-            'ps' => 'مالي او محاسباتي راپورونه'
-        ],
-
         // Dashboard Live Status
-        'cash_flow_status' => [
-            'en' => 'Live Cash Flow & Daily Shop Status',
-            'da' => 'وضعیت زنده نقدینگی و جریان روزانه دکان',
-            'ps' => 'د نغدو پیسو او د هټۍ ورځني جریان حالت'
-        ],
-        'view_invoices_in_reports' => [
-            'en' => 'View Invoices in Reports',
-            'da' => 'مشاهده بل‌ها در گزارشات مالی',
-            'ps' => 'په مالي راپورونو کې د بلونو لیدل'
-        ],
-        'today_invoice_sales' => [
-            'en' => "Today's Invoice Sales",
-            'da' => 'فروشات بل‌های امروز',
-            'ps' => 'د نن ورځې د بلونو پلور'
-        ],
-        'transactions_recorded' => [
-            'en' => 'Transactions Recorded',
-            'da' => 'معاملات ثبت شده',
-            'ps' => 'ثبت شوې معاملې'
-        ],
-        'today_damaged_goods' => [
-            'en' => "Today's Damaged Goods",
-            'da' => 'خسارات اجناس امروز',
-            'ps' => 'د نن ورځې د توکو زیانونه'
-        ],
-        'deduction_from_stock_capital' => [
-            'en' => 'Deducted from stock capital',
-            'da' => 'کسر از سرمایه کالا',
-            'ps' => 'د توکو له پانګې کسر شوی'
-        ],
-        'market_receivables' => [
-            'en' => 'Market Receivables',
-            'da' => 'مانده طلبات از مشتریان',
-            'ps' => 'له پیرودونکو پاتې طلبونه'
-        ],
         'collectible_in_market' => [
             'en' => 'Collectible from market',
             'da' => 'قابل وصول در بازار',
             'ps' => 'په بازار کې د ترلاسه کولو وړ'
         ],
-        'full_reports_banner_title' => [
-            'en' => 'Full Sales & Invoice History',
-            'da' => 'گزارشات کامل فروشات و بل‌ها',
-            'ps' => 'د پلور او بلونو بشپړ تاریخچه'
-        ],
-        'full_reports_banner_desc' => [
-            'en' => 'History of all invoices, exact timestamps, reprint options, and item details are centered in Financial Reports.',
-            'da' => 'تاریخچه تمام بل‌ها، ساعت دقیق صدور، چاپ مجدد و جزئیات کالاها در بخش گزارشات مالی متمرکز شده است.',
-            'ps' => 'د ټولو بلونو تاریخ، د صدور دقیق وخت، بیا چاپ او د توکو تفصیلات په مالي راپورونو کې شتون لري.'
-        ],
-        'btn_reports_and_invoices' => [
-            'en' => 'Reports & Invoices',
-            'da' => 'گزارشات و بل‌ها',
-            'ps' => 'راپورونه او بلونه'
-        ],
         'low_stock_warning' => [
             'en' => 'Low Stock Warning',
             'da' => 'هشدار کمبود موجودی',
             'ps' => 'د موجودي د کمښت خبرداری'
-        ],
-        'available_qty' => [
-            'en' => 'In stock: %s items',
-            'da' => 'موجودی: %s عدد',
-            'ps' => 'موجودي: %s دانې'
-        ],
-        'warehouse_loc' => [
-            'en' => 'Location: %s',
-            'da' => 'موقعیت: %s',
-            'ps' => 'ځای: %s'
-        ],
-        'reorder_purchase' => [
-            'en' => 'Buy / Reorder',
-            'da' => 'خرید مجدد',
-            'ps' => 'بیا پیرودل'
         ],
         'no_low_stock' => [
             'en' => 'All items in stock have sufficient inventory.',
@@ -520,25 +337,10 @@ function get_translation_dictionary() {
             'da' => 'مجموع',
             'ps' => 'ټول'
         ],
-        'paid' => [
-            'en' => 'Paid',
-            'da' => 'پرداخت شده',
-            'ps' => 'ورکړل شوی'
-        ],
-        'remaining' => [
-            'en' => 'Remaining',
-            'da' => 'باقی مانده',
-            'ps' => 'پاتې'
-        ],
         'profit' => [
             'en' => 'Profit',
             'da' => 'مفاد',
             'ps' => 'ګټه'
-        ],
-        'loss' => [
-            'en' => 'Loss',
-            'da' => 'ضرر',
-            'ps' => 'زیان'
         ],
         'expenses' => [
             'en' => 'Expenses',
@@ -564,16 +366,6 @@ function get_translation_dictionary() {
             'en' => 'Unit Cost (Total)',
             'da' => 'تمام شد فی واحد',
             'ps' => 'د هر یوه تمام شد'
-        ],
-        'cost_price' => [
-            'en' => 'Cost Price',
-            'da' => 'نرخ تمام شد',
-            'ps' => 'د تمام شد بیه'
-        ],
-        'unit_profit' => [
-            'en' => 'Unit Profit',
-            'da' => 'فایده فی دانه',
-            'ps' => 'د هر یوه ګټه'
         ],
         'actions' => [
             'en' => 'Actions',
@@ -617,11 +409,6 @@ function get_translation_dictionary() {
             'da' => 'ویرایش',
             'ps' => 'سمول'
         ],
-        'print' => [
-            'en' => 'Print',
-            'da' => 'چاپ',
-            'ps' => 'چاپ'
-        ],
         'search' => [
             'en' => 'Search',
             'da' => 'جستجو',
@@ -636,16 +423,6 @@ function get_translation_dictionary() {
             'en' => 'Confirm',
             'da' => 'تایید',
             'ps' => 'تایید'
-        ],
-        'yes' => [
-            'en' => 'Yes',
-            'da' => 'بلی',
-            'ps' => 'هو'
-        ],
-        'no' => [
-            'en' => 'No',
-            'da' => 'نخیر',
-            'ps' => 'نه'
         ],
         'status' => [
             'en' => 'Status',
@@ -722,27 +499,6 @@ function get_translation_dictionary() {
             'da' => 'واتس‌اپ احمد نجیم نیک',
             'ps' => 'د احمد نجیم نیک واټساپ'
         ],
-        'phone_call_btn' => [
-            'en' => 'Call: +93783788278',
-            'da' => 'تماس: ۰۷۸۳۷۸۸۲۷۸',
-            'ps' => 'اړیکه: ۰۷۸۳۷۸۸۲۷۸'
-        ],
-        'super_admin_pin_modal_title' => [
-            'en' => 'Super Admin Master Security Panel',
-            'da' => 'ورود امنیتی به پنل سوپر ادمین',
-            'ps' => 'د سوپر اډمین امنیتي پینل ته ننوتل'
-        ],
-        'enter_pin' => [
-            'en' => 'Enter 7-Digit Master PIN Code:',
-            'da' => 'پین‌کد ۷ رقمی اختصاصی را وارد نمایید:',
-            'ps' => '۷ عددي ځانګړی پین کوډ دننه کړئ:'
-        ],
-        'unlock_and_enter' => [
-            'en' => 'Verify & Unlock Panel',
-            'da' => 'تایید و بازگشایی پنل',
-            'ps' => 'تایید او پینل خلاصول'
-        ],
-
         // Stock & Inventory Module
         'stock_inventory' => [
             'en' => 'Stock & Inventory',
@@ -824,11 +580,6 @@ function get_translation_dictionary() {
             'da' => 'اجناس خسارت‌دیده و نقص‌دار',
             'ps' => 'زیانمن او عیب لرونکي توکي'
         ],
-        'selected_items_count' => [
-            'en' => '%s items selected',
-            'da' => '%s جنس انتخاب گردید',
-            'ps' => '%s توکي وټاکل شول'
-        ],
         'select_all_page' => [
             'en' => 'Select All on Page',
             'da' => 'انتخاب تمام صفحه',
@@ -849,16 +600,6 @@ function get_translation_dictionary() {
             'da' => 'هیچ جنسی با مشخصات وارد شده یافت نشد.',
             'ps' => 'د ورکړل شویو ځانګړنو سره کوم جنس ونه موندل شو.'
         ],
-        'healthy_stock' => [
-            'en' => 'Healthy Stock',
-            'da' => 'موجودی سالم',
-            'ps' => 'روغه موجودي'
-        ],
-        'damaged_lost' => [
-            'en' => 'Damaged / Lost',
-            'da' => 'خسارت / ضایعات',
-            'ps' => 'زیان / ضایع شوی'
-        ],
         'total_value' => [
             'en' => 'Total Value',
             'da' => 'ارزش کل',
@@ -869,32 +610,11 @@ function get_translation_dictionary() {
             'da' => 'نرخ فروش و مفاد',
             'ps' => 'د پلور بیه او ګټه'
         ],
-        'est_profit_per_unit' => [
-            'en' => 'Est. profit: +%s',
-            'da' => 'فایده تخمینی: +%s',
-            'ps' => 'تخمیني ګټه: +%s'
-        ],
-        'zero_stock_warning' => [
-            'en' => 'Out of Stock',
-            'da' => 'اتمام موجودی',
-            'ps' => 'موجودي ختمه ده'
-        ],
-        'record_loss_action' => [
-            'en' => 'Record Damage / Loss',
-            'da' => 'ثبت ضرر و خسارت',
-            'ps' => 'د تاوان او زیان ثبتول'
-        ],
-
         // Add Stock Form & Calculations
         'register_new_stock_title' => [
             'en' => 'Register New Item in Warehouse',
             'da' => 'ثبت جنس جدید در گدام',
             'ps' => 'په ګودام کې د نوي جنس ثبتول'
-        ],
-        'register_new_stock_sub' => [
-            'en' => 'Enter specifications, purchase price, expenses, and pricing.',
-            'da' => 'مشخصات، قیمت خرید، مصارف اضافی و قیمت‌گذاری جنس را وارد نمایید.',
-            'ps' => 'د توکو ځانګړنې، د پیرودلو بیه، اضافي لګښتونه او نرخ وټاکئ.'
         ],
         'product_name_label' => [
             'en' => 'Product Name / Model:',
@@ -1145,43 +865,7 @@ function get_translation_dictionary() {
         ],
 
         // Invoices Archive
-        'invoices_archive_title' => [
-            'en' => 'Sales Invoices Archive',
-            'da' => 'آرشیف بل‌های فروش',
-            'ps' => 'د پلور د بلونو آرشیف'
-        ],
-        'invoice_number' => [
-            'en' => 'Invoice No',
-            'da' => 'شماره بل',
-            'ps' => 'د بل شمېره'
-        ],
-        'print_invoice' => [
-            'en' => 'Print Invoice',
-            'da' => 'چاپ بل',
-            'ps' => 'بل چاپول'
-        ],
-        'items_count' => [
-            'en' => 'Items Count',
-            'da' => 'تعداد اقلام',
-            'ps' => 'د توکو شمېر'
-        ],
-        'cash_settled' => [
-            'en' => 'Cash Settled',
-            'da' => 'تسویه نقدی',
-            'ps' => 'نغده تادیه شوې'
-        ],
-        'debt_recorded' => [
-            'en' => 'Credit / Debt',
-            'da' => 'قرضه ثبت شده',
-            'ps' => 'ثبت شوی پور'
-        ],
-
         // Losses & Damages
-        'losses_management_title' => [
-            'en' => 'Damaged Goods & Losses Management',
-            'da' => 'مدیریت ضرر و خسارات اجناس',
-            'ps' => 'د توکو د زیان او تاوان مدیریت'
-        ],
         'today_recorded_loss' => [
             'en' => 'Loss Recorded Today',
             'da' => 'ضرر ثبت شده امروز',
@@ -1227,18 +911,7 @@ function get_translation_dictionary() {
             'da' => 'تعداد ضایع شده (کسر از گدام):',
             'ps' => 'ضایع شوی شمېر (له ګودام څخه کسر):'
         ],
-        'save_loss_btn' => [
-            'en' => 'Record Loss & Deduct from Stock',
-            'da' => 'ثبت قطعی ضرر و اعمال در گدام',
-            'ps' => 'د تاوان قطعي ثبتول او په ګودام کې پلي کول'
-        ],
-
         // Reports
-        'reports_title' => [
-            'en' => 'Comprehensive Financial Reports & Accounting',
-            'da' => 'گزارشات مالی و حسابداری دکان',
-            'ps' => 'د هټۍ مالي او حسابداري راپورونه'
-        ],
         'period_sales' => [
             'en' => 'Total Period Sales',
             'da' => 'مجموع فروشات دوره',
@@ -1269,11 +942,6 @@ function get_translation_dictionary() {
             'da' => 'ضرر خالص نهایی دوره',
             'ps' => 'د ټاکلې مودې خالص زیان'
         ],
-        'cash_flow_period' => [
-            'en' => 'Cash Flow & Receivables in Period',
-            'da' => 'وضعیت نقدینگی و قرضه ها در این بازه',
-            'ps' => 'په دې موده کې د نغدو پیسو او پورونو وضعیت'
-        ],
         'date_from' => [
             'en' => 'From Date:',
             'da' => 'از تاریخ:',
@@ -1286,16 +954,6 @@ function get_translation_dictionary() {
         ],
 
         // Debts & Customers
-        'debts_management_title' => [
-            'en' => 'Debts & Installments Management',
-            'da' => 'مدیریت قرضه ها و حسابات',
-            'ps' => 'د پورونو او حسابونو مدیریت'
-        ],
-        'customers_title' => [
-            'en' => 'Customers & Accounts Ledger',
-            'da' => 'مشتریان و دفتر حسابات',
-            'ps' => 'پیرودونکي او د حسابونو دفتر'
-        ],
         'customer_name' => [
             'en' => 'Customer Name',
             'da' => 'نام مشتری',
@@ -1306,57 +964,11 @@ function get_translation_dictionary() {
             'da' => 'مجموع بدهکاری',
             'ps' => 'ټول پور'
         ],
-        'settle_installment' => [
-            'en' => 'Pay Installment / Settle',
-            'da' => 'پرداخت قسط / تسویه',
-            'ps' => 'د قسط تادیه / تسویه'
-        ],
-
         // Mudaraba
-        'mudaraba_table_title' => [
-            'en' => 'Mudaraba Partners & Foreign Consignments (Segregated)',
-            'da' => 'وضعیت شرکاء و کالاهای مضاربت (تفکیک‌شده از حسابات دکان)',
-            'ps' => 'د مضاربت د شریکانو او بهرنیو توکو حالت'
-        ],
-        'mudaraba_manage_link' => [
-            'en' => 'Full Management & New Contract',
-            'da' => 'مدیریت کامل و ثبت قرارداد جدید',
-            'ps' => 'بشپړ مدیریت او نوی تړون ثبتول'
-        ],
         'partner_name' => [
             'en' => 'Partner Name',
             'da' => 'نام شریک مضاربت',
             'ps' => 'د مضاربت د شریک نوم'
-        ],
-        'consignment_desc' => [
-            'en' => 'Cargo / Project Description',
-            'da' => 'شرح کالا و محموله',
-            'ps' => 'د توکو او بار شرحه'
-        ],
-        'country_origin' => [
-            'en' => 'Country of Origin',
-            'da' => 'کشور مبدا',
-            'ps' => 'مبدا هېواد'
-        ],
-        'capital_provided' => [
-            'en' => 'Capital Provided',
-            'da' => 'سرمایه ارائه‌شده',
-            'ps' => 'ورکړل شوې پانګه'
-        ],
-        'profit_split' => [
-            'en' => 'Profit Split',
-            'da' => 'نسبت سود',
-            'ps' => 'د ګټې وېش'
-        ],
-        'realized_profit' => [
-            'en' => 'Realized Profit',
-            'da' => 'مفاد تحقق‌یافته',
-            'ps' => 'ترلاسه شوې ګټه'
-        ],
-        'partner_share' => [
-            'en' => 'Partner Profit Share',
-            'da' => 'سهم سود شریک',
-            'ps' => 'د شریک د ګټې برخه'
         ],
         'active' => [
             'en' => 'Active',
@@ -1368,23 +980,7 @@ function get_translation_dictionary() {
             'da' => 'تسویه شده',
             'ps' => 'تسویه شوی'
         ],
-        'no_mudaraba_notice' => [
-            'en' => 'No Mudaraba contracts registered yet.',
-            'da' => 'هنوز قرارداد مضاربتی برای واردات و شراکت در کالا ثبت نشده است.',
-            'ps' => 'لا تر اوسه د توکو د شراکت او وارداتو کوم مضاربت تړون نه دی ثبت شوی.'
-        ],
-        'add_first_mudaraba' => [
-            'en' => 'Register First Mudaraba Contract',
-            'da' => 'ثبت اولین قرارداد مضاربت',
-            'ps' => 'لومړنی مضاربت تړون ثبتول'
-        ],
-
         // Screen Lock
-        'screen_locked_title' => [
-            'en' => 'Shop System is Locked',
-            'da' => 'سیستم دکان قفل گردیده است',
-            'ps' => 'د هټۍ سیسټم قفل شوی دی'
-        ],
         'screen_locked_desc_pin' => [
             'en' => 'The shop system is locked.<br>Enter your PIN code to unlock.',
             'da' => 'سیستم دکان قفل گردیده است.<br>جهت بازگشایی، پین‌کد خود را وارد نمایید.',
@@ -1485,11 +1081,6 @@ function get_translation_dictionary() {
             'en' => 'Gross Profit Margin:',
             'da' => 'حاشیه سود ناخالص:',
             'ps' => 'د ناخالصې ګټې سلنه:'
-        ],
-        'contact_dev_whatsapp' => [
-            'en' => 'WhatsApp Ahmad Najeem Nik',
-            'da' => 'واتس‌اپ احمد نجیم نیک',
-            'ps' => 'د احمد نجیم نیک واټس‌اپ'
         ],
         'live_invoice_profit_label' => [
             'en' => 'Estimated Total Invoice Profit:',
@@ -1641,45 +1232,10 @@ function get_translation_dictionary() {
             'da' => 'مفاد',
             'ps' => 'ګټه'
         ],
-        'debts_management_title' => [
-            'en' => 'Debts, Loans & Customer Ledgers',
-            'da' => 'مدیریت قرضه ها، طلبات و تفکیک سرمایه و مفاد',
-            'ps' => 'د پورونو، طلبونو او حسابونو مدیریت'
-        ],
-        'debts_receivable_tab' => [
-            'en' => 'Receivables / Debtors (Customers Owe Shop)',
-            'da' => 'طلب من (قرض دیگران به دکان)',
-            'ps' => 'زما طلبونه (پر پیرودونکو پور)'
-        ],
-        'debts_payable_tab' => [
-            'en' => 'Payables / Creditors (Shop Owes Suppliers)',
-            'da' => 'بدهی من (قرض دکان به دیگران)',
-            'ps' => 'زما پورونه (پر ما د شرکتونو پور)'
-        ],
         'total_receivables_stat' => [
             'en' => 'Total Receivables',
             'da' => 'مجموع طلبات دکان',
             'ps' => 'د هټۍ ټول طلبونه'
-        ],
-        'total_payables_stat' => [
-            'en' => 'Total Payables',
-            'da' => 'مجموع بدهی‌های دکان',
-            'ps' => 'د هټۍ ټول پورونه'
-        ],
-        'btn_add_debt' => [
-            'en' => 'Register New Debt / Loan',
-            'da' => 'ثبت قرضه جدید',
-            'ps' => 'نوی پور ثبتول'
-        ],
-        'debt_person_name' => [
-            'en' => 'Person / Customer / Company Name',
-            'da' => 'نام شخص / مشتری / شرکت',
-            'ps' => 'د کس / پیرودونکي / شرکت نوم'
-        ],
-        'debt_original_amount' => [
-            'en' => 'Original Amount',
-            'da' => 'مبلغ اصل قرضه',
-            'ps' => 'د پور اصلي اندازه'
         ],
         'debt_paid_amount' => [
             'en' => 'Paid Amount',
@@ -1691,245 +1247,50 @@ function get_translation_dictionary() {
             'da' => 'باقی‌مانده طلب',
             'ps' => 'پاتې پور'
         ],
-        'debt_due_date' => [
-            'en' => 'Due Date',
-            'da' => 'تاریخ وعده / سررسید',
-            'ps' => 'د وعدې نېټه'
-        ],
-        'debt_settle_btn' => [
-            'en' => 'Receive / Settle Payment',
-            'da' => 'دریافت و تسویه قسط',
-            'ps' => 'د پور وصولول او تصفیه'
-        ],
-        'reports_title' => [
-            'en' => 'Financial Reports & Store Accounting',
-            'da' => 'گزارشات مالی و حسابداری دکان',
-            'ps' => 'مالي راپورونه او د هټۍ محاسبه'
-        ],
-        'report_tab_daily' => [
-            'en' => 'Daily Profit & Loss',
-            'da' => 'سود و زیان روزانه',
-            'ps' => 'ورځنۍ ګټه او تاوان'
-        ],
-        'report_tab_monthly' => [
-            'en' => 'Monthly Overview',
-            'da' => 'عملکرد ماهوار',
-            'ps' => 'میاشتنی راپور'
-        ],
-        'report_tab_balance' => [
-            'en' => 'Store Balance Sheet',
-            'da' => 'بیلانس عمومی دکان',
-            'ps' => 'عمومي بېلانس'
-        ],
         'report_gross_sales' => [
             'en' => 'Gross Sales Revenue',
             'da' => 'مجموع فروشات ناخالص',
             'ps' => 'د پلور ټول عاید'
-        ],
-        'report_cost_goods' => [
-            'en' => 'Cost of Goods Sold (COGS)',
-            'da' => 'تمام‌شد اجناس فروخته شده',
-            'ps' => 'د پلورل شوو توکو لګښت'
-        ],
-        'report_net_profit' => [
-            'en' => 'Net Store Profit',
-            'da' => 'مفاد خالص دکان',
-            'ps' => 'د هټۍ خالص ګټه'
         ],
         'report_print_btn' => [
             'en' => 'Print Official Financial Report',
             'da' => 'پرینت گزارش رسمی',
             'ps' => 'د رسمي راپور چاپول'
         ],
-        'mudaraba_title' => [
-            'en' => 'Mudaraba Investments & Foreign Trade Contracts',
-            'da' => 'حساب اختصاصی مضاربت و سرمایه‌گذاری خارجی',
-            'ps' => 'د بهرني تجارت او مضاربت ځانګړی حساب'
-        ],
-        'mudaraba_active_contracts' => [
-            'en' => 'Active Mudaraba Contracts',
-            'da' => 'قراردادهای جاری مضاربت',
-            'ps' => 'د مضاربت روان قراردادونه'
-        ],
         'mudaraba_partner_name' => [
             'en' => 'Investor / Partner Name',
             'da' => 'نام سرمایه‌گذار / شریک',
             'ps' => 'د پانګوال / شریک نوم'
-        ],
-        'mudaraba_capital_amount' => [
-            'en' => 'Invested Capital',
-            'da' => 'مبلغ سرمایه اولیه',
-            'ps' => 'لومړنۍ پانګه'
-        ],
-        'mudaraba_profit_ratio' => [
-            'en' => 'Agreed Profit Share (%)',
-            'da' => 'فیصدی سهم مفاد',
-            'ps' => 'د ګټې سلنه'
-        ],
-        'mudaraba_import_country' => [
-            'en' => 'Origin / Trade Country',
-            'da' => 'کشور مبدأ کالا',
-            'ps' => 'د سوداګرۍ هېواد'
-        ],
-        'btn_add_mudaraba' => [
-            'en' => 'Register New Mudaraba Contract',
-            'da' => 'ثبت قرارداد مضاربت جدید',
-            'ps' => 'د مضاربت نوی قرارداد'
-        ],
-        'mudaraba_settle_contract' => [
-            'en' => 'Settle / Clear Contract',
-            'da' => 'تسویه کامل قرارداد',
-            'ps' => 'د قرارداد بشپړ تصفیه'
-        ],
-        'expenses_title' => [
-            'en' => 'Store Operating Expenses',
-            'da' => 'مدیریت مصارف دکان',
-            'ps' => 'د هټۍ د روانو لګښتونو مدیریت'
-        ],
-        'btn_add_expense' => [
-            'en' => 'Register New Expense',
-            'da' => 'ثبت مصرف جدید',
-            'ps' => 'نوی لګښت ثبتول'
-        ],
-        'expense_category_label' => [
-            'en' => 'Expense Category',
-            'da' => 'دسته‌بندی مصرف',
-            'ps' => 'د لګښت ډول'
-        ],
-        'expense_amount_label' => [
-            'en' => 'Expense Amount',
-            'da' => 'مبلغ مصرف',
-            'ps' => 'د لګښت اندازه'
-        ],
-        'expense_date_label' => [
-            'en' => 'Expense Date',
-            'da' => 'تاریخ ثبت',
-            'ps' => 'د لګښت نېټه'
-        ],
-        'losses_title' => [
-            'en' => 'Stock Losses & Damages Ledger',
-            'da' => 'ضرر و خسارات اجناس',
-            'ps' => 'د جنسونو زیان او تاوان'
         ],
         'btn_add_loss' => [
             'en' => 'Register New Damage / Loss',
             'da' => 'ثبت خسارت و ضرر جدید',
             'ps' => 'نوی زیان ثبتول'
         ],
-        'loss_reason_label' => [
-            'en' => 'Damage / Loss Reason',
-            'da' => 'علت خسارت',
-            'ps' => 'د تاوان لامل'
-        ],
-        'loss_stock_item' => [
-            'en' => 'Affected Stock Item',
-            'da' => 'جنس آسیب‌دیده',
-            'ps' => 'زیانمن شوی جنس'
-        ],
-        'loss_total_amount' => [
-            'en' => 'Total Loss Value',
-            'da' => 'ارزش مجموع خسارت',
-            'ps' => 'د ټول تاوان ارزښت'
-        ],
-        'customers_title' => [
-            'en' => 'Customer Directory & VIP Ledgers',
-            'da' => 'مدیریت مشتریان و حسابات ویژه',
-            'ps' => 'د پېرودونکو او VIP حسابونو مدیریت'
-        ],
-        'btn_add_customer' => [
-            'en' => 'Register New Customer',
-            'da' => 'ثبت مشتری جدید',
-            'ps' => 'نوی پېرودونکی ثبتول'
-        ],
         'customer_phone_label' => [
             'en' => 'Phone Number',
             'da' => 'شماره تماس',
             'ps' => 'د تلیفون شمېره'
-        ],
-        'customer_address_label' => [
-            'en' => 'Shop / Address',
-            'da' => 'آدرس / موقعیت',
-            'ps' => 'پته / ځای'
-        ],
-        'partners_title' => [
-            'en' => 'Store Partners & Capital Shares',
-            'da' => 'مدیریت شریک ها و سهم سرمایه',
-            'ps' => 'د شریکانو او پانګې ونډې مدیریت'
-        ],
-        'btn_add_partner' => [
-            'en' => 'Register New Partner',
-            'da' => 'ثبت شریک جدید',
-            'ps' => 'نوی شریک ثبتول'
-        ],
-        'partner_share_percent' => [
-            'en' => 'Capital Share Percentage (%)',
-            'da' => 'فیصدی سهم سرمایه (%)',
-            'ps' => 'د پانګې ونډې سلنه (%)'
-        ],
-        'partner_profit_balance' => [
-            'en' => 'Withdrawable Profit Balance',
-            'da' => 'سود قابل برداشت',
-            'ps' => 'د ترلاسه کولو وړ ګټه'
-        ],
-        'invoices_title' => [
-            'en' => 'Sales Invoices Archive',
-            'da' => 'آرشیف بل‌های فروش',
-            'ps' => 'د پلورل شوو بلونو آرشیف'
-        ],
-        'invoice_search_placeholder' => [
-            'en' => 'Search by invoice #, buyer name, phone...',
-            'da' => 'جستجو با شماره بل، نام مشتری، تلفن...',
-            'ps' => 'د بل شمېرې، نوم یا تلیفون له مخې پلټنه...'
         ],
         'invoice_filter_payment' => [
             'en' => 'Payment Type Filter',
             'da' => 'نوعیت پرداخت',
             'ps' => 'د پیسو ورکړې ډول'
         ],
-        'btn_view_print_invoice' => [
-            'en' => 'Print Invoice',
-            'da' => 'چاپ بل',
-            'ps' => 'بل چاپول'
-        ],
         'invoice_customer_col' => [
             'en' => 'Customer / Buyer',
             'da' => 'خریدار / مشتری',
             'ps' => 'پېرودونکی'
-        ],
-        'invoice_items_col' => [
-            'en' => 'Items Count',
-            'da' => 'تعداد اقلام',
-            'ps' => 'د جنسونو شمېر'
         ],
         'invoice_total_col' => [
             'en' => 'Grand Total',
             'da' => 'مجموع بل',
             'ps' => 'د بل مجموعه'
         ],
-        'invoice_status_col' => [
-            'en' => 'Status',
-            'da' => 'وضعیت',
-            'ps' => 'حالت'
-        ],
-        'backup_title' => [
-            'en' => 'Database Backup & Data Security',
-            'da' => 'پشتیبان‌گیری دیتابیس و امنیت اطلاعات',
-            'ps' => 'د ډیټابیس شاتړ او د معلوماتو خوندیتوب'
-        ],
-        'backup_download_btn' => [
-            'en' => 'Download Complete Database Backup',
-            'da' => 'دانلود نسخه پشتیبان کامل',
-            'ps' => 'د ډیټابیس بشپړ شاتړ ډاونلوډ کړئ'
-        ],
         'about_title' => [
             'en' => 'About NiK Smart Count - Store Management',
             'da' => 'درباره حسابی هوشمند نیک - اداره فروشگاه',
             'ps' => 'د نیک ځیرک حساب - د پلورنځي مدیریت په اړه'
-        ],
-        'about_dev_name' => [
-            'en' => 'Technical Architect & Developer: Ahmad Najeem Nik',
-            'da' => 'توسعه‌دهنده و طراح سیستم: احمد نجیم نیک',
-            'ps' => 'جوړونکی او انجینر: احمد نجیم نیک'
         ],
         'nav_categories' => [
             'en' => 'Categories',
@@ -2053,11 +1414,6 @@ function get_translation_dictionary() {
             'da' => 'موجودی فعال',
             'ps' => 'فعاله موجودي'
         ],
-        'collection_rate_title' => [
-            'en' => 'Cash Collection Rate',
-            'da' => 'نرخ وصول نقدی',
-            'ps' => 'نغدي وصول نرخ'
-        ],
         'quick_pos_cta_title' => [
             'en' => 'Customize Theme, Font & Invoices',
             'da' => 'تنظیم تم، فونت و دیزاین بل',
@@ -2095,51 +1451,6 @@ function get_translation_dictionary() {
             'da' => 'تنظیمات فونت، تم، کرنسی و دیزاین بل و راپور',
             'ps' => 'د فونټ، تم، اسعارو او بل/راپور ډیزاین تنظیمات'
         ],
-        'feature_locks_title' => [
-            'en' => 'Service & Feature Lock Controls (Office 3)',
-            'da' => 'کنترل قفل و بازگشایی خدمات برنامه (دفتر سه)',
-            'ps' => 'د پروګرام د خدمتونو قفل او خلاصون (دریم دفتر)'
-        ],
-        'feature_locks_desc' => [
-            'en' => 'All services are unlocked by default. Office 3 administrator can lock or unlock any service anytime.',
-            'da' => 'تمام خدمات به صورت پیش‌فرض باز هستند. مدیر دفتر سه هر زمان می‌تواند هر گزینه را قفل یا باز نماید.',
-            'ps' => 'ټول خدمتونه په ډیفالټ ډول خلاص دي. د دریم دفتر مدیر هر وخت کولی شي هره برخه قفل یا خلاصه کړي.'
-        ],
-        'unlock_all_btn' => [
-            'en' => 'Unlock All Services',
-            'da' => 'باز کردن همه خدمات',
-            'ps' => 'ټول خدمتونه خلاص کړئ'
-        ],
-        'lock_all_btn' => [
-            'en' => 'Lock All Services',
-            'da' => 'قفل کردن همه خدمات',
-            'ps' => 'ټول خدمتونه قفل کړئ'
-        ],
-        'status_unlocked' => [
-            'en' => 'Unlocked',
-            'da' => 'باز (فعال)',
-            'ps' => 'خلاص (فعال)'
-        ],
-        'status_locked' => [
-            'en' => 'Locked',
-            'da' => 'قفل شده',
-            'ps' => 'قفل شوی'
-        ],
-        'btn_unlock_feature' => [
-            'en' => 'Unlock',
-            'da' => 'باز کردن',
-            'ps' => 'خلاص کړئ'
-        ],
-        'btn_lock_feature' => [
-            'en' => 'Lock',
-            'da' => 'قفل کردن',
-            'ps' => 'قفل کړئ'
-        ],
-        'shop_profile_title' => [
-            'en' => 'Business Profile & Invoice Details',
-            'da' => 'مشخصات فروشگاه و سربرگ بل',
-            'ps' => 'د سوداګرۍ او بل مشخصات'
-        ],
         'shop_name_label' => [
             'en' => 'Business / Store Name',
             'da' => 'نام تجارت / فروشگاه',
@@ -2174,31 +1485,6 @@ function get_translation_dictionary() {
             'en' => 'Save Business Settings',
             'da' => 'ذخیره تنظیمات فروشگاه',
             'ps' => 'د هټۍ تنظیمات خوندي کړئ'
-        ],
-        'settings_saved_msg' => [
-            'en' => 'Business settings saved successfully.',
-            'da' => 'تنظیمات فروشگاه با موفقیت ذخیره گردید.',
-            'ps' => 'د هټۍ تنظیمات په بریالیتوب سره خوندي شول.'
-        ],
-        'feature_unlocked_msg' => [
-            'en' => 'Feature unlocked successfully.',
-            'da' => 'سرویس انتخاب‌شده با موفقیت باز شد.',
-            'ps' => 'ټاکل شوی خدمت په بریالیتوب سره خلاص شو.'
-        ],
-        'feature_locked_msg' => [
-            'en' => 'Feature locked successfully.',
-            'da' => 'سرویس انتخاب‌شده با موفقیت قفل شد.',
-            'ps' => 'ټاکل شوی خدمت په بریالیتوب سره قفل شو.'
-        ],
-        'all_unlocked_msg' => [
-            'en' => 'All services have been unlocked.',
-            'da' => 'تمام خدمات برنامه با موفقیت باز شدند.',
-            'ps' => 'ټول خدمتونه په بریالیتوب سره خلاص شول.'
-        ],
-        'all_locked_msg' => [
-            'en' => 'All services have been locked.',
-            'da' => 'تمام خدمات برنامه قفل شدند.',
-            'ps' => 'ټول خدمتونه قفل شول.'
         ],
         'confirm_action_msg' => [
             'en' => 'Are you sure you want to proceed with this action?',
@@ -2276,16 +1562,6 @@ function __($key, $fallback = '') {
 }
 
 /**
- * Translation helper with echo
- *
- * @param string $key
- * @param string $fallback
- */
-function __e($key, $fallback = '') {
-    echo htmlspecialchars(__($key, $fallback));
-}
-
-/**
  * Inline trilingual helper: returns exact string for active language (en / da / ps).
  */
 function _t($en, $da = '', $ps = '') {
@@ -2305,8 +1581,6 @@ function _t($en, $da = '', $ps = '') {
 function __currency() {
     return get_currency_label();
 }
-
-
 
 /**
  * Universal Display & Localization Helper Functions
@@ -2397,35 +1671,6 @@ function display_status($status) {
     return $s;
 }
 
-function display_debt_type($type) {
-    $lang = get_current_lang();
-    $t = trim((string)$type);
-    if ($t === "receivable" || strpos($t, "طلب") !== false) {
-        if ($lang === "en") return "Receivable (They owe us)";
-        if ($lang === "ps") return "زما طلب (پر نورو پور)";
-        return "طلب من (قرض دیگران به دکان)";
-    }
-    if ($t === "payable" || strpos($t, "بدهی") !== false) {
-        if ($lang === "en") return "Payable (We owe them)";
-        if ($lang === "ps") return "زما پور (پر ما د شرکتونو پور)";
-        return "بدهی من (قرض دکان به دیگران)";
-    }
-    return $t;
-}
-
-function display_expense_type($type) {
-    $lang = get_current_lang();
-    $t = trim((string)$type);
-    if ($t === "ضرر" || strtolower($t) === "loss") {
-        if ($lang === "en") return "Stock Loss / Damage";
-        if ($lang === "ps") return "د جنس زیان / تاوان";
-        return "ضرر و خسارت جنس";
-    }
-    if ($lang === "en") return "Operating Expense";
-    if ($lang === "ps") return "روان لګښتونه";
-    return "مصارف جاری دکان";
-}
-
 function display_expense_category($cat) {
     $lang = get_current_lang();
     $c = trim((string)$cat);
@@ -2497,22 +1742,6 @@ function display_country($country) {
     ];
     if (isset($map[$c][$lang])) return $map[$c][$lang];
     return $c;
-}
-
-function display_customer_type($type) {
-    $lang = get_current_lang();
-    $t = trim((string)$type);
-    if ($t === "پرچون") {
-        if ($lang === "en") return "Retail Customer";
-        if ($lang === "ps") return "پرچون پېرودونکی";
-        return "مشتری پرچون";
-    }
-    if ($t === "عمده") {
-        if ($lang === "en") return "Wholesale Customer";
-        if ($lang === "ps") return "عمده پېرودونکی";
-        return "مشتری عمده";
-    }
-    return $t;
 }
 
 function display_stock_location($loc) {

@@ -1074,7 +1074,7 @@ $fontStacks = get_font_stack_css();
     <!-- Subtle Developer Signature with Background-Free NiK Logo -->
     <div style="margin-top: 18px; padding: 12px 18px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; border-top: 1px solid rgba(15, 23, 42, 0.08);">
         <div style="display: flex; align-items: center; gap: 10px;">
-            <img src="/public/assets/aistudio/NiK_Logo_with_Ahmad_Najeem_Nik_8d2003fd.png"
+            <img src="<?= BASE_URL ?>assets/img/nik-logo.png"
                  alt="NiK - Ahmad Najeem Nik"
                  style="height: 34px; width: auto; object-fit: contain; background: transparent; border: none; flex-shrink: 0;">
             <span style="font-size: 12px; color: #475569; font-weight: 600;">

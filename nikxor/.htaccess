@@ -13,7 +13,7 @@ Options -Indexes
 </FilesMatch>
 
 # 2. Prevent direct execution or download of internal include scripts
-<FilesMatch "(database|config|installed)\.(php|lock)$">
+<FilesMatch "(database|config)\.php$">
     <IfModule mod_authz_core.c>
         Require all denied
     </IfModule>

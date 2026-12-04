@@ -1799,12 +1799,6 @@ function openProgressModalFromBtn(btn) {
     }
 }
 
-function openProgressModal(id, title) {
-    document.getElementById('progress_contract_id').value = id || 0;
-    document.getElementById('progress_project_title').textContent = title || '';
-    document.getElementById('progressModal').style.display = 'flex';
-}
-
 function recalcProgressSplit() {
     var prof = parseFloat(document.getElementById('progress_add_profit').value || 0);
     var box = document.getElementById('progress_split_box');
@@ -1833,17 +1827,6 @@ function openPayoutModalFromBtn(btn) {
     } catch (e) {
         console.error("Error opening payout modal:", e);
     }
-}
-
-function openPayoutModal(id, partnerName, remProfit, remCap) {
-    document.getElementById('payout_contract_id').value = id || 0;
-    document.getElementById('payout_partner_name').textContent = partnerName || '';
-    document.getElementById('payout_rem_profit').textContent = (remProfit || 0).toLocaleString(MDR_NUM_LOCALE);
-    document.getElementById('payout_rem_cap').textContent = (remCap || 0).toLocaleString(MDR_NUM_LOCALE);
-    document.getElementById('payout_profit_inp').value = (remProfit > 0) ? remProfit : 0;
-    document.getElementById('return_cap_inp').value = 0;
-    updatePayoutTotal();
-    document.getElementById('payoutModal').style.display = 'flex';
 }
 
 function updatePayoutTotal() {

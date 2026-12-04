@@ -10,7 +10,7 @@ auth_require();
 
 $pageTitle = _t('About NiK Smart Count - Store Management', 'درباره حسابی هوشمند نیک - اداره فروشگاه', 'د نیک ځیرک حساب - د پلورنځي مدیریت په اړه');
 require_once __DIR__ . '/../includes/header.php';
-$nikLogoUrl = '/public/assets/aistudio/NiK_Logo_with_Ahmad_Najeem_Nik_8d2003fd.png';
+$nikLogoUrl = BASE_URL . 'assets/img/nik-logo.png';
 ?>
 
 <div style="max-width: 920px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px;">

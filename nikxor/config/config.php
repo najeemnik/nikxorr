@@ -18,7 +18,6 @@ if (function_exists('mb_internal_encoding')) {
 date_default_timezone_set('Asia/Kabul');
 
 // Application Constants
-defined('APP_NAME') or define('APP_NAME', 'NiK Smart Count');
 defined('APP_VERSION') or define('APP_VERSION', '1.0.0');
 defined('DEFAULT_SHOP_NAME') or define('DEFAULT_SHOP_NAME', 'حسابی هوشمند نیک - اداره فروشگاه');
 defined('CURRENCY_NAME') or define('CURRENCY_NAME', 'افغانی');
@@ -26,8 +25,6 @@ defined('CURRENCY_NAME') or define('CURRENCY_NAME', 'افغانی');
 // Root Paths
 defined('BASE_DIR') or define('BASE_DIR', realpath(__DIR__ . '/..'));
 defined('INCLUDES_DIR') or define('INCLUDES_DIR', BASE_DIR . '/includes');
-defined('MODULES_DIR') or define('MODULES_DIR', BASE_DIR . '/modules');
-defined('UPLOADS_DIR') or define('UPLOADS_DIR', BASE_DIR . '/uploads');
 
 // Calculate dynamic BASE_URL so it works seamlessly under any folder name (e.g. /nikxor/, /myshop/, /) on XAMPP and web hosts
 if (!defined('BASE_URL')) {

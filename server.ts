@@ -106,7 +106,7 @@ app.get("/index.html", (req, res) => {
 });
 
 app.get("/login", (req, res) => {
-  res.redirect("/nikxor/modules/login.php");
+  res.redirect("/nikxor/index.php");
 });
 
 app.get(["/office3", "/office-3", "/admin", "/secret"], (req, res) => {

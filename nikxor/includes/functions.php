@@ -102,21 +102,6 @@ function format_currency($amount, $showCurrency = true) {
 }
 
 /**
- * Formats quantity.
- *
- * @param int|float $qty
- * @return string
- */
-function format_qty($qty) {
-    $formatted = number_format((float)$qty, 0, '.', ',');
-    $lang = function_exists('get_current_lang') ? get_current_lang() : 'en';
-    if ($lang !== 'en') {
-        return to_persian_num($formatted);
-    }
-    return $formatted;
-}
-
-/**
  * Formats standard date/time to language-friendly presentation.
  *
  * @param string $datetime
@@ -376,54 +361,6 @@ function generate_invoice_number() {
 }
 
 /**
- * Calculates profit for a sold stock item.
- * Formula: (Sale Price - Purchase Price - proportional expenses) * Quantity
- *
- * @param float $sell_price
- * @param float $purchase_price
- * @param float $item_expense
- * @param int $quantity
- * @return float
- */
-function calculate_item_profit($sell_price, $purchase_price, $item_expense, $quantity) {
-    $netUnitProfit = $sell_price - $purchase_price - $item_expense;
-    return $netUnitProfit * $quantity;
-}
-
-/**
- * Retrieves all categories with their product count.
- *
- * @return array
- */
-function get_all_categories() {
-    global $pdo;
-    try {
-        $sql = "SELECT c.*, COUNT(s.id) AS product_count 
-                FROM categories c 
-                LEFT JOIN stock s ON s.category_id = c.id 
-                GROUP BY c.id 
-                ORDER BY c.name ASC";
-        return $pdo->query($sql)->fetchAll();
-    } catch (Exception $e) {
-        return [];
-    }
-}
-
-/**
- * Retrieves all active partners.
- *
- * @return array
- */
-function get_all_partners() {
-    global $pdo;
-    try {
-        return $pdo->query("SELECT * FROM partners ORDER BY name ASC")->fetchAll();
-    } catch (Exception $e) {
-        return [];
-    }
-}
-
-/**
  * Computes core dashboard metrics required:
  * 1. stock_value (ارزش مجموعی گدام)
  * 2. total_items_count (تعداد مجموعی اجناس)
@@ -538,25 +475,6 @@ function get_dashboard_metrics() {
     }
 
     return $metrics;
-}
-
-/**
- * Computes core dashboard metrics (alias for compatibility)
- *
- * @return array
- */
-function get_dashboard_stats() {
-    $m = get_dashboard_metrics();
-    return [
-        'total_stock_count'  => $m['total_items_count'],
-        'total_stock_value'  => $m['stock_value'],
-        'today_sales'        => $m['today_sales'],
-        'today_profit'       => $m['today_net_profit'],
-        'today_expenses'     => $m['today_expenses'],
-        'today_losses'       => $m['today_losses'],
-        'remaining_debt'     => $m['total_outstanding_debts'],
-        'total_capital'      => $m['total_capital'],
-    ];
 }
 
 /**
@@ -826,14 +744,6 @@ function get_subscription_status() {
         'owner_name'   => $ownerName ?: 'Ahmad Najeem Nik',
         'owner_phone'  => $ownerPhone ?: '+93783788278',
     ];
-}
-
-/**
- * Helper boolean check for subscription validity.
- */
-function is_subscription_valid() {
-    $sub = get_subscription_status();
-    return !empty($sub['is_valid']);
 }
 
 /**
