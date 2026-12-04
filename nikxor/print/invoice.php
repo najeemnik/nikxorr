@@ -164,18 +164,18 @@ if ((isset($_GET['export']) && $_GET['export'] === 'doc') || ($format === 'doc' 
         echo '<td>' . $idx++ . '</td>';
         echo '<td style="text-align: ' . $textAlign . ';"><strong>' . htmlspecialchars(display_seeded_text($it['product_name'])) . '</strong>' . (!empty($it['specifications']) ? '<br><small style="color: #666;">' . htmlspecialchars(display_seeded_text($it['specifications'])) . '</small>' : '') . '</td>';
         echo '<td>' . (int)$it['quantity'] . '</td>';
-        echo '<td>' . number_format((float)($it['unit_sale_price'] ?? 0)) . '</td>';
-        echo '<td>' . number_format((float)($it['total_price'] ?? 0)) . '</td>';
+        echo '<td>' . to_persian_num(number_format((float)($it['unit_sale_price'] ?? 0))) . '</td>';
+        echo '<td>' . to_persian_num(number_format((float)($it['total_price'] ?? 0))) . '</td>';
         echo '</tr>';
     }
     echo '</tbody></table>';
 
     echo '<div class="total-box">';
-    echo '<p style="margin: 3px 0; font-size: 13pt;"><strong>' . htmlspecialchars(_t('Grand Total Payable:', 'مبلغ کل قابل پرداخت:', 'د ورکړې وړ ټول مبلغ:')) . '</strong> ' . number_format($sale['total_amount']) . ' ' . htmlspecialchars($currencyTitle) . '</p>';
+    echo '<p style="margin: 3px 0; font-size: 13pt;"><strong>' . htmlspecialchars(_t('Grand Total Payable:', 'مبلغ کل قابل پرداخت:', 'د ورکړې وړ ټول مبلغ:')) . '</strong> ' . to_persian_num(number_format($sale['total_amount'])) . ' ' . htmlspecialchars($currencyTitle) . '</p>';
     echo '<p style="margin: 3px 0;"><strong>' . htmlspecialchars(_t('Payment Type:', 'نوع پرداخت:', 'د تادیې ډول:')) . '</strong> ' . htmlspecialchars(display_payment_type($sale['payment_type'])) . '</p>';
-    echo '<p style="margin: 3px 0;"><strong>' . htmlspecialchars(_t('Paid Amount:', 'مبلغ پرداخت شده:', 'تادیه شوی مبلغ:')) . '</strong> ' . number_format($sale['paid_amount']) . ' ' . htmlspecialchars($currencyTitle) . '</p>';
+    echo '<p style="margin: 3px 0;"><strong>' . htmlspecialchars(_t('Paid Amount:', 'مبلغ پرداخت شده:', 'تادیه شوی مبلغ:')) . '</strong> ' . to_persian_num(number_format($sale['paid_amount'])) . ' ' . htmlspecialchars($currencyTitle) . '</p>';
     if ((float)$sale['remaining_amount'] > 0) {
-        echo '<p style="margin: 3px 0; color: #b91c1c;"><strong>' . htmlspecialchars(_t('Remaining Balance:', 'باقی مانده طلب:', 'پاتې حساب:')) . '</strong> ' . number_format($sale['remaining_amount']) . ' ' . htmlspecialchars($currencyTitle) . '</p>';
+        echo '<p style="margin: 3px 0; color: #b91c1c;"><strong>' . htmlspecialchars(_t('Remaining Balance:', 'باقی مانده طلب:', 'پاتې حساب:')) . '</strong> ' . to_persian_num(number_format($sale['remaining_amount'])) . ' ' . htmlspecialchars($currencyTitle) . '</p>';
     }
     echo '</div>';
 
@@ -283,11 +283,11 @@ if ((isset($_GET['export']) && $_GET['export'] === 'doc') || ($format === 'doc' 
         <button type="button" onclick="window.print()" class="btn btn-primary btn-sm" style="background: var(--inv-accent); border-color: var(--inv-accent);" title="<?= _t('Print or Save PDF', 'چاپ مستقیم یا ذخیره PDF', 'مستقیم چاپ یا PDF') ?>">
             <i class="fa-solid fa-print ml-1"></i> <?= _t('Print A5', 'پرینت A5', 'چاپ A5') ?>
         </button>
-        <a href="?id=<?= $saleId ?>&export=doc<?= $isDemo ? '&demo=1' : '' ?>" class="btn btn-secondary btn-sm" style="background: #1e3a8a; color: #ffffff;" title="<?= _t('Download Word Document', 'دانلود نسخه Word', 'د Word نسخه ډاونلوډ') ?>">
-            <i class="fa-solid fa-file-word ml-1"></i> Word
+        <a href="?id=<?= $saleId ?>&export=doc<?= $isDemo ? '&demo=1' : '' ?>" class="btn btn-secondary btn-sm" style="background: #1e3a8a; color: #ffffff;" title="<?= _t('Download Word Document', 'دانلود نسخه ورد', 'د Word نسخه ډاونلوډ') ?>">
+            <i class="fa-solid fa-file-word ml-1"></i> <?= _t('Word', 'ورد', 'Word') ?>
         </a>
         <a href="?id=<?= $saleId ?>&format=<?= ($format === 'thermal' ? 'a5' : 'thermal') ?><?= $isDemo ? '&demo=1' : '' ?>" class="btn btn-secondary btn-sm" title="<?= _t('Switch Print Format', 'تغییر ظاهر بل', 'د بل بڼه بدلول') ?>">
-            <i class="fa-solid fa-receipt ml-1"></i> <?= ($format === 'thermal' ? _t('A5 Sheet', 'بل A5', 'بل A5') : _t('80mm Thermal', 'فیش ۸۰mm', '۸۰mm رسید')) ?>
+            <i class="fa-solid fa-receipt ml-1"></i> <?= ($format === 'thermal' ? _t('A5 Sheet', 'بل A5', 'بل A5') : _t('80mm Thermal', 'فیش ۸۰ میلی‌متری', 'رسید ۸۰ میلی‌متری')) ?>
         </a>
     </div>
 </div>

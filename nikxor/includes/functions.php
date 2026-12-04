@@ -865,8 +865,8 @@ function enforce_subscription() {
         : _t('Subscription Expired', 'مدت اعتبار اشتراک به پایان رسیده است', 'د ګډون اعتبار موده پای ته رسېدلې ده');
 
     $desc = $sub['is_suspended']
-        ? _t('Access to this system has been temporarily paused by the Office 3 Administrator.', 'دسترسی به سیستم به صورت موقت توسط مدیر دفتر سه (Office 3) متوقف شده است.', 'سیسټم ته لاسرسی د دریم دفتر (Office 3) د مدیر لخوا په لنډمهاله توګه بند شوی دی.')
-        : _t('Your application license validity period has ended. Please renew the subscription from Office 3 to continue.', 'مدت اعتبار اشتراک برنامه شما به اتمام رسیده است. جهت تمدید و فعال‌سازی مجدد از طریق دفتر سه (Office 3) اقدام نمایید.', 'ستاسو د پروګرام د ګډون موده پای ته رسېدلې ده. مهرباني وکړئ له دریم دفتر (Office 3) څخه یې نوي کړئ.');
+        ? _t('Access to this system has been temporarily paused by the Office 3 Administrator.', 'دسترسی به سیستم به صورت موقت توسط مدیر دفتر سه متوقف شده است.', 'سیسټم ته لاسرسی د دریم دفتر (Office 3) د مدیر لخوا په لنډمهاله توګه بند شوی دی.')
+        : _t('Your application license validity period has ended. Please renew the subscription from Office 3 to continue.', 'مدت اعتبار اشتراک برنامه شما به اتمام رسیده است. جهت تمدید و فعال‌سازی مجدد از طریق دفتر سه اقدام نمایید.', 'ستاسو د پروګرام د ګډون موده پای ته رسېدلې ده. مهرباني وکړئ له دریم دفتر (Office 3) څخه یې نوي کړئ.');
 
     if (!headers_sent()) {
         http_response_code(402);
@@ -1015,7 +1015,7 @@ function enforce_subscription() {
             <div class="sub-actions">
                 <a href="<?= sanitize($officeUrl) ?>" class="btn-office">
                     <i class="fa-solid fa-shield-halved"></i>
-                    <span><?= _t('Renew in Office 3', 'تمدید از دفتر سه (Office 3)', 'په دریم دفتر (Office 3) کې نوي کول') ?></span>
+                    <span><?= _t('Renew in Office 3', 'تمدید از دفتر سه', 'په دریم دفتر (Office 3) کې نوي کول') ?></span>
                 </a>
                 <?php $waDigits = preg_replace('/[^0-9]/', '', $sub['owner_phone']); ?>
                 <?php if ($waDigits !== ''): ?>
@@ -1029,7 +1029,7 @@ function enforce_subscription() {
             <?php if (!empty($supportedLangs)): ?>
             <div class="lang-row">
                 <?php foreach ($supportedLangs as $lCode => $lInfo): ?>
-                    <a href="?lang=<?= sanitize($lCode) ?>" class="lang-chip <?= $lCode === $lang ? 'active' : '' ?>"><?= sanitize($lInfo['native']) ?></a>
+                    <a href="?lang=<?= sanitize($lCode) ?>" class="lang-chip <?= $lCode === $lang ? 'active' : '' ?>"><?= sanitize($lang === 'en' ? $lInfo['name'] : $lInfo['native']) ?></a>
                 <?php endforeach; ?>
             </div>
             <?php endif; ?>

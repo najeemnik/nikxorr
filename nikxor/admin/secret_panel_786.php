@@ -63,7 +63,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
             }
         }
         $_SESSION['super_admin_verified'] = true;
-        log_activity($_SESSION['user_id'] ?? 1, 'ورود دفتر سه (Office 3)', 'ورود موفق به پنل دفتر سه با پین‌کد امنیتی');
+        log_activity($_SESSION['user_id'] ?? 1, 'ورود دفتر سه', 'ورود موفق به پنل دفتر سه با پین‌کد امنیتی');
 
         $redirectTarget = BASE_URL . 'admin/secret_panel_786.php';
         $currentSid = session_id();
@@ -84,7 +84,7 @@ if (empty($_SESSION['super_admin_verified'])) {
     <head>
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1.0">
-        <title><?= _t('Office 3 - Personal Admin Control', 'دفتر سه (Office 3) - ورود به پنل شخصی', 'دریم دفتر (Office 3) - شخصي اډمین') ?></title>
+        <title><?= _t('Office 3 - Personal Admin Control', 'دفتر سه - ورود به پنل شخصی', 'دریم دفتر (Office 3) - شخصي اډمین') ?></title>
         <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
         <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap">
         <?php if ($curDir === 'rtl'): ?>
@@ -170,9 +170,10 @@ if (empty($_SESSION['super_admin_verified'])) {
                 <i class="fa-solid fa-building-shield"></i>
             </div>
             <h2 style="font-size: 20px; font-weight: 800; margin-bottom: 4px; color: #fbbf24;">
-                <?= _t('Office 3 — Personal Admin', 'دفتر سه (Office 3) — پنل شخصی', 'دریم دفتر (Office 3) — شخصي پینل') ?>
+                <?= _t('Office 3 — Personal Admin', 'دفتر سه — پنل شخصی', 'دریم دفتر (Office 3) — شخصي پینل') ?>
             </h2>
-            <div style="font-size: 12px; color: #94a3b8; margin-bottom: 14px; direction: ltr;">Office 3 Private Control &amp; Subscription Center</div>
+            <?php $__panelDir = function_exists('get_current_dir') ? get_current_dir() : 'ltr'; ?>
+            <div style="font-size: 12px; color: #94a3b8; margin-bottom: 14px; direction: <?= $__panelDir ?>;"><?= _t('Office 3 Private Control &amp; Subscription Center', 'مرکز کنترل خصوصی و مدیریت اشتراک دفتر سه', 'د دریم دفتر شخصي کنټرول او د ګډون مرکز') ?></div>
 
             <p style="font-size: 13px; color: #cbd5e1; margin-bottom: 18px; line-height: 1.65;">
                 <?= _t('Enter the Office 3 master security PIN to manage subscriptions, service locks, user accounts, and system security:', 'برای مدیریت اشتراک و مدت اعتبار برنامه، قفل و بازگشایی خدمات و تنظیمات امنیتی، پین‌کد اختصاصی دفتر سه را وارد نمایید:', 'د ګډون موده، د خدمتونو قفل او امنیتي ترتیباتو د کنټرول لپاره د دریم دفتر امنیتي پین‌کوډ ولیکئ:') ?>
@@ -193,7 +194,7 @@ if (empty($_SESSION['super_admin_verified'])) {
                     </button>
                 </div>
                 <button type="submit" class="btn btn-primary" style="width: 100%; background: #fbbf24; color: #0f172a; font-weight: 800; border: none; padding: 12px; border-radius: 10px; font-size: 14px;">
-                    <i class="fa-solid fa-key ml-1"></i> <?= _t('Verify & Open Office 3', 'ورود به دفتر سه (Office 3)', 'دریم دفتر (Office 3) پرانیستل') ?>
+                    <i class="fa-solid fa-key ml-1"></i> <?= _t('Verify & Open Office 3', 'ورود به دفتر سه', 'دریم دفتر (Office 3) پرانیستل') ?>
                 </button>
             </form>
 
@@ -543,7 +544,7 @@ $fontStacks = get_font_stack_css();
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title><?= _t('Office 3 - Admin & Subscription Control', 'دفتر سه (Office 3) - کنترل اشتراک و خدمات', 'دریم دفتر (Office 3) - کنټرول پینل') ?></title>
+    <title><?= _t('Office 3 - Admin & Subscription Control', 'دفتر سه - کنترل اشتراک و خدمات', 'دریم دفتر (Office 3) - کنټرول پینل') ?></title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap">
     <?php if ($curDir === 'rtl'): ?>
@@ -621,7 +622,7 @@ $fontStacks = get_font_stack_css();
             <div>
                 <span class="office3-badge-pill">OFFICE 3 • <?= _t('PERSONAL ADMIN CENTER', 'دفتر سه • مدیریت شخصی', 'دریم دفتر • شخصي اداره') ?></span>
                 <h1 style="font-size: 20px; font-weight: 800; margin: 0; color: #ffffff;">
-                    <?= _t('Office 3 Control Panel', 'پنل مدیریت شخصی دفتر سه (Office 3)', 'د دریم دفتر (Office 3) کنټرول پینل') ?>
+                    <?= _t('Office 3 Control Panel', 'پنل مدیریت شخصی دفتر سه', 'د دریم دفتر (Office 3) کنټرول پینل') ?>
                 </h1>
                 <div style="font-size: 12px; color: rgba(255,255,255,0.75); margin-top: 2px;">
                     <?= _t('Subscription & Validity • Feature Locks • Security & Accounts', 'تعیین مدت اعتبار اشتراک • کنترل قفل خدمات • امنیت و کاربران', 'د ګډون موده • د خدمتونو قفل • امنیت او کارونکي') ?>
@@ -918,7 +919,7 @@ $fontStacks = get_font_stack_css();
                         <input type="text" name="new_admin_pin" class="form-control" value="<?= sanitize(get_setting('admin_pin', '788278')) ?>" required>
                     </div>
                     <div class="form-group">
-                        <label class="form-label"><?= _t('Office 3 Master PIN', 'پین‌کد اختصاصی دفتر سه (Office 3)', 'د دریم دفتر (Office 3) پین') ?></label>
+                        <label class="form-label"><?= _t('Office 3 Master PIN', 'پین‌کد اختصاصی دفتر سه', 'د دریم دفتر (Office 3) پین') ?></label>
                         <input type="text" name="new_pin" class="form-control" value="<?= sanitize(get_setting('super_admin_pin', '2277512')) ?>" required>
                     </div>
                     <button type="submit" class="btn btn-primary" style="width: 100%;">

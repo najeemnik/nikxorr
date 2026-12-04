@@ -289,7 +289,7 @@ $invSettings = [
                             'swatch'=> 'linear-gradient(135deg, #10b981, #064e3b)'
                         ],
                         'dark_gold' => [
-                            'title' => _t('Midnight Dark Gold', 'شبانه و طلایی (Dark Mode)', 'تیاره او زرین'),
+                            'title' => _t('Midnight Dark Gold', 'شبانه و طلایی', 'تیاره او زرین'),
                             'desc'  => _t('Deep slate dark mode with warm gold', 'حالت تیره با کنتراست طلایی', 'تیاره حالت د زرینو نښو سره'),
                             'swatch'=> 'linear-gradient(135deg, #d97706, #0f172a)'
                         ],
@@ -336,11 +336,11 @@ $invSettings = [
                         <?= _t('Font Size Scale', 'تنظیم اندازه فونت', 'د فونټ اندازه') ?>
                     </label>
                     <select name="app_font_size" id="app_font_size" class="form-control">
-                        <option value="12.5px" <?= $curFontSize === '12.5px' ? 'selected' : '' ?>><?= _t('Small (12.5px)', 'کوچک (12.5px)', 'کوچنی (12.5px)') ?></option>
-                        <option value="13.5px" <?= $curFontSize === '13.5px' ? 'selected' : '' ?>><?= _t('Standard (13.5px - Default)', 'استاندارد (13.5px - پیش‌فرض)', 'معیاري (13.5px - اصلي)') ?></option>
-                        <option value="14.5px" <?= $curFontSize === '14.5px' ? 'selected' : '' ?>><?= _t('Medium (14.5px)', 'متوسط (14.5px)', 'منځنی (14.5px)') ?></option>
-                        <option value="15.5px" <?= $curFontSize === '15.5px' ? 'selected' : '' ?>><?= _t('Large (15.5px)', 'بزرگ (15.5px)', 'لوی (15.5px)') ?></option>
-                        <option value="16.5px" <?= $curFontSize === '16.5px' ? 'selected' : '' ?>><?= _t('Extra Large (16.5px)', 'خیلی بزرگ (16.5px)', 'ډېر لوی (16.5px)') ?></option>
+                        <option value="12.5px" <?= $curFontSize === '12.5px' ? 'selected' : '' ?>><?= _t('Small (12.5px)', 'کوچک (۱۲.۵ پیکسل)', 'کوچنی (12.5px)') ?></option>
+                        <option value="13.5px" <?= $curFontSize === '13.5px' ? 'selected' : '' ?>><?= _t('Standard (13.5px - Default)', 'استاندارد (۱۳.۵ پیکسل - پیش‌فرض)', 'معیاري (13.5px - اصلي)') ?></option>
+                        <option value="14.5px" <?= $curFontSize === '14.5px' ? 'selected' : '' ?>><?= _t('Medium (14.5px)', 'متوسط (۱۴.۵ پیکسل)', 'منځنی (14.5px)') ?></option>
+                        <option value="15.5px" <?= $curFontSize === '15.5px' ? 'selected' : '' ?>><?= _t('Large (15.5px)', 'بزرگ (۱۵.۵ پیکسل)', 'لوی (15.5px)') ?></option>
+                        <option value="16.5px" <?= $curFontSize === '16.5px' ? 'selected' : '' ?>><?= _t('Extra Large (16.5px)', 'خیلی بزرگ (۱۶.۵ پیکسل)', 'ډېر لوی (16.5px)') ?></option>
                     </select>
                 </div>
 
@@ -350,11 +350,11 @@ $invSettings = [
                         <?= _t('System Currency', 'تنظیم کرنسی (واحد پولی)', 'د اسعارو واحد') ?>
                     </label>
                     <select name="currency_preset" id="currency_preset" class="form-control" onchange="toggleCustomCurrencyInput(this.value)">
-                        <option value="AFN" <?= $matchedPreset === 'AFN' ? 'selected' : '' ?>><?= _t('AFN - Afghan Afghani', 'افغانی (AFN)', 'افغانۍ (AFN)') ?></option>
-                        <option value="USD" <?= $matchedPreset === 'USD' ? 'selected' : '' ?>><?= _t('USD ($) - US Dollar', 'دالر امریکایی (USD $)', 'امریکايي ډالر (USD $)') ?></option>
-                        <option value="PKR" <?= $matchedPreset === 'PKR' ? 'selected' : '' ?>><?= _t('PKR - Pakistani Rupee', 'کلدار پاکستانی (PKR)', 'پاکستانۍ کلدارې (PKR)') ?></option>
-                        <option value="EUR" <?= $matchedPreset === 'EUR' ? 'selected' : '' ?>><?= _t('EUR (€) - Euro', 'یورو (EUR €)', 'یورو (EUR €)') ?></option>
-                        <option value="AED" <?= $matchedPreset === 'AED' ? 'selected' : '' ?>><?= _t('AED - UAE Dirham', 'درهم امارات (AED)', 'اماراتي درهم (AED)') ?></option>
+                        <option value="AFN" <?= $matchedPreset === 'AFN' ? 'selected' : '' ?>><?= _t('AFN - Afghan Afghani', 'افغانی', 'افغانۍ (AFN)') ?></option>
+                        <option value="USD" <?= $matchedPreset === 'USD' ? 'selected' : '' ?>><?= _t('USD ($) - US Dollar', 'دالر امریکایی', 'امریکايي ډالر (USD $)') ?></option>
+                        <option value="PKR" <?= $matchedPreset === 'PKR' ? 'selected' : '' ?>><?= _t('PKR - Pakistani Rupee', 'کلدار پاکستانی', 'پاکستانۍ کلدارې (PKR)') ?></option>
+                        <option value="EUR" <?= $matchedPreset === 'EUR' ? 'selected' : '' ?>><?= _t('EUR (€) - Euro', 'یورو', 'یورو') ?></option>
+                        <option value="AED" <?= $matchedPreset === 'AED' ? 'selected' : '' ?>><?= _t('AED - UAE Dirham', 'درهم امارات', 'اماراتي درهم (AED)') ?></option>
                         <option value="IRR" <?= $matchedPreset === 'IRR' ? 'selected' : '' ?>><?= _t('IRR / Toman', 'تومان / ریال', 'تومان / ریال') ?></option>
                         <option value="custom" <?= $matchedPreset === 'custom' ? 'selected' : '' ?>><?= _t('Custom Currency Label...', 'نام کرنسی دلخواه...', 'خپل د خوښې واحد...') ?></option>
                     </select>
@@ -415,11 +415,11 @@ $invSettings = [
                 <div class="form-group">
                     <label class="form-label"><?= _t('Report Accent Color', 'رنگ اصلی سربرگ راپور', 'د راپور اصلي رنګ') ?></label>
                     <select name="report_accent_color" class="form-control">
-                        <option value="#0e2172" <?= $repSettings['accent_color'] === '#0e2172' ? 'selected' : '' ?>><?= _t('Royal Navy (#0e2172)', 'سرمه‌ای شاهانه (#0e2172)', 'شاهي اسماني (#0e2172)') ?></option>
-                        <option value="#5271ff" <?= $repSettings['accent_color'] === '#5271ff' ? 'selected' : '' ?>><?= _t('Periwinkle Blue (#5271ff)', 'آبی مدرن (#5271ff)', 'مدرن اسماني (#5271ff)') ?></option>
-                        <option value="#047857" <?= $repSettings['accent_color'] === '#047857' ? 'selected' : '' ?>><?= _t('Emerald Green (#047857)', 'سبز زمردی (#047857)', 'شنه زمردي (#047857)') ?></option>
-                        <option value="#0f172a" <?= $repSettings['accent_color'] === '#0f172a' ? 'selected' : '' ?>><?= _t('Charcoal Slate (#0f172a)', 'سربی تیره (#0f172a)', 'تیاره خړ (#0f172a)') ?></option>
-                        <option value="#92400e" <?= $repSettings['accent_color'] === '#92400e' ? 'selected' : '' ?>><?= _t('Executive Amber (#92400e)', 'طلایی رسمی (#92400e)', 'رسمي زرین (#92400e)') ?></option>
+                        <option value="#0e2172" <?= $repSettings['accent_color'] === '#0e2172' ? 'selected' : '' ?>><?= _t('Royal Navy (#0e2172)', 'سرمه‌ای شاهانه', 'شاهي اسماني (#0e2172)') ?></option>
+                        <option value="#5271ff" <?= $repSettings['accent_color'] === '#5271ff' ? 'selected' : '' ?>><?= _t('Periwinkle Blue (#5271ff)', 'آبی مدرن', 'مدرن اسماني (#5271ff)') ?></option>
+                        <option value="#047857" <?= $repSettings['accent_color'] === '#047857' ? 'selected' : '' ?>><?= _t('Emerald Green (#047857)', 'سبز زمردی', 'شنه زمردي (#047857)') ?></option>
+                        <option value="#0f172a" <?= $repSettings['accent_color'] === '#0f172a' ? 'selected' : '' ?>><?= _t('Charcoal Slate (#0f172a)', 'سربی تیره', 'تیاره خړ (#0f172a)') ?></option>
+                        <option value="#92400e" <?= $repSettings['accent_color'] === '#92400e' ? 'selected' : '' ?>><?= _t('Executive Amber (#92400e)', 'طلایی رسمی', 'رسمي زرین (#92400e)') ?></option>
                     </select>
                 </div>
 
@@ -512,20 +512,20 @@ $invSettings = [
                     <label class="form-label"><?= _t('Default Print Format', 'فرمت پیش‌فرض چاپ بل', 'د بل چاپ اصلي بڼه') ?></label>
                     <select name="invoice_format" class="form-control">
                         <option value="a5" <?= $invSettings['invoice_format'] === 'a5' ? 'selected' : '' ?>><?= _t('Standard A5 Official Invoice', 'بل رسمی استاندارد A5', 'معیاري A5 رسمي بل') ?></option>
-                        <option value="thermal" <?= $invSettings['invoice_format'] === 'thermal' ? 'selected' : '' ?>><?= _t('80mm Thermal POS Receipt', 'بل حرارتی باریک 80mm', '۸۰ ملي متره حرارتي رسید') ?></option>
-                        <option value="doc" <?= $invSettings['invoice_format'] === 'doc' ? 'selected' : '' ?>><?= _t('Editable Word Document (.doc)', 'فایل قابل ویرایش Word (.doc)', 'د سمون وړ Word سند (.doc)') ?></option>
+                        <option value="thermal" <?= $invSettings['invoice_format'] === 'thermal' ? 'selected' : '' ?>><?= _t('80mm Thermal POS Receipt', 'بل حرارتی باریک ۸۰ میلی‌متری', '۸۰ ملي متره حرارتي رسید') ?></option>
+                        <option value="doc" <?= $invSettings['invoice_format'] === 'doc' ? 'selected' : '' ?>><?= _t('Editable Word Document (.doc)', 'فایل قابل ویرایش ورد', 'د سمون وړ Word سند (.doc)') ?></option>
                     </select>
                 </div>
 
                 <div class="form-group">
                     <label class="form-label"><?= _t('Invoice Accent Color', 'رنگ سازمانی بل', 'د بل اصلي رنګ') ?></label>
                     <select name="invoice_accent_color" class="form-control">
-                        <option value="#0f172a" <?= $invSettings['invoice_accent_color'] === '#0f172a' ? 'selected' : '' ?>><?= _t('Executive Dark Navy (#0f172a)', 'سرمه‌ای تیره (#0f172a)', 'تیاره اسماني (#0f172a)') ?></option>
-                        <option value="#1d4ed8" <?= $invSettings['invoice_accent_color'] === '#1d4ed8' ? 'selected' : '' ?>><?= _t('Royal Blue (#1d4ed8)', 'آبی لاجوردی (#1d4ed8)', 'روښانه اسماني (#1d4ed8)') ?></option>
-                        <option value="#047857" <?= $invSettings['invoice_accent_color'] === '#047857' ? 'selected' : '' ?>><?= _t('Emerald Green (#047857)', 'سبز زمردی (#047857)', 'شنه زمردي (#047857)') ?></option>
-                        <option value="#92400e" <?= $invSettings['invoice_accent_color'] === '#92400e' ? 'selected' : '' ?>><?= _t('Royal Amber Gold (#92400e)', 'طلایی برنزی (#92400e)', 'زرین برونز (#92400e)') ?></option>
-                        <option value="#6b21a8" <?= $invSettings['invoice_accent_color'] === '#6b21a8' ? 'selected' : '' ?>><?= _t('Luxury Violet (#6b21a8)', 'بنفش لوکس (#6b21a8)', 'بنفش (#6b21a8)') ?></option>
-                        <option value="#18181b" <?= $invSettings['invoice_accent_color'] === '#18181b' ? 'selected' : '' ?>><?= _t('Minimal Graphite (#18181b)', 'مشکی مینیمال (#18181b)', 'ساده تور (#18181b)') ?></option>
+                        <option value="#0f172a" <?= $invSettings['invoice_accent_color'] === '#0f172a' ? 'selected' : '' ?>><?= _t('Executive Dark Navy (#0f172a)', 'سرمه‌ای تیره', 'تیاره اسماني (#0f172a)') ?></option>
+                        <option value="#1d4ed8" <?= $invSettings['invoice_accent_color'] === '#1d4ed8' ? 'selected' : '' ?>><?= _t('Royal Blue (#1d4ed8)', 'آبی لاجوردی', 'روښانه اسماني (#1d4ed8)') ?></option>
+                        <option value="#047857" <?= $invSettings['invoice_accent_color'] === '#047857' ? 'selected' : '' ?>><?= _t('Emerald Green (#047857)', 'سبز زمردی', 'شنه زمردي (#047857)') ?></option>
+                        <option value="#92400e" <?= $invSettings['invoice_accent_color'] === '#92400e' ? 'selected' : '' ?>><?= _t('Royal Amber Gold (#92400e)', 'طلایی برنزی', 'زرین برونز (#92400e)') ?></option>
+                        <option value="#6b21a8" <?= $invSettings['invoice_accent_color'] === '#6b21a8' ? 'selected' : '' ?>><?= _t('Luxury Violet (#6b21a8)', 'بنفش لوکس', 'بنفش (#6b21a8)') ?></option>
+                        <option value="#18181b" <?= $invSettings['invoice_accent_color'] === '#18181b' ? 'selected' : '' ?>><?= _t('Minimal Graphite (#18181b)', 'مشکی مینیمال', 'ساده تور (#18181b)') ?></option>
                     </select>
                 </div>
 
@@ -552,10 +552,10 @@ $invSettings = [
                     <label class="form-label"><?= _t('Watermark Opacity & Size', 'شفافیت و اندازه واترمارک بل', 'د واټرمارک روښانتیا او اندازه') ?></label>
                     <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
                         <select name="invoice_watermark_opacity" class="form-control">
-                            <option value="0.04" <?= $invSettings['invoice_watermark_opacity'] == '0.04' ? 'selected' : '' ?>>4%</option>
-                            <option value="0.07" <?= ($invSettings['invoice_watermark_opacity'] == '0.07' || empty($invSettings['invoice_watermark_opacity'])) ? 'selected' : '' ?>>7%</option>
-                            <option value="0.12" <?= $invSettings['invoice_watermark_opacity'] == '0.12' ? 'selected' : '' ?>>12%</option>
-                            <option value="0.18" <?= $invSettings['invoice_watermark_opacity'] == '0.18' ? 'selected' : '' ?>>18%</option>
+                            <option value="0.04" <?= $invSettings['invoice_watermark_opacity'] == '0.04' ? 'selected' : '' ?>><?= to_persian_num('4') ?>%</option>
+                            <option value="0.07" <?= ($invSettings['invoice_watermark_opacity'] == '0.07' || empty($invSettings['invoice_watermark_opacity'])) ? 'selected' : '' ?>><?= to_persian_num('7') ?>%</option>
+                            <option value="0.12" <?= $invSettings['invoice_watermark_opacity'] == '0.12' ? 'selected' : '' ?>><?= to_persian_num('12') ?>%</option>
+                            <option value="0.18" <?= $invSettings['invoice_watermark_opacity'] == '0.18' ? 'selected' : '' ?>><?= to_persian_num('18') ?>%</option>
                         </select>
                         <select name="invoice_watermark_size" class="form-control">
                             <option value="small" <?= $invSettings['invoice_watermark_size'] === 'small' ? 'selected' : '' ?>><?= _t('Small (180px)', 'کوچک', 'کوچنی') ?></option>

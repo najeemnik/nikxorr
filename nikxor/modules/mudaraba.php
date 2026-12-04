@@ -179,7 +179,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST' && isset($_POST['action']) && $_POST['
         $capitalAmount     = ($calculatedCapital > 0) ? $calculatedCapital : $manualCapital;
 
         $projectTitle = !empty($productName)
-            ? ($productName . ' (' . $quantity . ')')
+            ? ($productName . ' (' . to_persian_num($quantity) . ')')
             : trim($_POST['project_title'] ?? 'خرید کالای تجاری مضاربت');
 
         if (empty($partnerName)) {
@@ -1428,7 +1428,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div id="progress_split_box" style="display: none; background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px; margin-bottom: 14px; font-size: 12px;">
                 <div style="color: #166534; font-weight: 700; margin-bottom: 4px;"><?= _t('Profit Split by Contract Ratio:', 'تقسیم مفاد بر اساس درصد قرارداد:', 'د تړون د سلنې له مخې د ګټې وېش:') ?></div>
                 <div style="display: flex; justify-content: space-between; flex-wrap: wrap; gap: 6px;">
-                    <span><?= _t('Investor', 'سهم سرمایه‌گذار', 'د پانګوال برخه') ?> (<span id="progress_p_rate">50</span>%): <strong id="progress_p_share" style="color: #7e22ce;">0</strong> <?= sanitize($curLabel) ?></span>
+                    <span><?= _t('Investor', 'سهم سرمایه‌گذار', 'د پانګوال برخه') ?> (<span id="progress_p_rate"><?= to_persian_num(50) ?></span>%): <strong id="progress_p_share" style="color: #7e22ce;"><?= to_persian_num(0) ?></strong> <?= sanitize($curLabel) ?></span>
                     <span><?= _t('Store', 'سهم تجارت', 'د هټۍ برخه') ?> (<span id="progress_s_rate">50</span>%): <strong id="progress_s_share" style="color: #166534;">0</strong> <?= sanitize($curLabel) ?></span>
                 </div>
             </div>

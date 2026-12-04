@@ -172,7 +172,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div style="display: flex; align-items: center; gap: 8px;">
                 <i class="fa-solid fa-lock" style="color: #d97706; font-size: 16px;"></i>
                 <span style="font-size: 12.5px; font-weight: 700; color: #92400e;">
-                    <?= _t('This module is currently locked. Service activation is managed exclusively by the administrator in Office 3.', 'این بخش در حال حاضر قفل است. فعال‌سازی خدمات فقط از طریق دفتر سه (Office 3) انجام می‌شود.', 'دا برخه اوس بنده ده. د خدمتونو فعالول یوازې د دفتر سه (Office 3) له لارې کیږي.') ?>
+                    <?= _t('This module is currently locked. Service activation is managed exclusively by the administrator in Office 3.', 'این بخش در حال حاضر قفل است. فعال‌سازی خدمات فقط از طریق دفتر سه انجام می‌شود.', 'دا برخه اوس بنده ده. د خدمتونو فعالول یوازې د دفتر سه له لارې کیږي.') ?>
                 </span>
             </div>
             <button type="button" onclick="showLockModal('ai_advisor', 'Smart Financial Advisor', 'مشاور هوشمند مالی');" class="btn btn-sm btn-secondary" style="font-size: 11.5px; color: #b45309; border-color: #fcd34d;">

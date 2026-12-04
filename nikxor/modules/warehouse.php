@@ -46,7 +46,7 @@ $isLocked = is_feature_locked('shelf_view');
     <div class="locked-overlay-card">
         <h3><i class="fa-solid fa-lock mr-2"></i> <?= _t('This section is currently locked', 'این گزینه قفل می‌باشد', 'دا برخه دا مهال بنده ده') ?></h3>
         <p style="font-size: 13.5px; margin-bottom: 14px; color: #475569;">
-            <?= _t('Access to this module is controlled exclusively by the administrator in Office 3.', 'کنترول و بازگشایی این بخش فقط از طریق دفتر سه (Office 3) توسط مدیر سیستم انجام می‌شود.', 'دې برخې ته لاسرسی یوازې د سیسټم مدیر لخوا د دفتر سه (Office 3) له لارې کنترولیږي.') ?>
+            <?= _t('Access to this module is controlled exclusively by the administrator in Office 3.', 'کنترول و بازگشایی این بخش فقط از طریق دفتر سه توسط مدیر سیستم انجام می‌شود.', 'دې برخې ته لاسرسی یوازې د سیسټم مدیر لخوا د دفتر سه له لارې کنترولیږي.') ?>
         </p>
         <button type="button" onclick="showLockModal('warehouse_layout', 'Warehouse Layout', 'چیدمان گدام');" class="btn btn-primary">
             <i class="fa-solid fa-shield-halved"></i> <?= _t('Access Information', 'جزئیات دسترسی (دفتر سه)', 'د لاسرسي معلومات') ?>
@@ -139,7 +139,7 @@ foreach ($allStock as $item) {
                     </div>
                 </div>
 
-                <div style="padding: 12px 0;">
+                <div style="padding: 12px 0;" class="table-responsive">
                     <table class="table" style="font-size: 12px; margin: 0;">
                         <thead>
                             <tr>

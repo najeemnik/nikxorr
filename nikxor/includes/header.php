@@ -48,7 +48,7 @@ $pageTitleKeys = [
     'مدیریت قرضه ها و حسابات' => 'nav_debts',
     'مدیریت قرضه ها، طلبات و تفکیک سرمایه و مفاد' => 'nav_debts',
     'مشتریان و حسابات' => 'nav_customers',
-    'مدیریت مشتریان و حسابات VIP' => 'nav_customers',
+    'مدیریت مشتریان و حسابات ویژه' => 'nav_customers',
     'مصارف دکان' => 'nav_expenses',
     'مدیریت مصارف دکان' => 'nav_expenses',
     'ضرر و خسارات اجناس' => 'nav_losses',
@@ -297,7 +297,7 @@ $displayUserName = function_exists('display_user_fullname') ? display_user_fulln
                             <a href="?lang=<?= $lCode ?>" class="lang-dropdown-item" style="display: flex; align-items: center; justify-content: space-between; padding: 8px 10px; border-radius: 10px; text-decoration: none; font-size: 12.5px; font-weight: <?= $lCode === $currentLang ? '800' : '600' ?>; color: <?= $lCode === $currentLang ? '#5271ff' : '#0f163a' ?>; background: <?= $lCode === $currentLang ? '#eef2ff' : 'transparent' ?>; margin-bottom: 2px;">
                                 <span style="display: flex; align-items: center; gap: 8px;">
                                     <span><?= $lInfo['flag'] ?></span>
-                                    <span><?= $lInfo['native'] ?></span>
+                                    <span><?= ($currentLang === 'en' ? $lInfo['name'] : $lInfo['native']) ?></span>
                                 </span>
                                 <?php if ($lCode === $currentLang): ?>
                                     <i class="fa-solid fa-check" style="font-size: 11px; color: #5271ff;"></i>

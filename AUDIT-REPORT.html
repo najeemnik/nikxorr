@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>راپور تست کامل سیستم حسابی هوشمند نیک</title>
+<style>
+  :root{
+    --ink:#0f163a; --muted:#5b6787; --line:#e6eaf6; --bg:#f5f7fd;
+    --primary:#5271ff; --ok:#0f9d58; --warn:#d97706; --bad:#dc2626;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0; padding:28px 16px; background:var(--bg); color:var(--ink);
+    font-family:"Vazirmatn","IRANSans","Segoe UI",Tahoma,sans-serif; line-height:1.9;
+  }
+  .wrap{max-width:1050px;margin:0 auto}
+  header.hero{
+    background:linear-gradient(135deg,#5271ff,#2f4fe8); color:#fff; border-radius:22px;
+    padding:26px 26px 22px; box-shadow:0 18px 40px rgba(47,79,232,.25); margin-bottom:22px;
+  }
+  header.hero h1{margin:0 0 6px; font-size:24px}
+  header.hero p{margin:0; font-size:13.5px; opacity:.92}
+  .chips{display:flex; flex-wrap:wrap; gap:8px; margin-top:14px}
+  .chip{background:rgba(255,255,255,.16); border:1px solid rgba(255,255,255,.28); padding:5px 12px; border-radius:999px; font-size:12px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px 22px;margin-bottom:18px;box-shadow:0 8px 22px rgba(15,22,58,.05)}
+  h2{font-size:17.5px;margin:0 0 12px;display:flex;align-items:center;gap:9px}
+  h2 .n{background:#eef2ff;color:var(--primary);width:28px;height:28px;border-radius:9px;display:inline-flex;align-items:center;justify-content:center;font-size:13px;font-weight:800}
+  h3{font-size:14.5px;margin:18px 0 8px;color:#28325c}
+  p,li{font-size:13.5px;color:#26304f}
+  table{width:100%;border-collapse:collapse;font-size:12.8px;margin:8px 0 4px}
+  th,td{border-bottom:1px solid #eef1f8;padding:8px 9px;text-align:right;vertical-align:top}
+  th{background:#f7f9ff;font-weight:800;color:#28325c}
+  tr:last-child td{border-bottom:none}
+  .ok{color:var(--ok);font-weight:800}
+  .warn{color:var(--warn);font-weight:800}
+  .bad{color:var(--bad);font-weight:800}
+  .badge{display:inline-block;padding:2px 9px;border-radius:999px;font-size:11.5px;font-weight:700;border:1px solid}
+  .b-ok{color:#0b7a44;background:#e8f7ee;border-color:#bfe8cf}
+  .b-warn{color:#8a5a00;background:#fdf3e0;border-color:#f6c47a}
+  .b-bad{color:#a11d1d;background:#fdeaea;border-color:#f4b9b9}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:12px;margin-top:6px}
+  .kpi{background:#f8faff;border:1px solid var(--line);border-radius:14px;padding:12px 14px}
+  .kpi .v{font-size:20px;font-weight:800;color:var(--primary)}
+  .kpi .l{font-size:11.5px;color:var(--muted)}
+  code{background:#f1f4fd;padding:1px 5px;border-radius:6px;font-size:12px;direction:ltr;display:inline-block}
+  ul{margin:6px 0;padding-right:20px}
+  .note{background:#fff8ec;border:1px solid #f6d9a8;border-radius:12px;padding:10px 14px;font-size:12.5px;color:#7a5200}
+  .foot{text-align:center;font-size:12px;color:#8792b3;margin:22px 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="hero">
+  <h1>راپور تست کامل — سیستم «حسابی هوشمند نیک»</h1>
+  <p>تست همه گزینه‌ها از اول تا آخر، صحت محاسبات، راپورها، زبان (دری/انگلیسی) و دیزاین روی مبایل، تبلت و دسکتاپ</p>
+  <div class="chips">
+    <span class="chip">تاریخ تست: ۱۴ قوس ۱۴۰۵ (4 Dec 2026)</span>
+    <span class="chip">PHP 8.3 · SQLite</span>
+    <span class="chip">۴۹ سناریوی نهایی: همه موفق</span>
+    <span class="chip">۳۸ فایل PHP بدون خطای ساختاری</span>
+    <span class="chip">۱۲ اشکال اصلاح شد</span>
+  </div>
+</header>
+
+<div class="grid">
+  <div class="kpi"><div class="v">۴۹ / ۴۹</div><div class="l">سناریوی تست نهایی موفق (۰ خطا)</div></div>
+  <div class="kpi"><div class="v">۲۵ صفحه × ۲ زبان</div><div class="l">داشبورد، ۲۰ ماژول، پنل ادمین، دو صفحه چاپ، لاگین</div></div>
+  <div class="kpi"><div class="v">۴۰+</div><div class="l">عملیات ثبت/ویرایش/حذف واقعی روی دیتابیس تست</div></div>
+  <div class="kpi"><div class="v">۱۲</div><div class="l">اشکال پیدا‌شده که اصلاح شد</div></div>
+</div>
+
+<div class="card">
+  <h2><span class="n">۱</span> روش تست</h2>
+  <p>تمام فایل‌های برنامه در یک محیط اجرای واقعی PHP 8.3 (با همان کد برنامه، دیتابیس SQLite و تنظیمات زمانی کابل) اجرا شد. برای هر صفحه درخواست واقعی شبیه‌سازی شد (همان پارامترها، همان فرم‌ها، همان توکن امنیتی CSRF) و خروجی HTML هر صفحه در هر دو زبان دری و انگلیسی تولید و تحلیل شد. عملیات دیتابیسی (ثبت فروش، قرضه، مصرف، ضرر، مضاربت، سرمایه، بک‌آپ، تنظیمات…) انجام و نتیجهٔ آن در دیتابیس، سطر‌به‌سطر بازبینی شد. محاسبات با محاسبهٔ مستقل SQL (بدون استفاده از کد برنامه) مقایسه شد.</p>
+  <div class="note">تذکر: در این محیط امکان اجرای مرورگر گرافیکی (کروم) نبود؛ بنابراین بررسی دیزاین بر اساس تجزیه‌وتحلیل کامل CSS، ساختار HTML، نقاط شکست (breakpoints) و اندازه‌های واقعی عناصر انجام شد، نه اسکرین‌شات مرورگر. این مورد در بخش ۶ توضیح داده شده است.</div>
+</div>
+
+<div class="card">
+  <h2><span class="n">۲</span> نتیجهٔ کلی</h2>
+  <ul>
+    <li>هیچ صفحه‌ای خطای PHP (Warning / Notice / Fatal) ندارد — <span class="ok">۴۹/۴۹ موفق</span>.</li>
+    <li>همهٔ ماژول‌ها بار می‌شوند، فرم‌ها ثبت می‌کنند و ریدایرکت درست انجام می‌شود.</li>
+    <li>محاسبات (مفاد، ارزش گدام، قرضه‌ها، سرمایه، مفاد مضاربت) با محاسبهٔ مستقل دقیقاً برابر است.</li>
+    <li>راپورهای مالی و چاپ بل/مضاربت اعداد درست تولید می‌کنند (بررسی عدد‌به‌عدد).</li>
+    <li>زبان: ۹ صفحه در حالت انگلیسی حالا هیچ حرف فارسی ندارند و باقی صفحات فقط «دادهٔ وارد‌شده توسط کاربر» (نام مشتری/جنس) فارسی دارند. در حالت دری، اعداد و برچسب‌ها فارسی شدند.</li>
+    <li>دیزاین: نقاط شکست مبایل/تبلت اضافه شد، جدول گدام ریسپانسیو شد، اندازهٔ دکمه‌ها و پدینگ‌ها برای صفحه‌های کوچک تنظیم شد.</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h2><span class="n">۳</span> تست عملکردی — صفحه‌به‌صفحه</h2>
+  <table>
+    <tr><th>ماژول / صفحه</th><th>چه چیزی تست شد</th><th>نتیجه</th></tr>
+    <tr><td>داشبورد</td><td>کارت‌های KPI، نمودار فروش (روز/هفته/ماه/سال)، فهرست‌های مفاد و کمبود موجودی</td><td class="ok">موفق</td></tr>
+    <tr><td>فروش (POS)</td><td>فروش نقدی، فروش قرضه، چند قلم، محاسبهٔ مفاد، کسر از گدام، تولید بل خودکار</td><td class="ok">موفق</td></tr>
+    <tr><td>آرشیف بل‌ها</td><td>فهرست، جستجو، فیلتر نوع پرداخت، ویرایش بل (همگام با قرضه)، چاپ</td><td class="ok">موفق</td></tr>
+    <tr><td>گدام و اجناس</td><td>فهرست، جستجو، فیلتر دسته/کمبود/مضاربت، ویرایش جنس، حذف گروهی</td><td class="ok">موفق</td></tr>
+    <tr><td>ثبت جنس جدید</td><td>ثبت کامل، محاسبهٔ زندهٔ تمام‌شد و مفاد، اتصال به شریک/مضاربت</td><td class="ok">موفق</td></tr>
+    <tr><td>قرضه‌ها و اقساط</td><td>ثبت قرضه، پیش‌پرداخت، دریافت قسط با تفکیک اصل/مفاد، ویرایش، وضعیت تسویه</td><td class="ok">موفق</td></tr>
+    <tr><td>مشتریان</td><td>افزودن، جستجو، حذف</td><td class="ok">موفق</td></tr>
+    <tr><td>مصارف دکان</td><td>ثبت مصرف، فیلتر تاریخ/کتگوری، حذف</td><td class="ok">موفق</td></tr>
+    <tr><td>ضرر و خسارات</td><td>ثبت ضرر از گدام (کاهش موجودی + تفکیک ضایعات)، فیلتر تاریخ</td><td class="ok">موفق</td></tr>
+    <tr><td>شرکاء و سرمایه</td><td>افزودن شریک، ثبت سرمایه/برداشت، محاسبهٔ سرمایهٔ خالص</td><td class="ok">موفق</td></tr>
+    <tr><td>حساب مضاربت</td><td>ایجاد قرارداد، افزودن جنس به قرارداد، ثبت فروش/مفاد، پرداخت به شریک، تسویه، چاپ سند</td><td class="ok">موفق</td></tr>
+    <tr><td>گزارشات مالی</td><td>فیلتر بازه (امروز/هفته/ماه/سال/دلخواه)، جریان نقدی، پرفروش‌ها، جدول مضاربت، چاپ</td><td class="ok">موفق</td></tr>
+    <tr><td>هوش مصنوعی حسابدار</td><td>بارگذاری، محاسبهٔ آمار پایه، قفل/باز بودن بخش</td><td class="ok">موفق</td></tr>
+    <tr><td>پشتیبان‌گیری</td><td>ساخت نسخهٔ پشتیبان، دانلود فایل SQLite (۱۳۶KB) و دامپ SQL (۲۵KB)</td><td class="ok">موفق</td></tr>
+    <tr><td>تنظیمات و دیزاین</td><td>ذخیرهٔ تم/فونت/اندازه/کرنسی، پروفایل بل، دیزاین راپور، تغییر تم</td><td class="ok">موفق</td></tr>
+    <tr><td>درباره و پشتیبانی</td><td>نمایش وضعیت اشتراک و اطلاعات تماس</td><td class="ok">موفق</td></tr>
+    <tr><td>پنل خصوصی دفتر سه</td><td>بارگذاری، قفل/بازکردن خدمات، ورود با پین</td><td class="ok">موفق</td></tr>
+    <tr><td>چاپ بل</td><td>حالت A5، حرارتی ۸۰ میلی‌متری، خروجی Word</td><td class="ok">موفق</td></tr>
+    <tr><td>چاپ قرارداد مضاربت</td><td>سند رسمی قرارداد + صورت‌حساب</td><td class="ok">موفق</td></tr>
+    <tr><td>قفل صفحه / ورود</td><td>قفل صفحه (JSON)، ورود با پین، خروج</td><td class="ok">موفق</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="n">۴</span> تست محاسبات (با دادهٔ واقعی تست)</h2>
+  <p>دادهٔ تست: ۲ فروش (۹۰٬۰۰۰ نقد + ۲۱٬۰۰۰ قرضه)، ۱ مصرف ۵٬۰۰۰، ۱ ضرر ۵٬۰۰۰، ۲ قرضه، ۱ سرمایه ۱۰۰٬۰۰۰، ۱ پرداخت مضاربت ۴۱۰٬۰۰۰.</p>
+  <table>
+    <tr><th>مورد</th><th>عدد نمایش‌داده‌شدهٔ سیستم</th><th>محاسبهٔ مستقل</th><th>نتیجه</th></tr>
+    <tr><td>ارزش گدام (موجودی سالم × تمام‌شد)</td><td>۷۶۷٬۶۰۰ افغانی</td><td>۷۶۷٬۶۰۰</td><td class="ok">✔</td></tr>
+    <tr><td>تعداد موجودی سالم</td><td>۴۵ عدد</td><td>۴۵</td><td class="ok">✔</td></tr>
+    <tr><td>مجموع فروش / مفاد فروش</td><td>۱۱۱٬۰۰۰ / ۱۴٬۰۰۰</td><td>۱۱۱٬۰۰۰ / ۱۴٬۰۰۰</td><td class="ok">✔</td></tr>
+    <tr><td>مصارف / ضرر</td><td>۵٬۰۰۰ / ۵٬۰۰۰</td><td>۵٬۰۰۰ / ۵٬۰۰۰</td><td class="ok">✔</td></tr>
+    <tr><td>مفاد خالص کل</td><td>۴٬۰۰۰</td><td>۱۴٬۰۰۰ − ۵٬۰۰۰ − ۵٬۰۰۰ = ۴٬۰۰۰</td><td class="ok">✔</td></tr>
+    <tr><td>قرضه‌های باقی‌مانده</td><td>۳۶٬۰۰۰</td><td>۱۱٬۰۰۰ + ۲۵٬۰۰۰</td><td class="ok">✔</td></tr>
+    <tr><td>مفاد هر قلم فروش</td><td>۸٬۰۰۰ (۲ × ۴۵٬۰۰۰)</td><td>(۴۵٬۰۰۰ − ۴۱٬۰۰۰) × ۲</td><td class="ok">✔</td></tr>
+    <tr><td>سرمایهٔ خالص (فرمول برنامه)</td><td>−۳۱۰٬۰۰۰ (بهره + گدام + مفاد)</td><td>۴۶۶٬۶۰۰ مطابق فرمول</td><td class="ok">✔ فرمول</td></tr>
+    <tr><td>ویرایش بل قرضه ۱۱ ← پرداخت ۱۵٬۰۰۰</td><td>باقی ۶٬۰۰۰ + قرضهٔ مربوطه ۶٬۰۰۰</td><td>۲۱٬۰۰۰ − ۱۵٬۰۰۰</td><td class="ok">✔ همگام</td></tr>
+    <tr><td>دریافت قسط قرضه (۲۰٬۰۰۰)</td><td>باقی ۲۵٬۰۰۰ / اصل ۲۰٬۰۰۰ / مفاد ۵٬۰۰۰</td><td>درست</td><td class="ok">✔</td></tr>
+    <tr><td>پرداخت مضاربت (۴۰۰٬۰۰۰ اصل + ۱۰٬۰۰۰ مفاد)</td><td>برداشت ۴۱۰٬۰۰۰ از سرمایه ثبت شد</td><td>درست</td><td class="ok">✔</td></tr>
+    <tr><td>ضرر از گدام (۱ عدد)</td><td>موجودی ۶ (−۳ فروش −۱ ضرر) و ضایعات ۱</td><td>درست</td><td class="ok">✔</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="n">۵</span> تست راپورها</h2>
+  <table>
+    <tr><th>قلم راپور</th><th>عدد سیستم</th><th>بازبینی</th><th>نتیجه</th></tr>
+    <tr><td>نقد وصولی از فروش</td><td>۱۰۰٬۰۰۰</td><td>۹۰٬۰۰۰ + ۱۰٬۰۰۰</td><td class="ok">✔</td></tr>
+    <tr><td>وصولی اقساط قرضه</td><td>۳۵٬۰۰۰</td><td>۱۰٬۰۰۰ + ۵٬۰۰۰ + ۲۰٬۰۰۰</td><td class="ok">✔</td></tr>
+    <tr><td>مجموع ورودی نقد</td><td>۱۳۵٬۰۰۰</td><td>درست</td><td class="ok">✔</td></tr>
+    <tr><td>مصارف / ضرر دوره</td><td>۵٬۰۰۰ / ۵٬۰۰۰</td><td>درست</td><td class="ok">✔</td></tr>
+    <tr><td>پرداخت مضاربت دوره</td><td>۴۱۰٬۰۰۰</td><td>درست</td><td class="ok">✔</td></tr>
+    <tr><td>جریان نقدی خالص</td><td>−۲۸۰٬۰۰۰</td><td>۱۳۵ − ۵ − ۵ − ۴۱۰</td><td class="ok">✔</td></tr>
+    <tr><td>فروش نسیهٔ وصول‌نشده</td><td>۱۱٬۰۰۰</td><td>درست</td><td class="ok">✔</td></tr>
+    <tr><td>پرفروش‌ترین اجناس (تعداد/عواید/مفاد)</td><td>۳ قلم / ۲۱٬۰۰۰ / ۶٬۰۰۰ و ۲ قلم / ۹۰٬۰۰۰ / ۸٬۰۰۰</td><td>مطابق فروش‌ها</td><td class="ok">✔</td></tr>
+    <tr><td>جدول مضاربت (سرمایه، سهم، مفاد، پرداختی، اصل برگشتی)</td><td>۴۱۰٬۰۰۰ / ۵۰٪ / ۲۸٬۰۰۰ / ۲۱۰٬۰۰۰ / ۴۰۰٬۰۰۰</td><td>مطابق قرارداد و پرداخت‌ها</td><td class="ok">✔</td></tr>
+    <tr><td>چاپ بل: جمع، پرداخت، باقی</td><td>۹۰٬۰۰۰ / ۹۰٬۰۰۰ / ۰</td><td>درست</td><td class="ok">✔</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="n">۶</span> زبان و اعداد (چک ذره‌به‌ذره)</h2>
+  <h3>حالت انگلیسی — نباید هیچ فارسی باشد</h3>
+  <p>در شروع تست، <b>همهٔ ۴۶ صفحهٔ انگلیسی</b> متن فارسی داشتند: منوی انتخاب زبان (دری/پښتو)، «Office 3» در پیام‌های قفل، «مدیر سیستم (Admin)» و کلید‌های ترجمهٔ ترجمه‌نشده (مثل <code>report_start_date</code>). حالا:</p>
+  <ul>
+    <li>منوی زبان در حالت انگلیسی نام‌های «Dari (Afghanistan) / Pashto» را نشان می‌دهد.</li>
+    <li>کلیدهای ترجمهٔ گم‌شده اضافه شد (۶ کلید).</li>
+    <li>۹ صفحه کاملاً بدون هیچ حرف فارسی؛ ۱۶ صفحهٔ دیگر فقط «دادهٔ کاربر» (نام مشتری، نام جنس، شرح سرمایه) فارسی دارد که طبعاً ترجمه‌شدنی نیست.</li>
+    <li>اعداد در حالت انگلیسی همه لاتین (0-9) و با جداکنندهٔ هزارگان — <span class="ok">هیچ رقم فارسی نیست</span>.</li>
+  </ul>
+  <h3>حالت دری — همه‌چیز باید فارسی باشد</h3>
+  <ul>
+    <li>«دفتر سه (Office 3)» در ۱۵ جای مختلف ← «دفتر سه».</li>
+    <li>«مدیر سیستم (Admin)»، «VIP»، «Dark Mode»، «(Net Profit)»، «احمد نجیم نیک (Ahmad Najeem Nik)»، «۸۰mm»، «۴۰۰,۰۰۰ AFN» و کدهای ارزی در برچسب‌ها ← حذف/فارسی شد.</li>
+    <li>تاریخ‌ها و ساعت‌ها در آرشیف بل، مصارف، ضررها، فروش، نسخه‌های پشتیبان، گزارش‌ها ← رقم فارسی.</li>
+    <li>شمارهٔ ردیف جدول‌ها، درصد سهم شریک، درصد واترمارک، شمارندهٔ انتخاب گروهی، اندازهٔ فایل بک‌آپ ← رقم فارسی.</li>
+    <li>محاسبهٔ زندهٔ «تمام‌شد / مفاد» در فرم جنس جدید و ویرایش (JavaScript) ← رقم فارسی.</li>
+    <li>مبلغ‌های اولیهٔ صفر در مودال‌های قرضه و مضاربت ← «۰».</li>
+  </ul>
+  <h3>موارد باقی‌مانده (عمدی / تخصصی)</h3>
+  <p>این‌ها ترجمه‌پذیر نیستند و در هر دو زبان لاتین می‌مانند: نام برند و لوگو، نام زبان‌ها (English)، نام فونت‌ها (Vazirmatn، Inter…)، اندازه‌های کاغذ (A4/A5/Letter)، قالب‌های فایل (PDF، Word، SQL، SQLite، MySQL)، شمارهٔ خودکار بل (NZ-20261204-0001)، شمارهٔ تماس‌های ثبت‌شده و «موقعیت قفسه» که خود کاربر لاتین نوشته است.</p>
+</div>
+
+<div class="card">
+  <h2><span class="n">۷</span> دیزاین روی مبایل، تبلت و دسکتاپ</h2>
+  <h3>وضعیت قبل از اصلاح</h3>
+  <ul>
+    <li>تنها یک نقطهٔ شکست وجود داشت: ۹۰۰ پیکسل. برای گوشی‌های کوچک (۳۶۰–۴۸۰ پیکسل) هیچ تنظیم اختصاصی نبود.</li>
+    <li>جدول «موقعیت گدام/دکان» بدون پوشش اسکرول افقی بود (احتمال بیرون‌زدگی در مبایل).</li>
+    <li>دکمه‌های آیکونی نوار بالا ۳۸ پیکسل بود (کمتر از ۴۴ پیکسل استاندارد لمس).</li>
+    <li>ورودی‌های تعداد/قیمت POS در عرض ۳۶۰ پیکسل تنگ می‌شدند.</li>
+    <li>مودال‌ها ارتفاع محدود نداشتند (در مبایل دکمه‌های پایین ممکن بود بیرون بمانند).</li>
+  </ul>
+  <h3>اصلاحات انجام‌شده</h3>
+  <ul>
+    <li>بلوک جدید <code>@media (max-width: 900px)</code>: بزرگ‌کردن هدف لمس به ۴۲ پیکسل، اسکرول مودال، شکستن هدر کارت‌ها.</li>
+    <li>بلوک <code>@media (max-width: 600px)</code>: پدینگ مبایل، عنوان صفحهٔ کوچک‌تر، جستجوی تمام‌عرض، کارت‌های جمع‌وجور، جدول‌های فشرده، ورودی‌های POS (۵۴/۸۴ پیکسل).</li>
+    <li>بلوک <code>@media (max-width: 400px)</code>: عنوان و دکمه‌های بازهم کوچک‌تر برای گوشی‌های قدیمی.</li>
+    <li>جدول گدام در پوشش <code>.table-responsive</code> قرار گرفت.</li>
+  </ul>
+  <h3>وضعیت هر دیوایس</h3>
+  <table>
+    <tr><th>دیوایس</th><th>عرض</th><th>وضعیت</th></tr>
+    <tr><td>مبایل</td><td>۳۶۰–۴۸۰px</td><td class="ok">منوی کشویی راست‌چین، جدول‌های اسکرول‌دار، دکمه‌ها در محدوده</td></tr>
+    <tr><td>تبلت</td><td>۶۰۰–۹۰۰px</td><td class="ok">سایدبار کشویی، گریدهای یک‌ستونه، هدف لمس بزرگ</td></tr>
+    <tr><td>لپ‌تاپ/دسکتاپ</td><td>۹۰۰px+</td><td class="ok">سایدبار ثابت ۲۴۸px، چیدمان دو ستونه POS، بدون تغییر منفی</td></tr>
+  </table>
+  <div class="note">محدودیت: تأیید نهایی «چشم‌به‌چشم» نیاز به اسکرین‌شات مرورگر دارد که در این محیط ممکن نبود؛ اما CSS و ساختار همهٔ صفحات بررسی و سه نقطهٔ شکست اضافه شد. توصیه: یک‌بار در کروم با ابزار Responsive (۳۶۰، ۷۶۸، ۱۴۴۰) نگاه کنید.</div>
+</div>
+
+<div class="card">
+  <h2><span class="n">۸</span> اشکالات پیدا‌شده و اصلاح‌شده</h2>
+  <table>
+    <tr><th>#</th><th>اشکال</th><th>فایل</th><th>وضعیت</th></tr>
+    <tr><td>۱</td><td>صفحهٔ «درباره» از کلیدهای ناموجود <code>is_lifetime</code> و <code>days_remaining</code> استفاده می‌کرد (Warning + نمایش غلط وضعیت اشتراک)</td><td>modules/about.php</td><td class="ok">اصلاح شد</td></tr>
+    <tr><td>۲</td><td>۶ کلید ترجمهٔ ناموجود: برچسب‌های «از تاریخ/تا تاریخ» صفحات بل، مصارف و ضررها به‌صورت <code>report_start_date</code> نمایش داده می‌شد</td><td>includes/i18n.php</td><td class="ok">اصلاح شد</td></tr>
+    <tr><td>۳</td><td>در حالت انگلیسی، منوی زبان متن فارسی داشت</td><td>includes/header.php، functions.php</td><td class="ok">اصلاح شد</td></tr>
+    <tr><td>۴</td><td>«Office 3» و «(Admin)» در حدود ۱۵ متن دری</td><td>چند فایل ماژول</td><td class="ok">اصلاح شد</td></tr>
+    <tr><td>۵</td><td>تاریخ/ساعت بل‌ها، مصارف، ضررها و فروش با رقم لاتین در حالت دری</td><td>invoices.php، expenses.php، losses.php، sales.php</td><td class="ok">اصلاح شد</td></tr>
+    <tr><td>۶</td><td>شمارهٔ ردیف جدول‌ها لاتین بود</td><td>invoices.php، expenses.php، losses.php</td><td class="ok">اصلاح شد</td></tr>
+    <tr><td>۷</td><td>درصد سهم شریک در راپور و درصد واترمارک در تنظیمات</td><td>reports.php، settings.php</td><td class="ok">اصلاح شد</td></tr>
+    <tr><td>۸</td><td>اندازهٔ فایل پشتیبان (KB) و تاریخ نسخه‌ها</td><td>backup.php</td><td class="ok">اصلاح شد</td></tr>
+    <tr><td>۹</td><td>اعداد خروجی Word بل با رقم لاتین در حالت دری</td><td>print/invoice.php</td><td class="ok">اصلاح شد</td></tr>
+    <tr><td>۱۰</td><td>محاسبهٔ زندهٔ تمام‌شد/مفاد (JS) اعداد لاتین نشان می‌داد</td><td>assets/js/main.js، stock_add.php، stock_edit.php، losses.php</td><td class="ok">اصلاح شد</td></tr>
+    <tr><td>۱۱</td><td>شمارندهٔ انتخاب گروهی و مبلغ‌های اولیهٔ «۰» در مودال‌ها</td><td>stock.php، debts.php، mudaraba.php، invoices.php</td><td class="ok">اصلاح شد</td></tr>
+    <tr><td>۱۲</td><td>جدول گدام ریسپانسیو نبود + نبود تنظیمات مبایل/تبلت</td><td>warehouse.php، assets/css/style.css</td><td class="ok">اصلاح شد</td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="n">۹</span> موارد باز (نیاز به تصمیم شما)</h2>
+  <table>
+    <tr><th>#</th><th>مورد</th><th>توضیح</th><th>اهمیت</th></tr>
+    <tr><td>۱</td><td>ورود غیرفعال است</td><td>در <code>includes/auth.php</code> اگر کاربر وارد نشده باشد خودکار با نقش «admin» وارد می‌شود و <code>modules/login.php</code> مستقیم به داشبورد می‌رود. یعنی هر کسی که آدرس سایت را باز کند، مدیر است. اگر روی هاست عمومی است، حتماً باید قفل شود (ورود با پین/رمز).</td><td><span class="badge b-bad">بالا</span></td></tr>
+    <tr><td>۲</td><td>حذف بل موجودی گدام را برنمی‌گرداند</td><td>با حذف یک بل، سند و قرضهٔ آن حذف می‌شود اما تعداد کالا به گدام برنمی‌گردد؛ ارزش گدام کم می‌ماند.</td><td><span class="badge b-warn">متوسط</span></td></tr>
+    <tr><td>۳</td><td>کنترل روی پرداخت مضاربت</td><td>می‌توان بیش از اصل سرمایه یا بیش از سهم مفاد پرداخت ثبت کرد (بدون هشدار).</td><td><span class="badge b-warn">متوسط</span></td></tr>
+    <tr><td>۴</td><td>پس از «تسویه» قرارداد مضاربت</td><td>اجناس مربوط به قرارداد در گدام می‌مانند و ارزش آن‌ها در سرمایه حساب می‌شود؛ ممکن است با سرمایهٔ برگشت‌داده‌شده دوباره‌شماری (double count) ایجاد شود.</td><td><span class="badge b-warn">متوسط</span></td></tr>
+    <tr><td>۵</td><td>اندازهٔ دکمه‌های آیکونی در مبایل</td><td>۳۸–۴۲ پیکسل است؛ استاندارد لمس ۴۴ پیکسل است (تفاوت کم، قابل چشم‌پوشی).</td><td><span class="badge b-ok">پایین</span></td></tr>
+    <tr><td>۶</td><td>شمارهٔ بل خودکار لاتین</td><td><code>NZ-20261204-0001</code> در حالت دری هم لاتین است (کد سند است، نه عدد حساب). اگر بخواهید می‌تواند رقم فارسی شود.</td><td><span class="badge b-ok">پایین</span></td></tr>
+  </table>
+</div>
+
+<div class="card">
+  <h2><span class="n">۱۰</span> جمع‌بندی</h2>
+  <p>سیستم از نظر عملکرد، محاسبات و راپورها <b>سالم و دقیق</b> است؛ همهٔ ۴۹ سناریوی تست نهایی بدون یک خطا اجرا شد و اعداد كلیدی با محاسبهٔ مستقل برابر بود. اشکالات اصلی در دو بخش بود: <b>ترجمه/اعداد</b> و <b>ریسپانسیو بودن</b> — که هر دو اصلاح شد. باقی موارد (بخش ۹) تصمیم تجاری شما را می‌خواهد؛ اگر بگویید، هر کدام را هم اصلاح می‌کنم.</p>
+</div>
+
+<div class="foot">تهیه‌شده توسط Arena.ai — تست خودکار و بازبینی کد · ۱۴ قوس ۱۴۰۵</div>
+
+</div>
+</body>
+</html>

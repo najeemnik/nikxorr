@@ -304,7 +304,7 @@ $repFooterNote  = display_seeded_text(get_setting('report_footer_note', ''));
                 </div>
                 <div class="locked-overlay-card" style="padding: 16px;">
                     <h4 style="font-size: 13.5px; margin-bottom: 6px;"><i class="fa-solid fa-lock"></i> <?= __('feature_locked_title') ?></h4>
-                    <p style="font-size: 12px; margin-bottom: 10px;"><?= _t('Managed exclusively via Office 3 Administrator Panel.', 'این قابلیت از طریق پنل مدیریت دفتر سه (Office 3) کنترل می‌شود.', 'دا برخه د دریم دفتر (Office 3) له پینل څخه کنټرولېږي.') ?></p>
+                    <p style="font-size: 12px; margin-bottom: 10px;"><?= _t('Managed exclusively via Office 3 Administrator Panel.', 'این قابلیت از طریق پنل مدیریت دفتر سه کنترل می‌شود.', 'دا برخه د دریم دفتر (Office 3) له پینل څخه کنټرولېږي.') ?></p>
                     <button type="button" onclick="showLockModal('cash_debt_period_report', 'Liquidity & Outstanding Debts', 'وضعیت نقدینگی و قرضه ها')" class="btn btn-primary btn-sm">
                         <i class="fa-solid fa-shield-halved"></i> <?= _t('Access Info', 'اطلاعات دسترسی', 'لاسرسي معلومات') ?>
                     </button>
@@ -375,7 +375,7 @@ $repFooterNote  = display_seeded_text(get_setting('report_footer_note', ''));
                 </div>
                 <div class="locked-overlay-card" style="padding: 16px;">
                     <h4 style="font-size: 13.5px; margin-bottom: 6px;"><i class="fa-solid fa-lock"></i> <?= __('feature_locked_title') ?></h4>
-                    <p style="font-size: 12px; margin-bottom: 10px;"><?= _t('Managed exclusively via Office 3 Administrator Panel.', 'این قابلیت از طریق پنل مدیریت دفتر سه (Office 3) کنترل می‌شود.', 'دا برخه د دریم دفتر (Office 3) له پینل څخه کنټرولېږي.') ?></p>
+                    <p style="font-size: 12px; margin-bottom: 10px;"><?= _t('Managed exclusively via Office 3 Administrator Panel.', 'این قابلیت از طریق پنل مدیریت دفتر سه کنترل می‌شود.', 'دا برخه د دریم دفتر (Office 3) له پینل څخه کنټرولېږي.') ?></p>
                     <button type="button" onclick="showLockModal('top_selling_report', 'Top Selling Products Analytics', 'پرفروش‌ترین اجناس')" class="btn btn-primary btn-sm">
                         <i class="fa-solid fa-shield-halved"></i> <?= _t('Access Info', 'اطلاعات دسترسی', 'لاسرسي معلومات') ?>
                     </button>
@@ -491,7 +491,7 @@ $repFooterNote  = display_seeded_text(get_setting('report_footer_note', ''));
                         <td><strong><?= sanitize(display_seeded_text($mc['partner_name'])) ?></strong></td>
                         <td><?= sanitize(display_seeded_text($mc['project_title'])) ?></td>
                         <td><strong><?= format_money($mc['capital_amount'], false) ?></strong></td>
-                        <td><?= (float)$mc['partner_profit_rate'] ?>%</td>
+                        <td><?= to_persian_num((float)$mc['partner_profit_rate']) ?>%</td>
                         <td><?= format_money($mc['total_sales_amount'], false) ?></td>
                         <td style="color: #0284c7; font-weight: 700;"><?= format_money($mc['total_profit_amount'], false) ?></td>
                         <td style="color: #7e22ce; font-weight: 700;"><?= format_money($pShare, false) ?></td>

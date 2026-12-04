@@ -11,7 +11,7 @@ require_once __DIR__ . '/../includes/auth.php';
 auth_require();
 $currentUser = auth_user();
 
-$pageTitle = _t('Customers & Accounts', 'مدیریت مشتریان و حسابات VIP', 'د پېرودونکو او حسابونو مدیریت');
+$pageTitle = _t('Customers & Accounts', 'مدیریت مشتریان و حسابات ویژه', 'د پېرودونکو او حسابونو مدیریت');
 $isLocked = is_feature_locked('customers_module');
 
 // Handle Add Customer
@@ -163,7 +163,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div style="display: flex; align-items: center; gap: 8px;">
                 <i class="fa-solid fa-lock" style="color: #d97706; font-size: 16px;"></i>
                 <span style="font-size: 12.5px; font-weight: 700; color: #92400e;">
-                    <?= _t('Customers module is currently locked. Access is managed exclusively by the administrator in Office 3.', 'ماژول مشتریان در حال حاضر قفل است. کنترول دسترسی فقط از طریق دفتر سه (Office 3) انجام می‌شود.', 'د پېرودونکو برخه اوس قفل ده. لاسرسی یوازې د دفتر سه (Office 3) له لارې کنترولیږي.') ?>
+                    <?= _t('Customers module is currently locked. Access is managed exclusively by the administrator in Office 3.', 'ماژول مشتریان در حال حاضر قفل است. کنترول دسترسی فقط از طریق دفتر سه انجام می‌شود.', 'د پېرودونکو برخه اوس قفل ده. لاسرسی یوازې د دفتر سه له لارې کنترولیږي.') ?>
                 </span>
             </div>
             <button type="button" onclick="showLockModal('customers_module', 'Customers Module', 'بخش مشتریان');" class="btn btn-sm btn-secondary" style="font-size: 11.5px; color: #b45309; border-color: #fcd34d;">

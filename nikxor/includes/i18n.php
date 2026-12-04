@@ -105,15 +105,15 @@ function get_currency_label() {
             'afn'     => ['en' => 'AFN', 'da' => 'افغانی', 'ps' => 'افغانۍ'],
             'افغانی'  => ['en' => 'AFN', 'da' => 'افغانی', 'ps' => 'افغانۍ'],
             'افغانۍ'  => ['en' => 'AFN', 'da' => 'افغانی', 'ps' => 'افغانۍ'],
-            'usd'     => ['en' => 'USD ($)', 'da' => 'دالر ($)', 'ps' => 'ډالر ($)'],
+            'usd'     => ['en' => 'USD ($)', 'da' => 'دالر', 'ps' => 'ډالر ($)'],
             '$'       => ['en' => '$', 'da' => '$', 'ps' => '$'],
-            'دالر'    => ['en' => 'USD ($)', 'da' => 'دالر ($)', 'ps' => 'ډالر ($)'],
-            'pkr'     => ['en' => 'PKR', 'da' => 'کلدار (PKR)', 'ps' => 'کلدارې (PKR)'],
+            'دالر'    => ['en' => 'USD ($)', 'da' => 'دالر', 'ps' => 'ډالر ($)'],
+            'pkr'     => ['en' => 'PKR', 'da' => 'کلدار', 'ps' => 'کلدارې (PKR)'],
             'کلدار'   => ['en' => 'PKR', 'da' => 'کلدار', 'ps' => 'کلدارې'],
             'eur'     => ['en' => 'EUR (€)', 'da' => 'یورو (€)', 'ps' => 'یورو (€)'],
             '€'       => ['en' => '€', 'da' => '€', 'ps' => '€'],
             'یورو'    => ['en' => 'EUR (€)', 'da' => 'یورو (€)', 'ps' => 'یورو (€)'],
-            'aed'     => ['en' => 'AED', 'da' => 'درهم امارات (AED)', 'ps' => 'اماراتي درهم (AED)'],
+            'aed'     => ['en' => 'AED', 'da' => 'درهم امارات', 'ps' => 'اماراتي درهم (AED)'],
             'درهم'    => ['en' => 'AED', 'da' => 'درهم', 'ps' => 'درهم'],
             'irr'     => ['en' => 'IRR', 'da' => 'تومان / ریال', 'ps' => 'تومان / ریال'],
             'تومان'   => ['en' => 'Toman', 'da' => 'تومان', 'ps' => 'تومان'],
@@ -237,7 +237,7 @@ function get_translation_dictionary() {
         ],
         'nav_super_admin' => [
             'en' => 'Office 3 (Admin)',
-            'da' => 'دفتر سه (Office 3)',
+            'da' => 'دفتر سه',
             'ps' => 'دریم دفتر (Office 3)'
         ],
 
@@ -1261,7 +1261,7 @@ function get_translation_dictionary() {
         ],
         'period_net_profit' => [
             'en' => 'Final Net Profit',
-            'da' => 'مفاد خالص نهایی (Net Profit)',
+            'da' => 'مفاد خالص نهایی',
             'ps' => 'وروستۍ خالصه ګټه'
         ],
         'period_net_loss' => [
@@ -1833,7 +1833,7 @@ function get_translation_dictionary() {
         ],
         'customers_title' => [
             'en' => 'Customer Directory & VIP Ledgers',
-            'da' => 'مدیریت مشتریان و حسابات VIP',
+            'da' => 'مدیریت مشتریان و حسابات ویژه',
             'ps' => 'د پېرودونکو او VIP حسابونو مدیریت'
         ],
         'btn_add_customer' => [
@@ -2102,7 +2102,7 @@ function get_translation_dictionary() {
         ],
         'feature_locks_desc' => [
             'en' => 'All services are unlocked by default. Office 3 administrator can lock or unlock any service anytime.',
-            'da' => 'تمام خدمات به صورت پیش‌فرض باز هستند. مدیر دفتر سه (Office 3) هر زمان می‌تواند هر گزینه را قفل یا باز نماید.',
+            'da' => 'تمام خدمات به صورت پیش‌فرض باز هستند. مدیر دفتر سه هر زمان می‌تواند هر گزینه را قفل یا باز نماید.',
             'ps' => 'ټول خدمتونه په ډیفالټ ډول خلاص دي. د دریم دفتر مدیر هر وخت کولی شي هره برخه قفل یا خلاصه کړي.'
         ],
         'unlock_all_btn' => [
@@ -2214,6 +2214,36 @@ function get_translation_dictionary() {
             'en' => 'Invoice Items',
             'da' => 'اقلام بل',
             'ps' => 'د بل توکي'
+        ],
+        'report_start_date' => [
+            'en' => 'Start Date:',
+            'da' => 'از تاریخ:',
+            'ps' => 'له نېټې:'
+        ],
+        'report_end_date' => [
+            'en' => 'End Date:',
+            'da' => 'تا تاریخ:',
+            'ps' => 'تر نېټې:'
+        ],
+        'print_btn' => [
+            'en' => 'Print',
+            'da' => 'چاپ',
+            'ps' => 'چاپول'
+        ],
+        'close' => [
+            'en' => 'Close',
+            'da' => 'بستن',
+            'ps' => 'بندول'
+        ],
+        'invoice_number_col' => [
+            'en' => 'Invoice No.',
+            'da' => 'شماره بل',
+            'ps' => 'د بل شمېره'
+        ],
+        'invoice_date_col' => [
+            'en' => 'Invoice Date',
+            'da' => 'تاریخ بل',
+            'ps' => 'د بل نېټه'
         ]
     ];
 
@@ -2307,7 +2337,7 @@ function display_user_fullname($name) {
     if (empty($name) || strpos($name, "مدیر دکان") !== false || strpos($name, "مدیر سیستم") !== false || strpos($name, "Shop Manager") !== false || strpos($name, "Business Manager") !== false) {
         if ($lang === "en") return "Store Manager (Admin)";
         if ($lang === "ps") return "د پلورنځي مدیر (اډمین)";
-        return "مدیر سیستم (Admin)";
+        return "مدیر سیستم";
     }
     if (strpos($name, "سوپر ادمین") !== false || strpos($name, "مدیر کل") !== false || strpos($name, "Super Admin") !== false || strpos($name, "Office 3") !== false) {
         if ($lang === "en") return "Ahmad Najeem Nik (Office 3 Admin)";

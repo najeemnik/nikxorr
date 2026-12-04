@@ -12,7 +12,7 @@
         </div>
 
         <h3 id="lockModalTitleFa" class="feature-modal-title"><?= __('feature_locked_title') ?></h3>
-        <p id="lockModalSubtitle" class="feature-modal-subtitle"><?= _t('This service is controlled by the administrator in Office 3.', 'کنترول و قفل‌گذاری این بخش فقط از طریق دفتر سه (Office 3) انجام می‌شود.', 'د دې برخې کنترول یوازې د دفتر سه (Office 3) له لارې کیږي.') ?></p>
+        <p id="lockModalSubtitle" class="feature-modal-subtitle"><?= _t('This service is controlled by the administrator in Office 3.', 'کنترول و قفل‌گذاری این بخش فقط از طریق دفتر سه انجام می‌شود.', 'د دې برخې کنترول یوازې د دفتر سه له لارې کیږي.') ?></p>
 
         <div class="feature-modal-en-box">
             <h5 id="lockModalTitleEn"><?= __('feature_locked_title') ?></h5>

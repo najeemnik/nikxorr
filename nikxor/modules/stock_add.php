@@ -303,8 +303,8 @@ function updateLivePricing() {
     var totalCap = unitCost * qty;
     var totalProf = unitProfit * qty;
 
-    document.getElementById('liveUnitCost').textContent = unitCost.toLocaleString() + ' ' + appCurrency;
-    document.getElementById('liveTotalCapital').textContent = totalCap.toLocaleString() + ' ' + appCurrency;
+    document.getElementById('liveUnitCost').textContent = appNum(unitCost,0) + ' ' + appCurrency;
+    document.getElementById('liveTotalCapital').textContent = appNum(totalCap,0) + ' ' + appCurrency;
 
     var pElem = document.getElementById('liveUnitProfit');
     var tpElem = document.getElementById('liveTotalProfit');
@@ -320,19 +320,19 @@ function updateLivePricing() {
         badge.style.color = '#475569';
     } else if (unitProfit >= 0) {
         var pct = unitCost > 0 ? ((unitProfit / unitCost) * 100).toFixed(1) : 0;
-        pElem.textContent = '+' + unitProfit.toLocaleString() + ' ' + appCurrency;
+        pElem.textContent = '+' + appNum(unitProfit,0) + ' ' + appCurrency;
         pElem.style.color = '#15803d';
-        tpElem.textContent = '+' + totalProf.toLocaleString() + ' ' + appCurrency;
+        tpElem.textContent = '+' + appNum(totalProf,0) + ' ' + appCurrency;
         tpElem.style.color = '#15803d';
-        badge.textContent = MSG_PROFIT_PREFIX + pct + '% (+' + unitProfit.toLocaleString() + ' ' + appCurrency + ')';
+        badge.textContent = MSG_PROFIT_PREFIX + appNum(pct,1) + '% (+' + appNum(unitProfit,0) + ' ' + appCurrency + ')';
         badge.style.background = '#dcfce7';
         badge.style.color = '#166534';
     } else {
-        pElem.textContent = unitProfit.toLocaleString() + ' ' + appCurrency;
+        pElem.textContent = appNum(unitProfit,0) + ' ' + appCurrency;
         pElem.style.color = '#dc2626';
-        tpElem.textContent = totalProf.toLocaleString() + ' ' + appCurrency;
+        tpElem.textContent = appNum(totalProf,0) + ' ' + appCurrency;
         tpElem.style.color = '#dc2626';
-        badge.textContent = MSG_LOSS_PREFIX + Math.abs(unitProfit).toLocaleString() + ' ' + appCurrency + ')';
+        badge.textContent = MSG_LOSS_PREFIX + appNum(Math.abs(unitProfit),0) + ' ' + appCurrency + ')';
         badge.style.background = '#fee2e2';
         badge.style.color = '#991b1b';
     }

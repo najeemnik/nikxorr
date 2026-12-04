@@ -31,7 +31,7 @@ $nikLogoUrl = '/public/assets/aistudio/NiK_Logo_with_Ahmad_Najeem_Nik_8d2003fd.p
                         </span>
                     </div>
                     <h2 style="font-size: 23px; font-weight: 800; margin: 0 0 6px 0; color: #0f172a; letter-spacing: -0.4px;">
-                        <?= _t('Ahmad Najeem Nik', 'احمد نجیم نیک (Ahmad Najeem Nik)', 'احمد نجیم نیک (Ahmad Najeem Nik)') ?>
+                        <?= _t('Ahmad Najeem Nik', 'احمد نجیم نیک', 'احمد نجیم نیک') ?>
                     </h2>
                     <p style="font-size: 13.5px; color: #475569; margin: 0; line-height: 1.65; max-width: 460px;">
                         <?= _t('Developer of Commercial Software, Smart Store Accounting & Business Automation Solutions', 'توسعه‌دهنده نرم‌افزارهای تجاری، سامانه‌های مالی یکپارچه و هوشمندسازی اداره فروشگاه', 'د سوداګریزو سافټویرونو، مالي سیسټمونو او د پلورنځیو د ځیرک مدیریت پراختیا ورکوونکی') ?>
@@ -70,7 +70,7 @@ $nikLogoUrl = '/public/assets/aistudio/NiK_Logo_with_Ahmad_Najeem_Nik_8d2003fd.p
         <p style="font-size: 14.5px; line-height: 1.8; color: #334155; margin-bottom: 20px;">
             <?= _t(
                 'NiK Smart Count - Store Management is a universal store accounting, warehouse inventory, POS billing, partnership, and Mudaraba management platform built for retail stores, wholesalers, distributors, and trading businesses. It precisely separates working capital from net profit while keeping customer receivables, supplier payables, and multi-currency invoicing transparent.',
-                'نرم‌افزار حسابی هوشمند نیک - اداره فروشگاه (NiK Smart Count - Store Management) یک سامانه جامع و تخصصی برای مدیریت همه‌جانبه فروشگاه‌ها، عمده‌فروشی‌ها، شرکت‌های بازرگانی و کسب‌وکارهای تجاری است. این نرم‌افزار با تفکیک دقیق سرمایه در گردش از مفاد خالص، تمام حسابات مشتریان، بدهی‌ها، شرکاء و قراردادهای مضاربت را شفاف و منظم نگهداری می‌کند.',
+                'نرم‌افزار حسابی هوشمند نیک - اداره فروشگاه یک سامانه جامع و تخصصی برای مدیریت همه‌جانبه فروشگاه‌ها، عمده‌فروشی‌ها، شرکت‌های بازرگانی و کسب‌وکارهای تجاری است. این نرم‌افزار با تفکیک دقیق سرمایه در گردش از مفاد خالص، تمام حسابات مشتریان، بدهی‌ها، شرکاء و قراردادهای مضاربت را شفاف و منظم نگهداری می‌کند.',
                 'د نیک ځیرک حساب - د پلورنځي مدیریت (NiK Smart Count - Store Management) د پرچون پلورنځیو، عمده پلورونکو او هر ډول سوداګریزو کاروبارونو لپاره یو هراړخیز مالي او د ګودام مدیریت سیسټم دی، چې پانګه او خالصه ګټه جلا کوي او ټول حسابونه شفاف ساتي.'
             ) ?>
         </p>
@@ -133,13 +133,14 @@ $nikLogoUrl = '/public/assets/aistudio/NiK_Logo_with_Ahmad_Najeem_Nik_8d2003fd.p
                     </div>
                     <div style="font-size: 12.5px; color: #64748b; margin-top: 2px;">
                         <?= _t('Plan:', 'نوع اشتراک:', 'پلان:') ?>
-                        <strong><?= sanitize(strtoupper($subInfo['plan'])) ?></strong>
-                        <?php if ($subInfo['is_lifetime']): ?>
+                        <?php $__planMap = ['annual' => _t('Annual (1 Year)', 'سالانه (یک‌ساله)', 'کلنی (یو کال)'), 'monthly' => _t('Monthly', 'ماهانه', 'میاشتنی'), 'lifetime' => _t('Lifetime', 'دائمی', 'دایمي'), 'trial' => _t('Trial', 'آزمایشی', 'ازمایښتي')]; ?>
+                        <strong><?= sanitize($__planMap[strtolower((string)$subInfo['plan'])] ?? _t(strtoupper($subInfo['plan']), strtoupper($subInfo['plan']), strtoupper($subInfo['plan']))) ?></strong>
+                        <?php if (!empty($subInfo['is_unlimited'])): ?>
                             — <span style="color: #15803d; font-weight: 700;"><?= _t('Lifetime Valid', 'اعتبار دائمی (نامحدود)', 'دایمي اعتبار') ?></span>
                         <?php elseif (!empty($subInfo['expires_at'])): ?>
                             — <?= _t('Valid until:', 'تاریخ انقضا:', 'تر نېټې پورې:') ?>
-                            <strong dir="ltr"><?= sanitize(substr($subInfo['expires_at'], 0, 16)) ?></strong>
-                            (<?= sprintf(_t('%d days left', '%d روز باقی‌مانده', '%d ورځې پاتې'), max(0, (int)$subInfo['days_remaining'])) ?>)
+                            <strong dir="ltr"><?= sanitize(to_persian_num(substr($subInfo['expires_at'], 0, 16))) ?></strong>
+                            (<?= sprintf(_t('%d days left', '%d روز باقی‌مانده', '%d ورځې پاتې'), max(0, (int)($subInfo['days_left'] ?? 0))) ?>)
                         <?php endif; ?>
                     </div>
                 </div>

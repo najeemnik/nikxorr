@@ -19,6 +19,20 @@ const digitMap = {
     '٫': '.', '٬': ''
 };
 
+/**
+ * Localizes a number for display: Persian digits in RTL (Dari/Pashto) mode,
+ * Latin digits in English mode. Mirrors PHP to_persian_num().
+ */
+const __FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+function appNum(value, fractionDigits) {
+    let n = Number(value || 0);
+    let s = (typeof fractionDigits === 'number') ? n.toFixed(fractionDigits) : n.toLocaleString('en-US');
+    if (document.documentElement.getAttribute('dir') === 'rtl') {
+        s = s.replace(/[0-9]/g, d => __FA_DIGITS[+d]);
+    }
+    return s;
+}
+
 function normalizeDigits(str) {
     if (str === null || str === undefined) return '';
     let result = str.toString();
@@ -158,7 +172,7 @@ function initSalesCalculator() {
         }
 
         if (specsDisplay) specsDisplay.textContent = specs;
-        if (purchaseDisplay) purchaseDisplay.textContent = purchasePrice.toLocaleString() + ' ' + i18n.currency;
+        if (purchaseDisplay) purchaseDisplay.textContent = appNum(purchasePrice,0) + ' ' + i18n.currency;
 
         if (priceInput && (!priceInput.value || parseFloat(priceInput.value) === 0)) {
             const suggestedSale = purchasePrice + expensePerItem;
@@ -176,9 +190,9 @@ function initSalesCalculator() {
         const unitCost    = purchasePrice + expensePerItem;
         const totalProfit = (enteredPrice - unitCost) * enteredQty;
 
-        if (totalDisplay) totalDisplay.textContent = totalAmount.toLocaleString() + ' ' + i18n.currency;
+        if (totalDisplay) totalDisplay.textContent = appNum(totalAmount,0) + ' ' + i18n.currency;
         if (profitDisplay) {
-            profitDisplay.textContent = totalProfit.toLocaleString() + ' ' + i18n.currency;
+            profitDisplay.textContent = appNum(totalProfit,0) + ' ' + i18n.currency;
             profitDisplay.style.color = (totalProfit < 0) ? '#ef4444' : '#15803d';
         }
     }

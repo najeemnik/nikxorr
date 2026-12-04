@@ -96,7 +96,7 @@ $isLocked = is_feature_locked('capital_turnover');
     </div>
     <div class="locked-overlay-card">
         <h3><i class="fa-solid fa-lock"></i> <?= _t('This Feature is Locked', 'این گزینه قفل می‌باشد', 'دا برخه قفل ده') ?></h3>
-        <p style="font-size: 14px; margin-bottom: 14px;"><?= _t('Service access is controlled exclusively by the administrator in Office 3.', 'کنترول و بازگشایی این بخش فقط از طریق دفتر سه (Office 3) توسط مدیر سیستم انجام می‌شود.', 'د دې برخې کنترول یوازې د سیسټم مدیر لخوا د دفتر سه (Office 3) له لارې کیږي.') ?></p>
+        <p style="font-size: 14px; margin-bottom: 14px;"><?= _t('Service access is controlled exclusively by the administrator in Office 3.', 'کنترول و بازگشایی این بخش فقط از طریق دفتر سه توسط مدیر سیستم انجام می‌شود.', 'د دې برخې کنترول یوازې د سیسټم مدیر لخوا د دفتر سه له لارې کیږي.') ?></p>
         <button type="button" onclick="showLockModal('capital_turnover', 'Capital Turnover', 'گردش سرمایه');" class="btn btn-primary">
             <i class="fa-solid fa-shield-halved"></i> <?= _t('Protected by Office 3', 'مدیریت در دفتر سه', 'دفتر سه کنترول') ?>
         </button>

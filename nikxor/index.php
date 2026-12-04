@@ -262,7 +262,7 @@ foreach ($chartData as $period => $pd) {
                         </div>
                         <div class="locked-overlay-card">
                             <h4><i class="fa-solid fa-lock"></i> <?= __('feature_locked_title') ?></h4>
-                            <p class="en-notice"><?= _t('Controlled exclusively via Office 3 Admin Panel.', 'کنترول شده از طریق پنل دفتر سه (Office 3).', 'د دفتر سه (Office 3) لخوا کنترول شوی.') ?></p>
+                            <p class="en-notice"><?= _t('Controlled exclusively via Office 3 Admin Panel.', 'کنترول شده از طریق پنل دفتر سه.', 'د دفتر سه لخوا کنترول شوی.') ?></p>
                             <button type="button" onclick="showLockModal('low_stock_alert', 'Low Stock Alerts', 'هشدار کمبود موجودی');" class="btn btn-primary btn-sm">
                                 <i class="fa-solid fa-shield-halved"></i> <?= _t('Protected by Office 3', 'مدیریت در دفتر سه', 'دفتر سه کنترول') ?>
                             </button>

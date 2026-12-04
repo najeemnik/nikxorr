@@ -184,7 +184,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div>
                 <div style="font-size: 15px; font-weight: 800; color: #92400e;"><?= _t('Operating Expenses Service is Locked', 'گزینه مصارف عملیاتی در حال حاضر قفل می‌باشد', 'د روانو لګښتونو برخه اوس قفل ده') ?></div>
                 <div style="font-size: 12.5px; color: #b45309; margin-top: 2px;">
-                    <?= _t('Service access is controlled exclusively by the administrator in Office 3.', 'کنترول و بازگشایی این بخش فقط از طریق دفتر سه (Office 3) توسط مدیر سیستم انجام می‌شود.', 'د دې برخې کنترول یوازې د سیسټم مدیر لخوا د دفتر سه (Office 3) له لارې کیږي.') ?>
+                    <?= _t('Service access is controlled exclusively by the administrator in Office 3.', 'کنترول و بازگشایی این بخش فقط از طریق دفتر سه توسط مدیر سیستم انجام می‌شود.', 'د دې برخې کنترول یوازې د سیسټم مدیر لخوا د دفتر سه له لارې کیږي.') ?>
                 </div>
             </div>
         </div>
@@ -228,7 +228,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="stat-icon blue"><i class="fa-solid fa-calendar-day"></i></div>
         </div>
         <div class="stat-value" style="color: #0284c7;"><?= format_money($totExpToday) ?></div>
-        <div class="stat-desc"><?= __('date') ?>: <?= date('Y/m/d') ?></div>
+        <div class="stat-desc"><?= __('date') ?>: <?= to_persian_num(date('Y/m/d')) ?></div>
     </div>
 
     <div class="stat-card">
@@ -318,7 +318,7 @@ require_once __DIR__ . '/../includes/header.php';
             <h3 class="card-title">
                 <i class="fa-solid fa-list ml-1"></i> <?= _t('Recorded Expenses History', 'تاریخچه مصارف ثبت شده دکان', 'د ثبت شوو لګښتونو تاریخچه') ?>
             </h3>
-            <span class="badge badge-secondary"><?= count($expenses) ?> <?= _t('records', 'رکورد مصرف', 'ریکارډونه') ?></span>
+            <span class="badge badge-secondary"><?= to_persian_num(count($expenses)) ?> <?= _t('records', 'رکورد مصرف', 'ریکارډونه') ?></span>
         </div>
 
         <!-- FILTER -->
@@ -372,7 +372,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php else: ?>
                         <?php foreach ($expenses as $idx => $ex): ?>
                             <tr>
-                                <td style="text-align: center; font-weight: 700; color: #64748b;"><?= $idx + 1 ?></td>
+                                <td style="text-align: center; font-weight: 700; color: #64748b;"><?= to_persian_num($idx + 1) ?></td>
                                 <td>
                                     <span class="badge" style="background: #f1f5f9; color: #334155; font-weight: 700;">
                                         <?= sanitize(display_expense_category($ex['category'])) ?>
@@ -382,7 +382,7 @@ require_once __DIR__ . '/../includes/header.php';
                                     <?= format_money($ex['amount'], false) ?>
                                 </td>
                                 <td style="font-size: 12px; color: #64748b;">
-                                    <?= sanitize($ex['expense_date']) ?>
+                                    <?= sanitize(to_persian_num($ex['expense_date'])) ?>
                                 </td>
                                 <td style="font-size: 12px; color: #475569; max-width: 200px;">
                                     <?= sanitize($ex['description'] ?: '-') ?>

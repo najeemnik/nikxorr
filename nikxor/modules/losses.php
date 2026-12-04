@@ -407,7 +407,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div class="stat-icon rose"><i class="fa-solid fa-calendar-day"></i></div>
         </div>
         <div class="stat-value" style="color: #dc2626;"><?= format_money($totalLossToday) ?></div>
-        <div class="stat-desc"><?= __('date') ?>: <?= date('Y/m/d') ?></div>
+        <div class="stat-desc"><?= __('date') ?>: <?= to_persian_num(date('Y/m/d')) ?></div>
     </div>
 
     <div class="stat-card">
@@ -549,7 +549,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <i class="fa-solid fa-list ml-1"></i> <?= _t('Recorded Losses History', 'تاریخچه ضررها و خسارات ثبت شده', 'د ثبت شوو زیانونو تاریخچه') ?>
             </h3>
             <span class="badge" style="background: #fee2e2; color: #991b1b; font-size: 12px;">
-                <?= count($losses) ?> <?= _t('records', 'مورد خسارت', 'ریکارډونه') ?>
+                <?= to_persian_num(count($losses)) ?> <?= _t('records', 'مورد خسارت', 'ریکارډونه') ?>
             </span>
         </div>
 
@@ -605,7 +605,7 @@ require_once __DIR__ . '/../includes/header.php';
                     <?php else: ?>
                         <?php foreach ($losses as $idx => $ls): ?>
                             <tr>
-                                <td style="text-align: center; font-weight: 700; color: #64748b;"><?= $idx + 1 ?></td>
+                                <td style="text-align: center; font-weight: 700; color: #64748b;"><?= to_persian_num($idx + 1) ?></td>
                                 <td>
                                     <span class="badge" style="background: #fee2e2; color: #991b1b; font-weight: 700;">
                                         <?= sanitize(display_loss_reason($ls['category'])) ?>
@@ -621,7 +621,7 @@ require_once __DIR__ . '/../includes/header.php';
                                     <?= format_money($ls['amount'], false) ?>
                                 </td>
                                 <td style="font-size: 12px; color: #64748b;">
-                                    <?= sanitize($ls['expense_date']) ?>
+                                    <?= sanitize(to_persian_num($ls['expense_date'])) ?>
                                 </td>
                                 <td style="font-size: 12px; color: #475569; max-width: 180px;">
                                     <?= sanitize($ls['description'] ?: '-') ?>
@@ -694,7 +694,7 @@ function autoFillPrice(sel) {
             fb.style.color = '#166534';
             fb.innerHTML = '<i class="fa-solid fa-boxes-stacked ml-1"></i> ' +
                 LOSS_TXT_CURRENT + ' <strong>' + currentQty + LOSS_TXT_UNITS + '</strong> | ' +
-                LOSS_TXT_COST + ' <strong>' + cost.toLocaleString() + ' ' + LOSS_CURRENCY + '</strong> | ' +
+                LOSS_TXT_COST + ' <strong>' + appNum(cost,0) + ' ' + LOSS_CURRENCY + '</strong> | ' +
                 LOSS_TXT_REMAIN + ' <strong style="color: #047857; font-size: 13px;">' + remaining + LOSS_TXT_UNITS + '</strong>';
         }
     }

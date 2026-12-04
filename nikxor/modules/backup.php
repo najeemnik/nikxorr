@@ -97,7 +97,7 @@ if (is_dir($backupDir)) {
             $filePath = $backupDir . '/' . $f;
             $existingBackups[] = [
                 'name' => $f,
-                'size' => round(filesize($filePath) / 1024, 2) . ' KB',
+                'size' => to_persian_num(round(filesize($filePath) / 1024, 2)) . ' KB',
                 'time' => date('Y/m/d H:i:s', filemtime($filePath))
             ];
         }
@@ -108,7 +108,7 @@ if (is_dir($backupDir)) {
 $dbSize = '0 KB';
 $sqliteMain = __DIR__ . '/../nikxor_db.sqlite';
 if (file_exists($sqliteMain)) {
-    $dbSize = round(filesize($sqliteMain) / 1024, 2) . ' KB';
+    $dbSize = to_persian_num(round(filesize($sqliteMain) / 1024, 2)) . ' KB';
 }
 
 require_once __DIR__ . '/../includes/header.php';
@@ -151,7 +151,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div class="card" style="padding: 16px; border-left: 4px solid #0284c7;">
             <div style="font-size: 12px; color: #64748b; margin-bottom: 4px;"><?= _t('Current Database Size', 'حجم فعلی دیتابیس', 'د ډیټابیس اوسنی حجم') ?></div>
             <div style="font-size: 20px; font-weight: 800; color: #0f172a;"><?= sanitize($dbSize) ?></div>
-            <div style="font-size: 11px; color: #64748b; margin-top: 4px;">SQLite 3 / MySQL Ready</div>
+            <div style="font-size: 11px; color: #64748b; margin-top: 4px;"><?= _t('SQLite 3 / MySQL Ready', 'آماده برای SQLite 3 / MySQL', 'د SQLite 3 / MySQL لپاره چمتو') ?></div>
         </div>
 
         <div class="card" style="padding: 16px; border-left: 4px solid #10b981;">
@@ -172,7 +172,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div style="display: flex; align-items: center; gap: 8px;">
                 <i class="fa-solid fa-lock" style="color: #d97706; font-size: 16px;"></i>
                 <span style="font-size: 12.5px; font-weight: 700; color: #92400e;">
-                    <?= _t('Backup downloads and snapshots are currently locked. Service activation is managed exclusively in Office 3.', 'سیستم بک‌آپ در حال حاضر قفل است. فعال‌سازی آن فقط از طریق دفتر سه (Office 3) انجام می‌شود.', 'د بیک‌اپ برخه اوس بنده ده. فعالول یې یوازې د دفتر سه (Office 3) له لارې کیږي.') ?>
+                    <?= _t('Backup downloads and snapshots are currently locked. Service activation is managed exclusively in Office 3.', 'سیستم بک‌آپ در حال حاضر قفل است. فعال‌سازی آن فقط از طریق دفتر سه انجام می‌شود.', 'د بیک‌اپ برخه اوس بنده ده. فعالول یې یوازې د دفتر سه له لارې کیږي.') ?>
                 </span>
             </div>
             <button type="button" onclick="showLockModal('backup_module', 'Database Backup', 'پشتیبان‌گیری دیتابیس');" class="btn btn-sm btn-secondary" style="font-size: 11.5px; color: #b45309; border-color: #fcd34d;">

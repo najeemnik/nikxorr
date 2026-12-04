@@ -505,7 +505,7 @@ require_once __DIR__ . '/../includes/header.php';
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
             <span style="font-weight: 800; color: #1e3a8a; font-size: 14px;">
-                <i class="fa-solid fa-square-check text-blue-600"></i> <span id="debtSelectedCountText">0</span> <?= _t('debt account(s) selected', 'حساب قرضه انتخاب گردید', 'د پور حسابونه وټاکل شول') ?>
+                <i class="fa-solid fa-square-check text-blue-600"></i> <span id="debtSelectedCountText"><?= to_persian_num(0) ?></span> <?= _t('debt account(s) selected', 'حساب قرضه انتخاب گردید', 'د پور حسابونه وټاکل شول') ?>
             </span>
             <button type="button" onclick="selectAllDebtRows(true)" class="btn btn-sm btn-secondary" style="background: #ffffff;">
                 <i class="fa-solid fa-list-check"></i> <?= _t('Select All', 'انتخاب همه', 'ټول ټاکل') ?>
@@ -749,7 +749,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div style="background: #f8fafc; padding: 12px 16px; border-radius: 8px; border: 1px solid #e2e8f0; margin-bottom: 14px;">
                 <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 4px;">
                     <span style="font-size: 13px; color: #64748b;"><?= _t('Counterparty:', 'طرف حساب:', 'حساب لوری:') ?> <strong id="payCustomerName" style="color: #0f172a;">-</strong></span>
-                    <span style="font-size: 13px; color: #dc2626;"><?= _t('Remaining:', 'باقی‌مانده:', 'پاتې:') ?> <strong id="payRemainingAmt">0 <?= $currencyLabel ?></strong></span>
+                    <span style="font-size: 13px; color: #dc2626;"><?= _t('Remaining:', 'باقی‌مانده:', 'پاتې:') ?> <strong id="payRemainingAmt"><?= to_persian_num(0) ?> <?= $currencyLabel ?></strong></span>
                 </div>
             </div>
 
@@ -845,15 +845,15 @@ require_once __DIR__ . '/../includes/header.php';
         <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 16px;">
             <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; padding: 10px 14px;">
                 <div style="font-size: 11px; color: #64748b;"><?= _t('Total Paid:', 'مجموع کل پرداختی:', 'ټوله تادیه:') ?></div>
-                <div id="histTotPaid" style="font-size: 15px; font-weight: 800; color: #0f172a; margin-top: 4px;">0 <?= $currencyLabel ?></div>
+                <div id="histTotPaid" style="font-size: 15px; font-weight: 800; color: #0f172a; margin-top: 4px;"><?= to_persian_num(0) ?> <?= $currencyLabel ?></div>
             </div>
             <div style="background: #e0f2fe; border: 1px solid #bae6fd; border-radius: 8px; padding: 10px 14px;">
                 <div style="font-size: 11px; color: #0369a1;"><?= _t('Total Capital Collected:', 'کل اصل سرمایه وصول شده:', 'راټوله شوې اصلي پانګه:') ?></div>
-                <div id="histTotCapital" style="font-size: 15px; font-weight: 800; color: #0284c7; margin-top: 4px;">0 <?= $currencyLabel ?></div>
+                <div id="histTotCapital" style="font-size: 15px; font-weight: 800; color: #0284c7; margin-top: 4px;"><?= to_persian_num(0) ?> <?= $currencyLabel ?></div>
             </div>
             <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 8px; padding: 10px 14px;">
                 <div style="font-size: 11px; color: #166534;"><?= _t('Total Net Profit:', 'کل مفاد خالص بدست‌آمده:', 'ترلاسه شوې خالصه ګټه:') ?></div>
-                <div id="histTotProfit" style="font-size: 15px; font-weight: 800; color: #15803d; margin-top: 4px;">0 <?= $currencyLabel ?></div>
+                <div id="histTotProfit" style="font-size: 15px; font-weight: 800; color: #15803d; margin-top: 4px;"><?= to_persian_num(0) ?> <?= $currencyLabel ?></div>
             </div>
         </div>
 

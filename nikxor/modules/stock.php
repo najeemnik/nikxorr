@@ -369,7 +369,7 @@ foreach ($items as $it) {
     <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
         <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
             <span style="font-weight: 800; color: #1e3a8a; font-size: 14px;">
-                <i class="fa-solid fa-square-check text-blue-600 ml-1"></i> <span id="selectedCountText">0</span> <?= __('items') ?>
+                <i class="fa-solid fa-square-check text-blue-600 ml-1"></i> <span id="selectedCountText"><?= to_persian_num(0) ?></span> <?= __('items') ?>
             </span>
             <button type="button" onclick="selectAllStockRows(true)" class="btn btn-sm btn-secondary" style="background: #ffffff;">
                 <i class="fa-solid fa-list-check ml-1"></i> <?= __('select_all_page') ?>
@@ -657,6 +657,11 @@ foreach ($items as $it) {
 </div>
 
 <script>
+const STOCK_LANG = <?= json_encode(get_current_lang()) ?>;
+function localDigits(v) {
+    return STOCK_LANG === 'en' ? String(v) : String(v).replace(/[0-9]/g, d => '۰۱۲۳۴۵۶۷۸۹'[+d]);
+}
+
 function getSelectedStockCheckboxes() {
     return Array.from(document.querySelectorAll('.stock-item-chk:checked'));
 }
@@ -669,7 +674,7 @@ function syncSelectionState() {
     const master = document.getElementById('masterSelect');
 
     if (countText) {
-        countText.textContent = checked.length;
+        countText.textContent = localDigits(checked.length);
     }
 
     if (checked.length > 0) {
@@ -707,7 +712,7 @@ function openBulkDeleteModal() {
         return;
     }
     const countEl = document.getElementById('modalBulkCountText');
-    if (countEl) countEl.textContent = checked.length;
+    if (countEl) countEl.textContent = localDigits(checked.length);
     document.getElementById('bulkDeleteModal').style.display = 'flex';
 }
 

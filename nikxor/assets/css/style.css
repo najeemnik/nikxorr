@@ -1989,3 +1989,117 @@ body.theme-glass .app-sidebar {
   flex-shrink: 0;
   border: 1px solid rgba(0, 0, 0, 0.08);
 }
+
+/* ==========================================================================
+   Mobile & Tablet Fine-Tuning (Phones 360px–600px, Tablets 601px–900px)
+   ========================================================================== */
+@media (max-width: 900px) {
+  /* Comfortable touch targets on tablets/phones */
+  .topbar-icon-btn,
+  .mobile-menu-toggle {
+    width: 42px;
+    height: 42px;
+  }
+
+  .btn-sm {
+    padding: 8px 12px;
+  }
+
+  /* Keep long action labels from overflowing narrow cards */
+  .card-header,
+  .page-title-block {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .modal-box {
+    max-height: 90vh;
+    overflow-y: auto;
+  }
+}
+
+@media (max-width: 600px) {
+  .app-topbar {
+    padding: 14px 14px 8px;
+    gap: 10px;
+  }
+
+  .page-headline {
+    font-size: 19px;
+    letter-spacing: -0.2px;
+  }
+
+  .app-content {
+    padding: 10px 12px 22px;
+  }
+
+  .topbar-actions {
+    width: 100%;
+    gap: 8px;
+    justify-content: flex-start;
+  }
+
+  .topbar-search-form {
+    flex: 1 1 130px;
+    min-width: 0;
+  }
+
+  .topbar-search-input {
+    width: 100%;
+  }
+
+  .card {
+    padding: 16px 14px;
+    border-radius: 18px;
+    margin-bottom: 16px;
+  }
+
+  .btn {
+    padding: 9px 13px;
+    font-size: 12.5px;
+  }
+
+  .table th,
+  .table td {
+    padding: 8px 8px;
+    font-size: 12px;
+  }
+
+  .modal-body {
+    padding: 16px;
+  }
+
+  .modal-header,
+  .modal-footer {
+    padding-left: 16px;
+    padding-right: 16px;
+  }
+
+  /* POS line-item inputs must fit the viewport */
+  .pos-qty-input {
+    width: 54px;
+    padding: 5px;
+  }
+
+  .pos-price-input {
+    width: 84px;
+    padding: 5px;
+  }
+}
+
+@media (max-width: 400px) {
+  .page-headline {
+    font-size: 17px;
+  }
+
+  .topbar-icon-btn,
+  .mobile-menu-toggle {
+    width: 38px;
+    height: 38px;
+  }
+
+  .btn {
+    padding: 8px 11px;
+    font-size: 12px;
+  }
+}

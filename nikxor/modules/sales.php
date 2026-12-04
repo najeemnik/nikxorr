@@ -280,7 +280,7 @@ require_once __DIR__ . '/../includes/header.php';
             <div style="display: flex; align-items: center; gap: 8px;">
                 <span class="badge badge-primary" style="font-size: 13px;"><?= sprintf(__('invoice_badge'), sanitize($nextInvNo)) ?></span>
                 <span class="badge badge-secondary" style="font-size: 12px;">
-                    <i class="fa-regular fa-clock ml-1"></i> <?= date('H:i') ?> - <?= date('Y/m/d') ?>
+                    <i class="fa-regular fa-clock ml-1"></i> <?= to_persian_num(date('H:i')) ?> - <?= to_persian_num(date('Y/m/d')) ?>
                 </span>
             </div>
         </div>

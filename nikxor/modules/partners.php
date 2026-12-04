@@ -202,7 +202,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <label class="form-label" for="share_percentage">
                     <?= _t('Profit Share Percentage (%):', 'فیصدی سهم از مفاد (٪):', 'د ګټې د ونډې سلنه (%):') ?> <span style="color: #ef4444;">*</span>
                 </label>
-                <input type="number" step="any" id="share_percentage" name="share_percentage" class="form-control numeric-input" min="0" max="100" required placeholder="<?= sanitize(_t('e.g. 50', 'مثلاً 50', 'لکه 50')) ?>">
+                <input type="number" step="any" id="share_percentage" name="share_percentage" class="form-control numeric-input" min="0" max="100" required placeholder="<?= sanitize(_t('e.g. 50', 'مثلاً ۵۰', 'لکه 50')) ?>">
             </div>
 
             <div class="form-group">

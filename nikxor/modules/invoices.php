@@ -256,7 +256,7 @@ require_once __DIR__ . '/../includes/header.php';
     <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 16px; margin-bottom: 24px;">
         <div style="background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 16px; text-align: center;">
             <div style="font-size: 12px; color: #64748b; font-weight: 600; margin-bottom: 4px;"><?= _t('Total Invoices', 'تعداد کل بل‌ها', 'ټول بلونه') ?></div>
-            <div style="font-size: 22px; font-weight: 800; color: #0284c7;"><?= number_format((int)$summary['total_invoices']) ?> <span style="font-size: 12px; font-weight: normal;"><?= _t('bills', 'بل', 'بله') ?></span></div>
+            <div style="font-size: 22px; font-weight: 800; color: #0284c7;"><?= to_persian_num(number_format((int)$summary['total_invoices'])) ?> <span style="font-size: 12px; font-weight: normal;"><?= _t('bills', 'بل', 'بله') ?></span></div>
         </div>
         <div style="background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; text-align: center;">
             <div style="font-size: 12px; color: #166534; font-weight: 600; margin-bottom: 4px;"><?= __('report_gross_sales') ?></div>
@@ -312,7 +312,7 @@ require_once __DIR__ . '/../includes/header.php';
         <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px;">
             <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
                 <span style="font-weight: 800; color: #1e3a8a; font-size: 14px;">
-                    <i class="fa-solid fa-square-check text-blue-600 ml-1"></i> <span id="invSelectedCountText">0</span> <?= $currentLang === 'en' ? 'Invoices Selected' : ($currentLang === 'ps' ? 'بلونه وټاکل شول' : 'بل انتخاب گردید') ?>
+                    <i class="fa-solid fa-square-check text-blue-600 ml-1"></i> <span id="invSelectedCountText"><?= to_persian_num(0) ?></span> <?= $currentLang === 'en' ? 'Invoices Selected' : ($currentLang === 'ps' ? 'بلونه وټاکل شول' : 'بل انتخاب گردید') ?>
                 </span>
                 <button type="button" onclick="selectAllInvRows(true)" class="btn btn-sm btn-secondary" style="background: #ffffff;">
                     <i class="fa-solid fa-list-check ml-1"></i> <?= $currentLang === 'en' ? 'Select All' : ($currentLang === 'ps' ? 'ټول ټاکل' : 'انتخاب همه') ?>
@@ -373,7 +373,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <td style="text-align: center;">
                                 <input type="checkbox" class="inv-chk" value="<?= $inv['id'] ?>" onchange="updateInvBulkBar()">
                             </td>
-                            <td style="text-align: center; font-weight: 700; color: #64748b;"><?= $idx + 1 ?></td>
+                            <td style="text-align: center; font-weight: 700; color: #64748b;"><?= to_persian_num($idx + 1) ?></td>
                             <td>
                                 <a href="<?= BASE_URL ?>print/invoice.php?id=<?= $inv['id'] ?>" target="_blank" style="font-weight: 800; color: #0284c7; text-decoration: none; display: flex; align-items: center; gap: 4px;">
                                     <i class="fa-solid fa-file-lines"></i>
@@ -382,10 +382,10 @@ require_once __DIR__ . '/../includes/header.php';
                             </td>
                             <td>
                                 <div style="font-weight: 600; color: #1e293b; font-size: 13px;">
-                                    <?= date('Y/m/d', strtotime($inv['created_at'])) ?>
+                                    <?= to_persian_num(date('Y/m/d', strtotime($inv['created_at']))) ?>
                                 </div>
                                 <div style="font-size: 11px; color: #64748b;">
-                                    <?= date('H:i:s', strtotime($inv['created_at'])) ?>
+                                    <?= to_persian_num(date('H:i:s', strtotime($inv['created_at']))) ?>
                                 </div>
                             </td>
                             <td>
@@ -429,7 +429,7 @@ require_once __DIR__ . '/../includes/header.php';
                                     <a href="<?= BASE_URL ?>print/invoice.php?id=<?= $inv['id'] ?>" target="_blank" class="btn btn-sm btn-primary" title="<?= _t('Print & Save PDF', 'پرینت و ذخیره PDF', 'چاپ او PDF خوندي کول') ?>" style="padding: 4px 8px;">
                                         <i class="fa-solid fa-file-pdf"></i>
                                     </a>
-                                    <a href="<?= BASE_URL ?>print/invoice.php?id=<?= $inv['id'] ?>&export=doc" class="btn btn-sm btn-secondary" title="<?= _t('Download Word (.doc)', 'دانلود نسخه Word (.doc)', 'د Word بڼه ډاونلوډ (.doc)') ?>" style="padding: 4px 8px;">
+                                    <a href="<?= BASE_URL ?>print/invoice.php?id=<?= $inv['id'] ?>&export=doc" class="btn btn-sm btn-secondary" title="<?= _t('Download Word (.doc)', 'دانلود نسخه ورد (.doc)', 'د Word بڼه ډاونلوډ (.doc)') ?>" style="padding: 4px 8px;">
                                         <i class="fa-solid fa-file-word"></i>
                                     </a>
                                     <button type="button" class="btn btn-sm btn-secondary" style="padding: 4px 8px;"
