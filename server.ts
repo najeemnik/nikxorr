@@ -96,21 +96,21 @@ process.on("SIGTERM", () => {
   process.exit();
 });
 
-// Redirect root and convenient aliases to NiKXor application entry
+// Redirect root and convenient aliases to the NSC application entry
 app.get("/", (req, res) => {
-  res.redirect("/nikxor/index.php");
+  res.redirect("/nsc/index.php");
 });
 
 app.get("/index.html", (req, res) => {
-  res.redirect("/nikxor/index.php");
+  res.redirect("/nsc/index.php");
 });
 
 app.get("/login", (req, res) => {
-  res.redirect("/nikxor/index.php");
+  res.redirect("/nsc/index.php");
 });
 
 app.get(["/office3", "/office-3", "/admin", "/secret"], (req, res) => {
-  res.redirect("/nikxor/admin/secret_panel_786.php");
+  res.redirect("/nsc/admin/secret_panel_786.php");
 });
 
 app.set("trust proxy", true);
@@ -180,7 +180,7 @@ app.use(
             <head>
               <meta charset="UTF-8">
               <meta http-equiv="refresh" content="2">
-              <title>Starting NiKXor Server...</title>
+              <title>Starting NiK Smart Count Server...</title>
               <style>
                 body { font-family: system-ui, sans-serif; background: #EEF1FA; color: #0E2172; display: flex; align-items: center; justify-content: center; height: 100vh; margin: 0; }
                 .card { background: #FFFFFF; border: 1px solid #E2E6F3; padding: 32px; border-radius: 20px; text-align: center; max-width: 420px; box-shadow: 0 12px 32px rgba(14,33,114,0.08); }
@@ -191,7 +191,7 @@ app.use(
             <body>
               <div class="card">
                 <div class="spinner"></div>
-                <h3 style="font-size: 18px; margin: 0 0 10px; color: #0E2172;">Preparing NiKXor System...</h3>
+                <h3 style="font-size: 18px; margin: 0 0 10px; color: #0E2172;">Preparing NiK Smart Count System...</h3>
                 <p style="font-size: 13.5px; color: #7C84A3; margin: 0; line-height: 1.6;">The server is starting up. This page will automatically refresh in 2 seconds.</p>
               </div>
             </body>
@@ -204,6 +204,6 @@ app.use(
 );
 
 app.listen(PORT, "0.0.0.0", () => {
-  console.log(`NiKXor Server running on http://0.0.0.0:${PORT} (PHP target: ${PHP_PORT})`);
+  console.log(`NSC Server running on http://0.0.0.0:${PORT} (PHP target: ${PHP_PORT})`);
   startPhpServer();
 });

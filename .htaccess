@@ -1,4 +1,4 @@
-# NiKXor Root Security and Routing Configuration
+# NSC Root Security and Routing Configuration
 DirectoryIndex index.php
 
 Options -Indexes

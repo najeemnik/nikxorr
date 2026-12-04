@@ -5,11 +5,10 @@ coverage/
 .DS_Store
 *.log
 .env*
-!.env.example
 
 # Runtime session files (created automatically by config/config.php)
-nikxor/sessions/*
-!nikxor/sessions/.gitkeep
+nsc/sessions/*
+!nsc/sessions/.gitkeep
 
 # Local PHP runtime leftovers
 *.sqlite-journal
@@ -18,3 +17,6 @@ nikxor/sessions/*
 
 # Node lockfile is generated locally (repo stays minimal)
 package-lock.json
+
+# Deployment bundle (built locally, not part of the source)
+nsc-profreehost.zip
