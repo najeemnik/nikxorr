@@ -20,3 +20,9 @@ package-lock.json
 
 # Deployment bundle (built locally, not part of the source)
 nsc-profreehost.zip
+
+# Deployment bundles (built locally)
+nik-smart-count-main.zip
+
+# Bilingual agreement documents (business docs, not part of the app)
+NSC-Agreement-*
